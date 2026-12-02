@@ -1,0 +1,393 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AdminChecklist;
+use App\Models\Question;
+use App\Models\QuestionAttempt;
+use App\Models\Resource;
+use App\Models\StudyNote;
+use App\Models\StudySession;
+use App\Models\Subtopic;
+use App\Models\Topic;
+use App\Models\User;
+use App\Services\DiagnosticService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class PrakomAppTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guests_are_redirected_to_login_for_private_pages_and_files(): void
+    {
+        $privateGetRoutes = [
+            '/',
+            '/dashboard',
+            '/topics',
+            '/resources',
+            '/sscasn',
+            '/practice',
+            '/practice/quiz',
+            '/practice/flashcards',
+            '/journal',
+            '/search',
+            '/profile',
+            '/profile/avatar',
+            '/sscasn/certificate',
+        ];
+
+        foreach ($privateGetRoutes as $route) {
+            $this->get($route)->assertRedirect('/login');
+        }
+
+        $this->post('/practice/quiz', [])->assertRedirect('/login');
+        $this->post('/journal', [])->assertRedirect('/login');
+        $this->post('/notes', [])->assertRedirect('/login');
+    }
+
+    public function test_public_registration_is_blocked_when_disabled(): void
+    {
+        config(['prakom.allow_public_registration' => false]);
+
+        $this->get('/register')->assertStatus(403);
+
+        $this->post('/register', [
+            'name' => 'Penyusup',
+            'email' => 'intruder@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertStatus(403);
+
+        $this->assertDatabaseMissing('users', ['email' => 'intruder@example.com']);
+    }
+
+    public function test_seeded_user_maulana_rizki_and_private_assets(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $profile = $user->studyProfile;
+
+        $this->assertSame('Maulana Rizki', $user->name);
+        $this->assertNotNull($profile);
+        $this->assertSame(433, $profile->skdTotal());
+        $this->assertSame('0C17B74204DEB0EEB9780E75891A7881', $profile->skd_2024_cert_no);
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Progres 6 Pokok Materi SKB CAT')
+            ->assertSee('Maulana Rizki')
+            ->assertSee('Badan Pusat Statistik');
+
+        $this->actingAs($user)
+            ->get('/topics')
+            ->assertOk()
+            ->assertSee('1. IT Enterprise')
+            ->assertSee('2. Manajemen Layanan TI')
+            ->assertSee('3. Pengelolaan Data')
+            ->assertSee('4. Manajemen Risiko TI')
+            ->assertSee('5. Infrastruktur TI')
+            ->assertSee('6. Sistem Informasi dan Multimedia')
+            ->assertDontSee('SKB Tambahan');
+
+        $this->actingAs($user)->get('/profile/avatar')->assertOk();
+        $this->actingAs($user)->get('/sscasn/certificate')->assertOk();
+    }
+
+    public function test_skd_2024_validator_and_bps_final_score_projection(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+
+        $this->actingAs($user)
+            ->put('/sscasn/profile', [
+                'skd_2024_twk' => 110,
+                'skd_2024_tiu' => 145,
+                'skd_2024_tkp' => 195,
+                'skd_2024_participant_no' => '2430012011000404',
+                'skd_2024_cert_no' => 'CERT-JATIM-2024',
+                'skd_2024_exam_date' => '2024-10-19',
+                'use_skd_2024' => '1',
+                'nik_verified' => '1',
+                'education_level_verified' => '1',
+                'sscasn_status' => 'verified_pass',
+                'target_skb_cat' => 85,
+                'notes' => 'Simulasi target kelulusan BPS Kanreg Jatim (Full CAT BKN).',
+            ])
+            ->assertRedirect();
+
+        $profile = $user->studyProfile()->firstOrFail()->fresh();
+
+        $this->assertSame(450, $profile->skdTotal());
+        $this->assertTrue($profile->passesPassingGrade2026());
+        $this->assertTrue($profile->isEligibleForSkd2024Reuse());
+
+        $projection = $profile->projectedFinalScore();
+
+        $this->assertSame(81.82, $projection['skd_100']);
+        $this->assertSame(32.73, $projection['skd_weighted']);
+        $this->assertSame(51.0, $projection['skb_cat_weighted']);
+        $this->assertSame(85.0, $projection['target_skb_cat']);
+        $this->assertSame(83.73, $projection['total_final']);
+    }
+
+    public function test_resource_upload_link_stream_bookmark_and_subtopic_update(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $topic1 = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $topic3 = Topic::where('code', 'PRAKOM-03')->firstOrFail();
+        $subtopic = Subtopic::where('topic_id', $topic1->id)->firstOrFail();
+
+        $pdfFile = UploadedFile::fake()->create('modul-arsitektur-spbe.pdf', 120, 'application/pdf');
+
+        $this->actingAs($user)
+            ->post('/resources', [
+                'topic_id' => $topic1->id,
+                'subtopic_id' => $subtopic->id,
+                'title' => 'Modul Arsitektur SPBE Uji',
+                'description' => 'Lampiran pengujian upload PDF.',
+                'type' => 'pdf',
+                'priority_tier' => 'skb_core',
+                'file' => $pdfFile,
+            ])
+            ->assertRedirect();
+
+        $uploadedResource = Resource::where('title', 'Modul Arsitektur SPBE Uji')->firstOrFail();
+        Storage::disk('local')->assertExists($uploadedResource->file_path);
+
+        $this->actingAs($user)
+            ->post('/resources', [
+                'topic_id' => $topic3->id,
+                'title' => 'Dokumentasi Resmi PostgreSQL Uji',
+                'type' => 'link',
+                'priority_tier' => 'skb_core',
+                'external_url' => 'https://www.postgresql.org/docs/current/',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('resources', [
+            'topic_id' => $topic3->id,
+            'title' => 'Dokumentasi Resmi PostgreSQL Uji',
+            'type' => 'link',
+        ]);
+
+        $this->actingAs($user)->get("/resources/{$uploadedResource->id}/stream")->assertOk();
+        $this->actingAs($user)->get("/resources/{$uploadedResource->id}/download")->assertOk();
+
+        $this->actingAs($user)
+            ->patchJson("/resources/{$uploadedResource->id}/page", ['last_page' => 17])
+            ->assertOk()
+            ->assertJson(['ok' => true, 'last_page' => 17]);
+
+        $this->actingAs($user)
+            ->post("/resources/{$uploadedResource->id}/toggle-read")
+            ->assertRedirect();
+
+        $this->assertSame(17, $uploadedResource->fresh()->last_page);
+        $this->assertTrue($uploadedResource->fresh()->is_read);
+
+        $this->actingAs($user)
+            ->put("/subtopics/{$subtopic->id}", [
+                'mastery_status' => 'understood',
+                'confidence_score' => 4,
+                'key_points_text' => "TOGAF ADM\nCOBIT 2019\nPerpres 132/2022",
+            ])
+            ->assertRedirect();
+
+        $freshSubtopic = $subtopic->fresh();
+        $this->assertSame('understood', $freshSubtopic->mastery_status);
+        $this->assertSame(4, $freshSubtopic->confidence_score);
+        $this->assertSame(['TOGAF ADM', 'COBIT 2019', 'Perpres 132/2022'], $freshSubtopic->key_points);
+    }
+
+    public function test_cat_quiz_submission_grades_and_persists_attempt(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $topic = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $questions = Question::where('topic_id', $topic->id)
+            ->where('q_type', 'mcq')
+            ->take(5)
+            ->get();
+
+        $this->assertCount(5, $questions);
+
+        $answers = [];
+        foreach ($questions as $index => $question) {
+            $answers[$question->id] = $index < 4
+                ? $question->correct_answer
+                : ($question->correct_answer === 'A' ? 'B' : 'A');
+        }
+
+        $this->actingAs($user)
+            ->post('/practice/quiz', [
+                'question_ids' => $questions->pluck('id')->all(),
+                'answers' => $answers,
+                'topic_id' => $topic->id,
+                'mode' => 'practice',
+                'elapsed_seconds' => 180,
+            ])
+            ->assertOk()
+            ->assertViewIs('practice.result');
+
+        $attempt = QuestionAttempt::where('user_id', $user->id)->latest('id')->firstOrFail();
+
+        $this->assertSame(5, $attempt->total_questions);
+        $this->assertSame(4, $attempt->correct_count);
+        $this->assertEquals(80.0, (float) $attempt->score);
+        $this->assertCount(1, $attempt->wrong_question_ids_json);
+    }
+
+    public function test_secondary_study_flows_and_search(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $topic = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $subtopic = Subtopic::where('topic_id', $topic->id)->firstOrFail();
+        $checklist = AdminChecklist::firstOrFail();
+        $flashcard = Question::where('q_type', 'flashcard')->firstOrFail();
+
+        $this->actingAs($user)->get("/topics/{$topic->slug}")->assertOk()->assertSee('IT Enterprise');
+        $this->actingAs($user)->get("/study/{$subtopic->id}")->assertOk()->assertSee($subtopic->title);
+        $this->actingAs($user)->get('/resources')->assertOk()->assertSee('Bank PDF');
+        $this->actingAs($user)->get('/sscasn')->assertOk()->assertSee('Validator SKD 2024');
+        $this->actingAs($user)
+            ->get('/practice')
+            ->assertOk()
+            ->assertSee('Strategi Ujian SKB 100% CAT BKN')
+            ->assertSee('Riwayat Skor Simulasi CAT')
+            ->assertDontSee('Simulasi Wawancara (Metode STAR)');
+        $this->actingAs($user)->get('/practice/flashcards')->assertOk();
+        $this->actingAs($user)->get('/journal')->assertOk();
+        $this->actingAs($user)->get('/profile')->assertOk()->assertSee('Maulana Rizki');
+
+        $this->actingAs($user)
+            ->get('/search?q=TOGAF')
+            ->assertOk()
+            ->assertSee('IT Enterprise');
+
+        $this->actingAs($user)
+            ->post('/notes', [
+                'subtopic_id' => $subtopic->id,
+                'title' => 'Catatan Arsitektur SPBE',
+                'content_md' => 'Fokus pada 6 domain Arsitektur SPBE Nasional.',
+                'is_pinned' => '1',
+            ])
+            ->assertRedirect();
+
+        $note = StudyNote::where('title', 'Catatan Arsitektur SPBE')->firstOrFail();
+        $this->assertTrue($note->is_pinned);
+
+        $this->actingAs($user)->post("/notes/{$note->id}/toggle-pin")->assertRedirect();
+        $this->assertFalse($note->fresh()->is_pinned);
+
+        $initialCompleted = $checklist->is_completed;
+        $this->actingAs($user)->post("/sscasn/checklists/{$checklist->id}/toggle")->assertRedirect();
+        $this->assertSame(! $initialCompleted, $checklist->fresh()->is_completed);
+
+        $this->actingAs($user)
+            ->post("/practice/flashcards/{$flashcard->id}/rate", ['confidence' => 2])
+            ->assertRedirect();
+        $this->assertSame(2, $flashcard->fresh()->flashcard_confidence);
+
+        $this->actingAs($user)
+            ->post('/journal', [
+                'topic_id' => $topic->id,
+                'studied_on' => now()->toDateString(),
+                'duration_minutes' => 90,
+                'confidence_after' => 4,
+                'reflection_note' => 'Membahas TOGAF ADM & Perpres 132/2022.',
+            ])
+            ->assertRedirect();
+
+        $this->assertSame(1, StudySession::where('user_id', $user->id)->count());
+    }
+
+    public function test_three_full_skb_sessions_have_100_unique_questions_diagnostics_and_retry_wrong(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $allStems = collect();
+
+        foreach (['session_1', 'session_2', 'session_3'] as $pack) {
+            $response = $this->actingAs($user)->get("/practice/quiz?session_pack={$pack}");
+            $response->assertOk();
+
+            $questions = $response->viewData('questions');
+            $this->assertCount(100, $questions, "Paket {$pack} harus berisi tepat 100 soal unik.");
+            $this->assertSame(100, $questions->pluck('stem')->unique()->count());
+
+            $allStems = $allStems->merge($questions->pluck('stem'));
+        }
+
+        $this->assertSame(300, $allStems->unique()->count(), 'Total 300 soal di 3 sesi harus semuanya unik.');
+
+        $topicRisk = Topic::where('code', 'PRAKOM-04')->firstOrFail();
+        $session1Questions = Question::where('q_type', 'mcq')
+            ->where('session_pack', 'session_1')
+            ->get();
+
+        $riskSeen = 0;
+        $answers = [];
+        $expectedWrongIds = [];
+
+        foreach ($session1Questions as $question) {
+            if ($question->topic_id === $topicRisk->id) {
+                $riskSeen++;
+                // Buat 20% benar pada PRAKOM-04 (mis. benar 3 dari 15 atau hanya kelipatan ke-5)
+                $shouldBeCorrect = ($riskSeen % 5) === 0;
+                if ($shouldBeCorrect) {
+                    $answers[$question->id] = $question->correct_answer;
+                } else {
+                    $answers[$question->id] = $question->correct_answer === 'A' ? 'B' : 'A';
+                    $expectedWrongIds[] = $question->id;
+                }
+            } else {
+                $answers[$question->id] = $question->correct_answer;
+            }
+        }
+
+        $this->actingAs($user)
+            ->post('/practice/quiz', [
+                'question_ids' => $session1Questions->pluck('id')->all(),
+                'answers' => $answers,
+                'session_pack' => 'session_1',
+                'mode' => 'cat_simulation',
+                'elapsed_seconds' => 3600,
+            ])
+            ->assertOk()
+            ->assertViewIs('practice.result');
+
+        $diagnostics = app(DiagnosticService::class)->analyzeForUser($user);
+        $riskDiag = $diagnostics['topic_diagnostics']->firstWhere('code', 'PRAKOM-04');
+
+        $this->assertNotNull($riskDiag);
+        $this->assertSame('red', $riskDiag['zone']);
+        $this->assertLessThan(30, $riskDiag['accuracy']);
+        $this->assertContains('PRAKOM-04', $diagnostics['weak_topics']->pluck('code')->all());
+        $this->assertSameSize($expectedWrongIds, $diagnostics['wrong_question_ids']);
+
+        $retryResponse = $this->actingAs($user)->get('/practice/quiz?retry_wrong=1');
+        $retryResponse->assertOk();
+        $retryQuestions = $retryResponse->viewData('questions');
+
+        $this->assertCount(count($expectedWrongIds), $retryQuestions);
+        $this->assertEqualsCanonicalizing($expectedWrongIds, $retryQuestions->pluck('id')->all());
+    }
+}

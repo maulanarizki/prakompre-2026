@@ -1,0 +1,266 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Question;
+use App\Models\QuestionAttempt;
+use App\Models\Topic;
+use App\Services\DiagnosticService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PracticeController extends Controller
+{
+    public function index(Request $request, DiagnosticService $diagnosticService): View
+    {
+        $selectedTopicId = $request->integer('topic_id');
+
+        $topics = Topic::withCount([
+            'questions as mcq_count' => fn ($q) => $q->where('q_type', 'mcq'),
+            'questions as flashcard_count' => fn ($q) => $q->where('q_type', 'flashcard'),
+        ])->orderBy('sort_order')->get();
+
+        $sessionCounts = [
+            'session_1' => Question::where('q_type', 'mcq')->where('session_pack', 'session_1')->count(),
+            'session_2' => Question::where('q_type', 'mcq')->where('session_pack', 'session_2')->count(),
+            'session_3' => Question::where('q_type', 'mcq')->where('session_pack', 'session_3')->count(),
+        ];
+
+        $attempts = $request->user()->questionAttempts()
+            ->with('topic')
+            ->take(12)
+            ->get();
+
+        $diagnostics = $diagnosticService->analyzeForUser($request->user());
+
+        return view('practice.index', [
+            'topics' => $topics,
+            'selectedTopicId' => $selectedTopicId,
+            'sessionCounts' => $sessionCounts,
+            'diagnostics' => $diagnostics,
+            'attempts' => $attempts,
+            'totalMcq' => Question::where('q_type', 'mcq')->count(),
+            'totalFlashcards' => Question::where('q_type', 'flashcard')->count(),
+        ]);
+    }
+
+    public function quiz(Request $request, DiagnosticService $diagnosticService): View
+    {
+        $topicId = $request->integer('topic_id');
+        $sessionPack = $request->query('session_pack');
+        $retryWrong = $request->boolean('retry_wrong');
+        $mode = $request->query('mode', $topicId ? 'practice' : 'cat_simulation');
+
+        $query = Question::with('topic')->where('q_type', 'mcq');
+
+        if ($retryWrong) {
+            $diagnostics = $diagnosticService->analyzeForUser($request->user());
+            $wrongIds = $diagnostics['wrong_question_ids'];
+            $questions = empty($wrongIds)
+                ? collect()
+                : $query->whereIn('id', $wrongIds)->inRandomOrder()->get();
+            $title = 'Latih Ulang Soal yang Pernah Salah';
+            $durationSeconds = max($questions->count() * 60, 300);
+        } elseif (in_array($sessionPack, ['session_1', 'session_2', 'session_3'], true)) {
+            $questions = $query->where('session_pack', $sessionPack)
+                ->orderBy('topic_id')
+                ->orderBy('id')
+                ->get();
+            $packNumber = str_replace('session_', '', $sessionPack);
+            $title = "Simulasi SKB Full — Sesi {$packNumber} ({$questions->count()} Soal)";
+            $durationSeconds = 90 * 60; // 90 menit standar CAT
+            $mode = 'cat_simulation';
+        } elseif ($topicId) {
+            $questions = $query->where('topic_id', $topicId)->inRandomOrder()->take(35)->get();
+            $topic = Topic::find($topicId);
+            $title = 'Latihan Topik: '.($topic?->title ?? 'SKB');
+            $durationSeconds = max($questions->count() * 60, 600);
+        } else {
+            $questions = $query->inRandomOrder()->take(24)->get();
+            $title = 'Latihan Acak Gabungan 6 Pokok Materi';
+            $durationSeconds = max($questions->count() * 60, 900);
+        }
+
+        $topic = $topicId ? Topic::find($topicId) : null;
+
+        return view('practice.quiz', [
+            'questions' => $questions,
+            'topic' => $topic,
+            'sessionPack' => $sessionPack,
+            'retryWrong' => $retryWrong,
+            'mode' => $mode,
+            'quizTitle' => $title,
+            'durationSeconds' => $durationSeconds,
+        ]);
+    }
+
+    public function submitQuiz(Request $request): View|RedirectResponse
+    {
+        $validated = $request->validate([
+            'question_ids' => ['required', 'array', 'min:1'],
+            'question_ids.*' => ['integer', 'exists:questions,id'],
+            'answers' => ['nullable', 'array'],
+            'topic_id' => ['nullable', 'integer', 'exists:topics,id'],
+            'session_pack' => ['nullable', 'string', 'max:30'],
+            'mode' => ['required', 'in:practice,cat_simulation'],
+            'elapsed_seconds' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $questions = Question::with(['topic.subtopics', 'topic.resources' => fn ($q) => $q->where('type', 'pdf')->orderBy('sort_order')])
+            ->whereIn('id', $validated['question_ids'])
+            ->get()
+            ->keyBy('id');
+
+        $answers = $validated['answers'] ?? [];
+        $correctCount = 0;
+        $breakdown = [];
+        $topicRefs = [];
+        $wrongQuestionIds = [];
+        $results = [];
+
+        foreach ($validated['question_ids'] as $qId) {
+            $q = $questions->get($qId);
+            if (! $q) {
+                continue;
+            }
+
+            $userAns = $answers[$qId] ?? null;
+            $isCorrect = $userAns !== null && strtoupper((string) $userAns) === strtoupper((string) $q->correct_answer);
+            if ($isCorrect) {
+                $correctCount++;
+            } else {
+                $wrongQuestionIds[] = $q->id;
+            }
+
+            $topicLabel = $q->topic->short_label;
+            $breakdown[$topicLabel] ??= ['total' => 0, 'correct' => 0];
+            $breakdown[$topicLabel]['total']++;
+            if ($isCorrect) {
+                $breakdown[$topicLabel]['correct']++;
+            }
+            $topicRefs[$topicLabel] ??= $q->topic;
+
+            $results[] = [
+                'question' => $q,
+                'user_answer' => $userAns,
+                'is_correct' => $isCorrect,
+            ];
+        }
+
+        $weakTopics = [];
+        foreach ($breakdown as $label => $stat) {
+            $pct = $stat['total'] > 0 ? round(($stat['correct'] / $stat['total']) * 100) : 0;
+            if ($pct < 80) {
+                $weakTopics[] = [
+                    'label' => $label,
+                    'accuracy' => $pct,
+                    'correct' => $stat['correct'],
+                    'total' => $stat['total'],
+                    'zone' => $pct < 65 ? 'red' : 'amber',
+                    'topic_slug' => $topicRefs[$label]?->slug,
+                    'subtopic_id' => $topicRefs[$label]?->subtopics->first()?->id,
+                ];
+            }
+        }
+        usort($weakTopics, fn ($a, $b) => $a['accuracy'] <=> $b['accuracy']);
+
+        $total = count($results);
+        $score = $total > 0 ? round(($correctCount / $total) * 100, 2) : 0;
+
+        $attempt = QuestionAttempt::create([
+            'user_id' => $request->user()->id,
+            'topic_id' => $validated['topic_id'] ?? null,
+            'mode' => $validated['mode'],
+            'session_pack' => $validated['session_pack'] ?? null,
+            'total_questions' => $total,
+            'correct_count' => $correctCount,
+            'score' => $score,
+            'duration_seconds' => $validated['elapsed_seconds'] ?? 0,
+            'answers_json' => $answers,
+            'breakdown_json' => $breakdown,
+            'weak_topics_json' => $weakTopics,
+            'wrong_question_ids_json' => $wrongQuestionIds,
+        ]);
+
+        return view('practice.result', [
+            'attempt' => $attempt,
+            'results' => $results,
+            'breakdown' => $breakdown,
+            'weakTopics' => $weakTopics,
+            'topicRefs' => $topicRefs,
+        ]);
+    }
+
+    public function flashcards(Request $request): View
+    {
+        $topicId = $request->integer('topic_id');
+
+        $cards = Question::with('topic')
+            ->where('q_type', 'flashcard')
+            ->when($topicId, fn ($q) => $q->where('topic_id', $topicId))
+            ->orderBy('flashcard_confidence')
+            ->orderBy('id')
+            ->get();
+
+        return view('practice.flashcards', [
+            'cards' => $cards,
+            'topics' => Topic::orderBy('sort_order')->get(),
+            'activeTopicId' => $topicId,
+        ]);
+    }
+
+    public function rateFlashcard(Request $request, Question $question): RedirectResponse
+    {
+        $validated = $request->validate([
+            'confidence' => ['required', 'integer', 'in:1,2'],
+        ]);
+
+        $question->update([
+            'flashcard_confidence' => $validated['confidence'],
+            'last_reviewed_at' => now(),
+        ]);
+
+        return back()->with('status', $validated['confidence'] === 2 ? 'Kartu ditandai sudah hafal.' : 'Kartu ditandai untuk diulang lagi.');
+    }
+
+    public function storeQuestion(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'topic_id' => ['required', 'exists:topics,id'],
+            'q_type' => ['required', 'in:mcq,flashcard'],
+            'stem' => ['required', 'string'],
+            'option_a' => ['required_if:q_type,mcq', 'nullable', 'string'],
+            'option_b' => ['required_if:q_type,mcq', 'nullable', 'string'],
+            'option_c' => ['nullable', 'string'],
+            'option_d' => ['nullable', 'string'],
+            'option_e' => ['nullable', 'string'],
+            'correct_answer' => ['required', 'string'],
+            'explanation_md' => ['nullable', 'string'],
+            'source_ref' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $options = null;
+        if ($validated['q_type'] === 'mcq') {
+            $options = array_filter([
+                'A' => $validated['option_a'] ?? null,
+                'B' => $validated['option_b'] ?? null,
+                'C' => $validated['option_c'] ?? null,
+                'D' => $validated['option_d'] ?? null,
+                'E' => $validated['option_e'] ?? null,
+            ]);
+        }
+
+        Question::create([
+            'topic_id' => $validated['topic_id'],
+            'q_type' => $validated['q_type'],
+            'stem' => $validated['stem'],
+            'options' => $options,
+            'correct_answer' => $validated['q_type'] === 'mcq' ? strtoupper($validated['correct_answer']) : $validated['correct_answer'],
+            'explanation_md' => $validated['explanation_md'] ?? null,
+            'source_ref' => $validated['source_ref'] ?? 'Catatan Mandiri',
+        ]);
+
+        return back()->with('status', 'Item bank soal/flashcard baru berhasil ditambahkan.');
+    }
+}
