@@ -241,30 +241,56 @@
             </div>
 
             <div class="xl:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
-                <h2 class="text-base font-bold">Riwayat Skor Simulasi CAT</h2>
-                <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold">Log Tes &amp; Riwayat Simulasi CAT</h2>
+                        <p class="text-[11px] text-slate-500">Klik log tes untuk melihat list soal, pembahasan detail &amp; link referensi.</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                        {{ $totalAttempts }} log
+                    </span>
+                </div>
+                <div class="space-y-2.5 text-xs max-h-[420px] overflow-y-auto pr-1">
                     @forelse ($attempts as $att)
-                        <div class="rounded-xl border border-slate-100 dark:border-slate-800 p-3 flex items-center justify-between">
-                            <div>
-                                <div class="font-semibold text-slate-900 dark:text-white">
-                                    @if ($att->session_pack)
-                                        Simulasi Full #{{ str_replace('session_', '', $att->session_pack) }}
-                                    @elseif ($att->topic)
-                                        {{ $att->topic->short_label }}
-                                    @else
-                                        Latihan Gabungan
-                                    @endif
+                        @php $wrongTotal = max(0, $att->total_questions - $att->correct_count); @endphp
+                        <a href="{{ route('practice.attempts.show', $att) }}"
+                           class="group block rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5 hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 transition">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                                            @if ($att->session_pack)
+                                                Simulasi Full #{{ str_replace('session_', '', $att->session_pack) }}
+                                            @elseif ($att->topic)
+                                                {{ $att->topic->short_label }}
+                                            @else
+                                                Latihan Gabungan
+                                            @endif
+                                        </span>
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-medium {{ $att->mode === 'cat_simulation' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }}">
+                                            {{ $att->mode === 'cat_simulation' ? 'CAT Full' : 'Latihan' }}
+                                        </span>
+                                    </div>
+                                    <div class="text-slate-500 mt-1">
+                                        {{ $att->created_at->format('d M Y H:i') }} • Benar {{ $att->correct_count }}/{{ $att->total_questions }}
+                                        @if ($wrongTotal > 0)
+                                            <span class="text-rose-600 dark:text-rose-400 font-medium">({{ $wrongTotal }} salah)</span>
+                                        @endif
+                                        • {{ gmdate('i\m s\s', (int) $att->duration_seconds) }}
+                                    </div>
                                 </div>
-                                <div class="text-slate-500 mt-0.5">
-                                    {{ $att->created_at->format('d M Y H:i') }} • {{ $att->correct_count }}/{{ $att->total_questions }} Benar
+                                <div class="text-right shrink-0">
+                                    <div class="font-mono text-base font-bold {{ $att->score >= 80 ? 'text-emerald-600' : ($att->score >= 65 ? 'text-amber-600' : 'text-rose-600') }}">
+                                        {{ number_format($att->score, 0) }}
+                                    </div>
+                                    <div class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
+                                        Pembahasan →
+                                    </div>
                                 </div>
                             </div>
-                            <span class="font-mono text-base font-bold {{ $att->score >= 80 ? 'text-emerald-600' : ($att->score >= 65 ? 'text-amber-600' : 'text-rose-600') }}">
-                                {{ number_format($att->score, 0) }}
-                            </span>
-                        </div>
+                        </a>
                     @empty
-                        <p class="text-slate-500">Belum ada riwayat pengerjaan simulasi CAT.</p>
+                        <p class="text-slate-500">Belum ada riwayat pengerjaan simulasi CAT. Mulai kerjakan salah satu sesi untuk mencatat log tes pertama Anda.</p>
                     @endforelse
                 </div>
             </div>

@@ -31,6 +31,7 @@ class PrakomAppTest extends TestCase
             '/sscasn',
             '/practice',
             '/practice/quiz',
+            '/practice/attempts/1',
             '/practice/flashcards',
             '/journal',
             '/search',
@@ -250,6 +251,74 @@ class PrakomAppTest extends TestCase
         $this->assertCount(1, $attempt->wrong_question_ids_json);
     }
 
+    public function test_practice_log_attempt_shows_questions_explanations_and_reference_links(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $otherUser = User::factory()->create();
+        $topic = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $questions = Question::where('topic_id', $topic->id)
+            ->where('q_type', 'mcq')
+            ->take(5)
+            ->get();
+
+        $this->assertCount(5, $questions);
+
+        // 3 benar, 1 salah, 1 tidak dijawab (kosong)
+        $answers = [];
+        foreach ($questions as $index => $question) {
+            if ($index < 3) {
+                $answers[$question->id] = $question->correct_answer;
+            } elseif ($index === 3) {
+                $answers[$question->id] = $question->correct_answer === 'A' ? 'B' : 'A';
+            }
+        }
+
+        $this->actingAs($user)
+            ->post('/practice/quiz', [
+                'question_ids' => $questions->pluck('id')->all(),
+                'answers' => $answers,
+                'topic_id' => $topic->id,
+                'mode' => 'practice',
+                'elapsed_seconds' => 245,
+            ])
+            ->assertOk()
+            ->assertViewIs('practice.result');
+
+        $attempt = QuestionAttempt::where('user_id', $user->id)->latest('id')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/practice')
+            ->assertOk()
+            ->assertSee(route('practice.attempts.show', $attempt))
+            ->assertSee('Pembahasan →');
+
+        $detailResponse = $this->actingAs($user)
+            ->get(route('practice.attempts.show', $attempt))
+            ->assertOk()
+            ->assertViewIs('practice.result')
+            ->assertSee('Log Tes')
+            ->assertSee('Soal Nomor 1')
+            ->assertSee('Pembahasan Nomor 1')
+            ->assertSee('Daftar Nomor Soal')
+            ->assertSee('Pokok Materi / Kategori Soal')
+            ->assertSee('Evaluasi Kesalahan')
+            ->assertSee('Pembahasan Mendetail')
+            ->assertSee('Referensi &amp; Modul untuk Belajar Lebih Dalam', false)
+            ->assertSee('belum Anda jawab', false)
+            ->assertSee('Buka Rangkuman &amp; Catatan', false);
+
+        foreach ($questions as $question) {
+            $detailResponse->assertSee($question->stem, false);
+        }
+
+        $this->actingAs($otherUser)
+            ->get(route('practice.attempts.show', $attempt))
+            ->assertForbidden();
+    }
+
     public function test_secondary_study_flows_and_search(): void
     {
         Storage::fake('local');
@@ -269,7 +338,7 @@ class PrakomAppTest extends TestCase
             ->get('/practice')
             ->assertOk()
             ->assertSee('Strategi Ujian SKB 100% CAT BKN')
-            ->assertSee('Riwayat Skor Simulasi CAT')
+            ->assertSee('Log Tes')
             ->assertDontSee('Simulasi Wawancara (Metode STAR)');
         $this->actingAs($user)->get('/practice/flashcards')->assertOk();
         $this->actingAs($user)->get('/journal')->assertOk();

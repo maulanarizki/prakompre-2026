@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Question;
 use App\Models\QuestionAttempt;
+use App\Models\Resource;
 use App\Models\Topic;
 use App\Services\DiagnosticService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PracticeController extends Controller
@@ -29,7 +32,8 @@ class PracticeController extends Controller
 
         $attempts = $request->user()->questionAttempts()
             ->with('topic')
-            ->take(12)
+            ->orderByDesc('id')
+            ->take(25)
             ->get();
 
         $diagnostics = $diagnosticService->analyzeForUser($request->user());
@@ -40,6 +44,7 @@ class PracticeController extends Controller
             'sessionCounts' => $sessionCounts,
             'diagnostics' => $diagnostics,
             'attempts' => $attempts,
+            'totalAttempts' => $request->user()->questionAttempts()->count(),
             'totalMcq' => Question::where('q_type', 'mcq')->count(),
             'totalFlashcards' => Question::where('q_type', 'flashcard')->count(),
         ]);
@@ -107,50 +112,134 @@ class PracticeController extends Controller
             'elapsed_seconds' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $questions = Question::with(['topic.subtopics', 'topic.resources' => fn ($q) => $q->where('type', 'pdf')->orderBy('sort_order')])
+        $questionsMap = Question::with(['topic.subtopics', 'topic.resources' => fn ($q) => $q->orderBy('sort_order')])
             ->whereIn('id', $validated['question_ids'])
             ->get()
             ->keyBy('id');
 
+        $orderedQuestions = collect($validated['question_ids'])
+            ->map(fn ($id) => $questionsMap->get($id))
+            ->filter()
+            ->values();
+
         $answers = $validated['answers'] ?? [];
+        $review = $this->buildAttemptReviewData($orderedQuestions, $answers);
+
+        $attempt = QuestionAttempt::create([
+            'user_id' => $request->user()->id,
+            'topic_id' => $validated['topic_id'] ?? null,
+            'mode' => $validated['mode'],
+            'session_pack' => $validated['session_pack'] ?? null,
+            'total_questions' => $review['total'],
+            'correct_count' => $review['correct_count'],
+            'score' => $review['score'],
+            'duration_seconds' => $validated['elapsed_seconds'] ?? 0,
+            'answers_json' => $answers,
+            'breakdown_json' => $review['breakdown'],
+            'weak_topics_json' => $review['weak_topics'],
+            'wrong_question_ids_json' => $review['wrong_question_ids'],
+        ]);
+
+        return view('practice.result', [
+            'attempt' => $attempt->load('topic'),
+            'results' => $review['results'],
+            'breakdown' => $review['breakdown'],
+            'weakTopics' => $review['weak_topics'],
+            'topicRefs' => $review['topic_refs'],
+            'isLogView' => false,
+        ]);
+    }
+
+    /**
+     * Menampilkan log detail satu sesi pengerjaan tes beserta soal, pembahasan, dan link referensi materi.
+     */
+    public function showAttempt(Request $request, QuestionAttempt $attempt): View
+    {
+        abort_unless($attempt->user_id === $request->user()->id, 403);
+
+        $answers = $attempt->answers_json ?? [];
+        $questionIds = collect(array_keys($answers))
+            ->merge($attempt->wrong_question_ids_json ?? [])
+            ->map(fn ($id) => (int) $id)
+            ->filter(fn ($id) => $id > 0)
+            ->unique()
+            ->values()
+            ->all();
+
+        $questions = empty($questionIds)
+            ? collect()
+            : Question::with(['topic.subtopics', 'topic.resources' => fn ($q) => $q->orderBy('sort_order')])
+                ->whereIn('id', $questionIds)
+                ->orderBy('topic_id')
+                ->orderBy('id')
+                ->get();
+
+        $review = $this->buildAttemptReviewData($questions, $answers);
+
+        return view('practice.result', [
+            'attempt' => $attempt->load('topic'),
+            'results' => $review['results'],
+            'breakdown' => $review['breakdown'],
+            'weakTopics' => $review['weak_topics'],
+            'topicRefs' => $review['topic_refs'],
+            'isLogView' => true,
+        ]);
+    }
+
+    /**
+     * @param  Collection<int, Question>  $questions
+     * @param  array<int|string, mixed>  $answers
+     * @return array{
+     *     results: array<int, array<string, mixed>>,
+     *     breakdown: array<string, array{total: int, correct: int}>,
+     *     weak_topics: array<int, array<string, mixed>>,
+     *     topic_refs: array<string, Topic>,
+     *     correct_count: int,
+     *     wrong_question_ids: array<int, int>,
+     *     total: int,
+     *     score: float
+     * }
+     */
+    private function buildAttemptReviewData(Collection $questions, array $answers): array
+    {
         $correctCount = 0;
         $breakdown = [];
         $topicRefs = [];
         $wrongQuestionIds = [];
         $results = [];
 
-        foreach ($validated['question_ids'] as $qId) {
-            $q = $questions->get($qId);
-            if (! $q) {
-                continue;
-            }
-
-            $userAns = $answers[$qId] ?? null;
+        foreach ($questions as $q) {
+            $userAns = $answers[$q->id] ?? $answers[(string) $q->id] ?? null;
             $isCorrect = $userAns !== null && strtoupper((string) $userAns) === strtoupper((string) $q->correct_answer);
+
             if ($isCorrect) {
                 $correctCount++;
             } else {
                 $wrongQuestionIds[] = $q->id;
             }
 
-            $topicLabel = $q->topic->short_label;
+            $topicLabel = $q->topic?->short_label ?? 'Umum';
             $breakdown[$topicLabel] ??= ['total' => 0, 'correct' => 0];
             $breakdown[$topicLabel]['total']++;
             if ($isCorrect) {
                 $breakdown[$topicLabel]['correct']++;
             }
-            $topicRefs[$topicLabel] ??= $q->topic;
+            if ($q->topic) {
+                $topicRefs[$topicLabel] ??= $q->topic;
+            }
 
             $results[] = [
                 'question' => $q,
-                'user_answer' => $userAns,
+                'user_answer' => $userAns ? strtoupper((string) $userAns) : null,
                 'is_correct' => $isCorrect,
+                'references' => $this->findRelevantResourcesForQuestion($q),
+                'primary_subtopic' => $q->topic?->subtopics?->first(),
             ];
         }
 
         $weakTopics = [];
         foreach ($breakdown as $label => $stat) {
-            $pct = $stat['total'] > 0 ? round(($stat['correct'] / $stat['total']) * 100) : 0;
+            $pct = $stat['total'] > 0 ? (int) round(($stat['correct'] / $stat['total']) * 100) : 0;
             if ($pct < 80) {
                 $weakTopics[] = [
                     'label' => $label,
@@ -166,30 +255,77 @@ class PracticeController extends Controller
         usort($weakTopics, fn ($a, $b) => $a['accuracy'] <=> $b['accuracy']);
 
         $total = count($results);
-        $score = $total > 0 ? round(($correctCount / $total) * 100, 2) : 0;
+        $score = $total > 0 ? round(($correctCount / $total) * 100, 2) : 0.0;
 
-        $attempt = QuestionAttempt::create([
-            'user_id' => $request->user()->id,
-            'topic_id' => $validated['topic_id'] ?? null,
-            'mode' => $validated['mode'],
-            'session_pack' => $validated['session_pack'] ?? null,
-            'total_questions' => $total,
-            'correct_count' => $correctCount,
-            'score' => $score,
-            'duration_seconds' => $validated['elapsed_seconds'] ?? 0,
-            'answers_json' => $answers,
-            'breakdown_json' => $breakdown,
-            'weak_topics_json' => $weakTopics,
-            'wrong_question_ids_json' => $wrongQuestionIds,
-        ]);
-
-        return view('practice.result', [
-            'attempt' => $attempt,
+        return [
             'results' => $results,
             'breakdown' => $breakdown,
-            'weakTopics' => $weakTopics,
-            'topicRefs' => $topicRefs,
-        ]);
+            'weak_topics' => $weakTopics,
+            'topic_refs' => $topicRefs,
+            'correct_count' => $correctCount,
+            'wrong_question_ids' => $wrongQuestionIds,
+            'total' => $total,
+            'score' => $score,
+        ];
+    }
+
+    /**
+     * Memilih maksimal 3 referensi modul/PDF paling relevan untuk belajar lebih dalam dari suatu soal.
+     *
+     * @return Collection<int, resource>
+     */
+    private function findRelevantResourcesForQuestion(Question $question): Collection
+    {
+        $resources = $question->topic?->resources;
+        if (! $resources || $resources->isEmpty()) {
+            return collect();
+        }
+
+        $haystack = Str::lower(implode(' ', [
+            (string) $question->source_ref,
+            (string) $question->stem,
+            (string) $question->explanation_md,
+        ]));
+
+        $stopWords = [
+            'yang', 'dan', 'atau', 'untuk', 'pada', 'dalam', 'dari', 'dengan', 'adalah', 'sebagai',
+            'tentang', 'modul', 'pranata', 'komputer', 'bps', 'tahun', 'nomor', 'data', 'sistem',
+            'manajemen', 'teknologi', 'informasi', 'nasional', 'tingkat', 'ahli', 'pertama',
+        ];
+
+        $tokens = collect(preg_split('/[^a-z0-9]+/', $haystack) ?: [])
+            ->filter(fn (string $tok) => strlen($tok) >= 3 && ! in_array($tok, $stopWords, true))
+            ->unique()
+            ->values();
+
+        return $resources
+            ->map(function (Resource $resource) use ($tokens): array {
+                $targetText = Str::lower(implode(' ', [
+                    (string) $resource->title,
+                    (string) $resource->description,
+                    (string) $resource->external_url,
+                ]));
+
+                $score = 0;
+                foreach ($tokens as $token) {
+                    if (str_contains($targetText, $token)) {
+                        $score += 2;
+                    }
+                }
+
+                if ($resource->type === 'link' || $resource->type === 'pdf') {
+                    $score += 1;
+                }
+
+                return [
+                    'resource' => $resource,
+                    'score' => $score,
+                ];
+            })
+            ->sortByDesc('score')
+            ->take(3)
+            ->pluck('resource')
+            ->values();
     }
 
     public function flashcards(Request $request): View

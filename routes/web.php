@@ -72,10 +72,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/sscasn/checklists/{checklist}/toggle', [SscasnController::class, 'toggleChecklist'])->name('sscasn.toggle-checklist');
     Route::patch('/sscasn/milestones/{milestone}', [SscasnController::class, 'updateMilestone'])->name('sscasn.update-milestone');
 
-    // Practice CAT, Flashcards & Wawancara
+    // Practice CAT & Flashcards
     Route::get('/practice', [PracticeController::class, 'index'])->name('practice.index');
     Route::get('/practice/quiz', [PracticeController::class, 'quiz'])->name('practice.quiz');
     Route::post('/practice/quiz', [PracticeController::class, 'submitQuiz'])->name('practice.submit-quiz');
+    Route::get('/practice/attempts/{attempt}', [PracticeController::class, 'showAttempt'])->name('practice.attempts.show');
     Route::get('/practice/flashcards', [PracticeController::class, 'flashcards'])->name('practice.flashcards');
     Route::post('/practice/flashcards/{question}/rate', [PracticeController::class, 'rateFlashcard'])->name('practice.rate-flashcard');
     Route::post('/practice/questions', [PracticeController::class, 'storeQuestion'])->name('practice.store-question');
