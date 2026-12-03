@@ -10,8 +10,13 @@
                     Kelola syarat penggunaan nilai SKD TA 2024, checklist 2 dokumen wajib BPS, dan jadwal seleksi Pranata Komputer Ahli Pertama.
                 </p>
             </div>
-            <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 px-3.5 py-2 text-xs text-blue-800 dark:text-blue-200">
-                Formasi: <strong>{{ $formation['title'] }}</strong> ({{ $formation['short_agency'] }}) • Kuota: <strong>{{ $formation['quota'] }} Formasi</strong> • Min. IPK: <strong>{{ number_format($formation['min_ipk'], 2) }}</strong>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 px-3.5 py-2 text-xs text-blue-800 dark:text-blue-200">
+                    Formasi: <strong>{{ $formation['title'] }}</strong> ({{ $formation['short_agency'] }}) • Kuota: <strong>{{ $formation['quota'] }} Formasi</strong> • Min. IPK: <strong>{{ number_format($formation['min_ipk'], 2) }}</strong>
+                </div>
+                <a href="{{ route('benchmarks.index') }}" class="rounded-xl bg-[#0F2A4A] hover:bg-blue-700 text-white px-3.5 py-2 text-xs font-semibold">
+                    Bandingkan Nilai SKD &amp; SKB Lulus →
+                </a>
             </div>
         </div>
 

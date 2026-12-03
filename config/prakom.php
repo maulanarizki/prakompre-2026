@@ -5,6 +5,7 @@ return [
 
     'modules_source_path' => env('PRAKOM_MODULES_SOURCE', base_path('../Modul Pranata Komputer Ahli Pertama')),
     'skb_pdf_source_path' => env('PRAKOM_SKB_PDF_SOURCE', base_path('../5457_Materi-Pokok-SKB-dengan-CAT-Pengadaan-CPNS-TA-2024.pdf')),
+    'benchmarks_source_path' => env('PRAKOM_BENCHMARKS_SOURCE', base_path('referensiskdskbprakom')),
 
     'formation' => [
         'title' => 'Pranata Komputer Ahli Pertama',

@@ -6,6 +6,7 @@ use App\Models\AdminChecklist;
 use App\Models\Question;
 use App\Models\QuestionAttempt;
 use App\Models\Resource;
+use App\Models\SelectionBenchmark;
 use App\Models\StudyNote;
 use App\Models\StudySession;
 use App\Models\Subtopic;
@@ -34,6 +35,7 @@ class PrakomAppTest extends TestCase
             '/practice/attempts/1',
             '/practice/flashcards',
             '/journal',
+            '/benchmarks',
             '/search',
             '/profile',
             '/profile/avatar',
@@ -47,6 +49,8 @@ class PrakomAppTest extends TestCase
         $this->post('/practice/quiz', [])->assertRedirect('/login');
         $this->post('/journal', [])->assertRedirect('/login');
         $this->post('/notes', [])->assertRedirect('/login');
+        $this->post('/benchmarks/sync', [])->assertRedirect('/login');
+        $this->post('/benchmarks/upload', [])->assertRedirect('/login');
     }
 
     public function test_public_registration_is_blocked_when_disabled(): void
@@ -458,5 +462,46 @@ class PrakomAppTest extends TestCase
 
         $this->assertCount(count($expectedWrongIds), $retryQuestions);
         $this->assertEqualsCanonicalizing($expectedWrongIds, $retryQuestions->pluck('id')->all());
+    }
+
+    public function test_selection_benchmarks_seeded_filtered_and_synced_cleanly(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+
+        $this->assertSame(41, SelectionBenchmark::count());
+        $this->assertSame(
+            0,
+            SelectionBenchmark::where('formation_name', '!=', 'PRANATA KOMPUTER AHLI PERTAMA')->count()
+        );
+
+        $this->actingAs($user)
+            ->get('/benchmarks')
+            ->assertOk()
+            ->assertSee('Benchmark Rincian Nilai SKD')
+            ->assertSee('Badan Kepegawaian Negara')
+            ->assertSee('Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi')
+            ->assertSee('Pemerintah Provinsi Jawa Timur')
+            ->assertSee('BENNO PUTRA SITINJAK')
+            ->assertDontSee('PRANATA KOMPUTER TERAMPIL');
+
+        $this->actingAs($user)
+            ->get('/benchmarks?institution='.urlencode('Pemerintah Provinsi Jawa Timur').'&status_group=passed')
+            ->assertOk()
+            ->assertSee('ARIB RAHMAN SUTRISNA')
+            ->assertDontSee('MUHAMMAD BHUWANA PUTRA');
+
+        $this->actingAs($user)
+            ->get('/benchmarks?q=ELDY+KURNIADI')
+            ->assertOk()
+            ->assertSee('57.223');
+
+        $this->actingAs($user)
+            ->post('/benchmarks/sync')
+            ->assertRedirect();
+
+        $this->assertSame(41, SelectionBenchmark::count());
     }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\BenchmarkController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\PracticeController;
@@ -84,6 +85,11 @@ Route::middleware('auth')->group(function () {
     // Journal & Bekal JF Prakom 2027
     Route::get('/journal', [JournalController::class, 'index'])->name('journal.index');
     Route::post('/journal', [JournalController::class, 'store'])->name('journal.store');
+
+    // Benchmark Nilai SKD & SKB Pranata Komputer Ahli Pertama
+    Route::get('/benchmarks', [BenchmarkController::class, 'index'])->name('benchmarks.index');
+    Route::post('/benchmarks/sync', [BenchmarkController::class, 'syncLocal'])->name('benchmarks.sync');
+    Route::post('/benchmarks/upload', [BenchmarkController::class, 'uploadPdf'])->name('benchmarks.upload');
 
     // Global Search
     Route::get('/search', [SearchController::class, 'index'])->name('search.index');
