@@ -39,6 +39,63 @@ return [
         'skb_cat_effective' => 0.60,
     ],
 
+    'session_packs' => [
+        'session_1' => [
+            'key' => 'session_1',
+            'number' => 1,
+            'short_label' => 'Sesi 1 SKB Full',
+            'title' => 'Sesi 1: Simulasi Full #1',
+            'tier' => 'dasar',
+            'tier_label' => 'Dasar & Menengah',
+            'description' => 'Gabungan proporsional 6 Pokok Materi SKB Prakom (IT Enterprise, MLTI, Pengelolaan Data, Manrisk TI, Infrastruktur TI, SI & Multimedia). Soal unik tiap sesi.',
+        ],
+        'session_2' => [
+            'key' => 'session_2',
+            'number' => 2,
+            'short_label' => 'Sesi 2 SKB Full',
+            'title' => 'Sesi 2: Simulasi Full #2',
+            'tier' => 'dasar',
+            'tier_label' => 'Menengah & Kasus',
+            'description' => 'Latihan penuh 100 soal unik lintas 6 Pokok Materi dengan penekanan skenario operasional layanan, basis data, jaringan, dan keamanan.',
+        ],
+        'session_3' => [
+            'key' => 'session_3',
+            'number' => 3,
+            'short_label' => 'Sesi 3 SKB Full',
+            'title' => 'Sesi 3: Simulasi Full #3',
+            'tier' => 'dasar',
+            'tier_label' => 'Komprehensif',
+            'description' => 'Tryout lengkap 100 soal unik mencakup pengayaan evaluasi SPBE, SQL modern, Zero Trust, cloud-native, dan rekayasa perangkat lunak.',
+        ],
+        'session_4' => [
+            'key' => 'session_4',
+            'number' => 4,
+            'short_label' => 'Sesi 4 SKB Full (HOTS)',
+            'title' => 'Sesi 4: Simulasi Full #4 (HOTS Kasus)',
+            'tier' => 'hots',
+            'tier_label' => 'HOTS • Anti-Tebak',
+            'description' => 'Studi kasus implementasi & komparasi konsep ketat lintas 6 materi dengan pengecoh simetris serta pembahasan detail seluruh opsi A–E.',
+        ],
+        'session_5' => [
+            'key' => 'session_5',
+            'number' => 5,
+            'short_label' => 'Sesi 5 SKB Full (HOTS)',
+            'title' => 'Sesi 5: Simulasi Full #5 (HOTS Teknis)',
+            'tier' => 'hots',
+            'tier_label' => 'HOTS • Kalkulasi & Trace',
+            'description' => 'Analisis kueri SQL & isolasi, kalkulasi CIDR/RAID/SLA/risiko ALE/multimedia, troubleshooting jaringan, serta pembahasan menyeluruh tiap opsi.',
+        ],
+        'session_6' => [
+            'key' => 'session_6',
+            'number' => 6,
+            'short_label' => 'Sesi 6 SKB Full (HOTS)',
+            'title' => 'Sesi 6: Simulasi Full #6 (Tryout Akbar)',
+            'tier' => 'hots',
+            'tier_label' => 'HOTS • Regulasi & Multi-Domain',
+            'description' => 'Uji ketahanan akhir berstandar CAT BKN pada batas kewenangan Ahli Pertama, SPBE/SDI/UU PDP/BSSN, dan trade-off arsitektur enterprise.',
+        ],
+    ],
+
     'official_links' => [
         [
             'title' => 'Portal SSCASN BKN',

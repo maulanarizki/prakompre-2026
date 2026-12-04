@@ -214,8 +214,8 @@
                                 </div>
 
                                 {{-- Pertanyaan --}}
-                                <div class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">
-                                    {!! \App\Support\Markdown::toHtml($q->stem) !!}
+                                <div class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed space-y-2">
+                                    {!! \App\Support\Markdown::toHtml($q->stem, true) !!}
                                 </div>
 
                                 {{-- Pilihan A-E --}}
@@ -303,7 +303,7 @@
                                     @endif
 
                                     <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-4 text-xs sm:text-sm space-y-2">
-                                        <div class="font-bold text-slate-800 dark:text-slate-100">Pembahasan Mendetail</div>
+                                        <div class="font-bold text-slate-800 dark:text-slate-100">Pembahasan Mendetail &amp; Analisis Semua Opsi</div>
                                         @if ($q->explanation_md)
                                             <div class="markdown-prose text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                                                 {!! \App\Support\Markdown::toHtml($q->explanation_md) !!}

@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CurriculumSeeder::class,
             QuestionSeeder::class,
             BankSoal300Seeder::class,
+            BankSoalAdvancedSeeder::class,
             BenchmarkSeeder::class,
         ]);
     }

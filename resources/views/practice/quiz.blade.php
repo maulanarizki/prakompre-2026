@@ -138,7 +138,11 @@
                                 Soal #<span x-text="current.number"></span> dari <span x-text="questions.length"></span> • <span x-text="current.topic"></span>
                             </span>
                             <div class="flex items-center gap-2">
-                                <span class="uppercase font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500" x-text="current.difficulty"></span>
+                                @if ($mode === 'cat_simulation')
+                                    <span class="uppercase font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">CAT BKN</span>
+                                @else
+                                    <span class="uppercase font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500" x-text="current.difficulty"></span>
+                                @endif
                                 <button @click="toggleFlag(current.id)" type="button"
                                         :class="flagged[current.id] ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'"
                                         class="rounded-lg px-2.5 py-1 cursor-pointer">
@@ -147,7 +151,7 @@
                             </div>
                         </div>
 
-                        <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed" x-text="current.stem"></p>
+                        <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed whitespace-pre-line" x-text="current.stem"></p>
 
                         <div class="space-y-2.5">
                             <template x-for="(optText, optKey) in current.options" :key="current.id + '-' + optKey">

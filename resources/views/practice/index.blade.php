@@ -2,9 +2,9 @@
     <div x-data="{ showAdd: false, qType: 'mcq' }" class="space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Simulasi SKB Pranata Komputer (300+ Soal) &amp; Analisa Kelemahan</h1>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Simulasi SKB Pranata Komputer (600+ Soal) &amp; Analisa Kelemahan</h1>
                 <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    3 Sesi SKB Full gabungan 6 Pokok Materi (100 soal × 90 menit/sesi) + diagnosa otomatis materi yang masih lemah.
+                    6 Sesi SKB Full gabungan 6 Pokok Materi (100 soal × 90 menit/sesi) — Sesi 1–3 Dasar/Menengah &amp; Sesi 4–6 Lanjutan HOTS Anti-Tebak + diagnosa otomatis materi yang masih lemah.
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -19,54 +19,125 @@
             </div>
         </div>
 
-        {{-- 3 SESI SIMULASI SKB FULL --}}
-        <section class="space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-900 dark:text-white">3 Paket Sesi Simulasi SKB CAT Full (Standar BKN)</h2>
+        {{-- 6 SESI SIMULASI SKB FULL --}}
+        @php
+            $basicPacks = $sessionPacks->where('tier', 'dasar');
+            $hotsPacks = $sessionPacks->where('tier', 'hots');
+        @endphp
+        <section class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">6 Paket Sesi Simulasi SKB CAT Full (Standar BKN)</h2>
                 <span class="text-xs font-mono text-slate-500">Total Bank MCQ: {{ $totalMcq }} soal</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                @foreach (['session_1' => 'Sesi 1: Simulasi Full #1', 'session_2' => 'Sesi 2: Simulasi Full #2', 'session_3' => 'Sesi 3: Simulasi Full #3'] as $packKey => $packTitle)
-                    @php
-                        $stat = $diagnostics['session_stats'][$packKey];
-                        $count = $sessionCounts[$packKey] ?? 0;
-                    @endphp
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-xs">
-                        <div>
-                            <div class="flex items-center justify-between text-xs mb-2">
-                                <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200">
-                                    {{ $count }} Soal • 90 Menit
-                                </span>
-                                @if ($stat['attempts'] > 0)
-                                    <span class="px-2 py-0.5 rounded-full font-mono font-bold {{ $stat['best_score'] >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' }}">
-                                        Terbaik: {{ number_format($stat['best_score'], 0) }}
-                                    </span>
-                                @else
-                                    <span class="text-slate-400">Belum Dikerjakan</span>
-                                @endif
-                            </div>
-                            <h3 class="font-bold text-base text-slate-900 dark:text-white">{{ $packTitle }}</h3>
-                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                Gabungan proporsional 6 Pokok Materi SKB Prakom (IT Enterprise, MLTI, Pengelolaan Data, Manrisk TI, Infrastruktur TI, SI &amp; Multimedia). Soal unik tiap sesi.
-                            </p>
-                        </div>
-
-                        <div class="space-y-2">
-                            @if ($stat['latest_score'] !== null)
-                                <div class="text-xs text-slate-500 flex justify-between">
-                                    <span>Terakhir: <strong>{{ number_format($stat['latest_score'], 0) }}/100</strong></span>
-                                    <span>{{ $stat['attempts'] }}x percobaan</span>
-                                </div>
-                            @endif
-                            <a href="{{ route('practice.quiz', ['session_pack' => $packKey]) }}"
-                               class="block w-full text-center rounded-xl bg-[#0F2A4A] hover:bg-blue-700 text-white py-2.5 text-sm font-semibold transition">
-                                {{ $stat['attempts'] > 0 ? 'Kerjakan Ulang ' . $packTitle : 'Mulai ' . $packTitle . ' →' }}
-                            </a>
+            {{-- Paket Lanjutan HOTS (Sesi 4-6) --}}
+            @if ($hotsPacks->isNotEmpty())
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">BARU • HOTS ANTI-TEBAK</span>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">
+                                Sesi 4–6: Level Lanjutan, Studi Kasus, Kalkulasi &amp; Pembahasan Lengkap A–E
+                            </h3>
                         </div>
                     </div>
-                @endforeach
-            </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        @foreach ($hotsPacks as $packKey => $packMeta)
+                            @php
+                                $stat = $diagnostics['session_stats'][$packKey] ?? ['attempts' => 0, 'latest_score' => null, 'best_score' => null];
+                                $count = $sessionCounts[$packKey] ?? 0;
+                            @endphp
+                            <div class="rounded-2xl bg-gradient-to-b from-indigo-50/70 to-white dark:from-indigo-950/25 dark:to-slate-900 border border-indigo-200 dark:border-indigo-800/70 p-5 flex flex-col justify-between gap-4 shadow-xs">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+                                            {{ $count }} Soal • 90 Menit
+                                        </span>
+                                        @if ($stat['attempts'] > 0)
+                                            <span class="px-2 py-0.5 rounded-full font-mono font-bold {{ $stat['best_score'] >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' }}">
+                                                Terbaik: {{ number_format($stat['best_score'], 0) }}
+                                            </span>
+                                        @else
+                                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                                {{ $packMeta['tier_label'] }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <h4 class="font-bold text-base text-slate-900 dark:text-white">{{ $packMeta['title'] }}</h4>
+                                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        {{ $packMeta['description'] }}
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2">
+                                    @if ($stat['latest_score'] !== null)
+                                        <div class="text-xs text-slate-500 flex justify-between">
+                                            <span>Terakhir: <strong>{{ number_format($stat['latest_score'], 0) }}/100</strong></span>
+                                            <span>{{ $stat['attempts'] }}x percobaan</span>
+                                        </div>
+                                    @endif
+                                    <a href="{{ route('practice.quiz', ['session_pack' => $packKey]) }}"
+                                       class="block w-full text-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 text-sm font-semibold transition">
+                                        {{ $stat['attempts'] > 0 ? 'Kerjakan Ulang ' . $packMeta['title'] : 'Mulai ' . $packMeta['title'] . ' →' }}
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Paket Dasar & Menengah (Sesi 1-3) --}}
+            @if ($basicPacks->isNotEmpty())
+                <div class="space-y-2.5">
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
+                        Sesi 1–3: Pondasi Konsep &amp; Komprehensif Standar
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        @foreach ($basicPacks as $packKey => $packMeta)
+                            @php
+                                $stat = $diagnostics['session_stats'][$packKey] ?? ['attempts' => 0, 'latest_score' => null, 'best_score' => null];
+                                $count = $sessionCounts[$packKey] ?? 0;
+                            @endphp
+                            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-xs">
+                                <div>
+                                    <div class="flex items-center justify-between text-xs mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200">
+                                            {{ $count }} Soal • 90 Menit
+                                        </span>
+                                        @if ($stat['attempts'] > 0)
+                                            <span class="px-2 py-0.5 rounded-full font-mono font-bold {{ $stat['best_score'] >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' }}">
+                                                Terbaik: {{ number_format($stat['best_score'], 0) }}
+                                            </span>
+                                        @else
+                                            <span class="text-slate-400">Belum Dikerjakan</span>
+                                        @endif
+                                    </div>
+                                    <h4 class="font-bold text-base text-slate-900 dark:text-white">{{ $packMeta['title'] }}</h4>
+                                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                        {{ $packMeta['description'] }}
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2">
+                                    @if ($stat['latest_score'] !== null)
+                                        <div class="text-xs text-slate-500 flex justify-between">
+                                            <span>Terakhir: <strong>{{ number_format($stat['latest_score'], 0) }}/100</strong></span>
+                                            <span>{{ $stat['attempts'] }}x percobaan</span>
+                                        </div>
+                                    @endif
+                                    <a href="{{ route('practice.quiz', ['session_pack' => $packKey]) }}"
+                                       class="block w-full text-center rounded-xl bg-[#0F2A4A] hover:bg-blue-700 text-white py-2.5 text-sm font-semibold transition">
+                                        {{ $stat['attempts'] > 0 ? 'Kerjakan Ulang ' . $packMeta['title'] : 'Mulai ' . $packMeta['title'] . ' →' }}
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </section>
 
         {{-- ANALISA KELEMAHAN MATERI (DIAGNOSTIC PANEL) --}}

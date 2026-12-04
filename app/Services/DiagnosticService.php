@@ -26,11 +26,16 @@ class DiagnosticService
         }
 
         $wrongIds = [];
-        $sessionStats = [
-            'session_1' => ['label' => 'Sesi 1 SKB Full', 'attempts' => 0, 'latest_score' => null, 'best_score' => null, 'latest_at' => null],
-            'session_2' => ['label' => 'Sesi 2 SKB Full', 'attempts' => 0, 'latest_score' => null, 'best_score' => null, 'latest_at' => null],
-            'session_3' => ['label' => 'Sesi 3 SKB Full', 'attempts' => 0, 'latest_score' => null, 'best_score' => null, 'latest_at' => null],
-        ];
+        $sessionStats = [];
+        foreach (config('prakom.session_packs', []) as $packKey => $packMeta) {
+            $sessionStats[$packKey] = [
+                'label' => $packMeta['short_label'] ?? $packKey,
+                'attempts' => 0,
+                'latest_score' => null,
+                'best_score' => null,
+                'latest_at' => null,
+            ];
+        }
 
         foreach ($attempts as $att) {
             if ($att->session_pack && isset($sessionStats[$att->session_pack])) {
@@ -97,7 +102,7 @@ class DiagnosticService
             ->sortByDesc('accuracy')
             ->values();
 
-        $fullAttempts = $attempts->whereIn('session_pack', ['session_1', 'session_2', 'session_3']);
+        $fullAttempts = $attempts->whereIn('session_pack', array_keys($sessionStats));
         $avgFullScore = $fullAttempts->isNotEmpty() ? round($fullAttempts->avg('score'), 2) : null;
 
         return [

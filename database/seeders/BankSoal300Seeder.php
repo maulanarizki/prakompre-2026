@@ -10,15 +10,20 @@ class BankSoal300Seeder extends Seeder
 {
     public function run(): void
     {
+        self::seedDirectory(database_path('seeders/data/bank_soal'));
+    }
+
+    public static function seedDirectory(string $directory): void
+    {
         $topics = Topic::pluck('id', 'code');
 
         $fileMap = [
-            'PRAKOM-01' => database_path('seeders/data/bank_soal/prakom_01.php'),
-            'PRAKOM-02' => database_path('seeders/data/bank_soal/prakom_02.php'),
-            'PRAKOM-03' => database_path('seeders/data/bank_soal/prakom_03.php'),
-            'PRAKOM-04' => database_path('seeders/data/bank_soal/prakom_04.php'),
-            'PRAKOM-05' => database_path('seeders/data/bank_soal/prakom_05.php'),
-            'PRAKOM-06' => database_path('seeders/data/bank_soal/prakom_06.php'),
+            'PRAKOM-01' => $directory.'/prakom_01.php',
+            'PRAKOM-02' => $directory.'/prakom_02.php',
+            'PRAKOM-03' => $directory.'/prakom_03.php',
+            'PRAKOM-04' => $directory.'/prakom_04.php',
+            'PRAKOM-05' => $directory.'/prakom_05.php',
+            'PRAKOM-06' => $directory.'/prakom_06.php',
         ];
 
         foreach ($fileMap as $topicCode => $path) {

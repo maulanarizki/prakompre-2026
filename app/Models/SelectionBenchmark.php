@@ -83,4 +83,50 @@ class SelectionBenchmark extends Model
             ->map(fn (array $p) => ($p['method'] ?? 'SKB').': '.($p['scale_100'] ?? $p['raw'] ?? '-').' ('.$p['weight'].')')
             ->implode(' • ');
     }
+
+    public function explicitCatScale100(): ?float
+    {
+        foreach (($this->skb_breakdown_json ?? []) as $part) {
+            $method = strtoupper((string) ($part['method'] ?? ''));
+            if (str_contains($method, 'CAT')) {
+                return isset($part['scale_100']) ? (float) $part['scale_100'] : null;
+            }
+        }
+
+        return null;
+    }
+
+    public function hasExplicitCatScore(): bool
+    {
+        return $this->explicitCatScale100() !== null;
+    }
+
+    public function catWeightedScore(): ?float
+    {
+        $cat = $this->explicitCatScale100();
+
+        return $cat !== null ? round($cat * 0.60, 3) : null;
+    }
+
+    public function catOnlyFinalScore(): ?float
+    {
+        $cat60 = $this->catWeightedScore();
+
+        return $cat60 !== null ? round(((float) $this->skd_weighted) + $cat60, 3) : null;
+    }
+
+    public function comparableSkb100(): float
+    {
+        return $this->explicitCatScale100() ?? (float) $this->skb_total;
+    }
+
+    public function comparableSkbWeighted(): float
+    {
+        return $this->catWeightedScore() ?? (float) $this->skb_weighted;
+    }
+
+    public function comparableFinalScore(): float
+    {
+        return $this->catOnlyFinalScore() ?? (float) $this->final_score;
+    }
 }

@@ -390,15 +390,26 @@ class PrakomAppTest extends TestCase
         $this->assertSame(1, StudySession::where('user_id', $user->id)->count());
     }
 
-    public function test_three_full_skb_sessions_have_100_unique_questions_diagnostics_and_retry_wrong(): void
+    public function test_six_full_skb_sessions_have_100_unique_questions_diagnostics_and_retry_wrong(): void
     {
         Storage::fake('local');
         $this->seed();
 
         $user = User::where('email', 'prakom@bps.local')->firstOrFail();
         $allStems = collect();
+        $sessionPacks = array_keys(config('prakom.session_packs', []));
 
-        foreach (['session_1', 'session_2', 'session_3'] as $pack) {
+        $this->assertSame(['session_1', 'session_2', 'session_3', 'session_4', 'session_5', 'session_6'], $sessionPacks);
+
+        $this->actingAs($user)
+            ->get('/practice')
+            ->assertOk()
+            ->assertSee('Simulasi SKB Pranata Komputer (600+ Soal)')
+            ->assertSee('Sesi 4: Simulasi Full #4')
+            ->assertSee('Sesi 5: Simulasi Full #5')
+            ->assertSee('Sesi 6: Simulasi Full #6');
+
+        foreach ($sessionPacks as $pack) {
             $response = $this->actingAs($user)->get("/practice/quiz?session_pack={$pack}");
             $response->assertOk();
 
@@ -409,7 +420,7 @@ class PrakomAppTest extends TestCase
             $allStems = $allStems->merge($questions->pluck('stem'));
         }
 
-        $this->assertSame(300, $allStems->unique()->count(), 'Total 300 soal di 3 sesi harus semuanya unik.');
+        $this->assertSame(600, $allStems->unique()->count(), 'Total 600 soal di 6 sesi harus semuanya unik.');
 
         $topicRisk = Topic::where('code', 'PRAKOM-04')->firstOrFail();
         $session1Questions = Question::where('q_type', 'mcq')
@@ -464,6 +475,89 @@ class PrakomAppTest extends TestCase
         $this->assertEqualsCanonicalizing($expectedWrongIds, $retryQuestions->pluck('id')->all());
     }
 
+    public function test_advanced_sessions_4_to_6_enforce_anti_guessing_balance_and_full_option_explanations(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+
+        foreach (['session_4', 'session_5', 'session_6'] as $pack) {
+            $questions = Question::where('q_type', 'mcq')
+                ->where('session_pack', $pack)
+                ->get();
+
+            $this->assertCount(100, $questions, "{$pack} wajib berisi tepat 100 soal.");
+
+            $keyCounts = $questions->countBy('correct_answer')->all();
+            foreach (['A', 'B', 'C', 'D', 'E'] as $letter) {
+                $this->assertSame(20, $keyCounts[$letter] ?? 0, "{$pack} kunci {$letter} wajib tepat 20 soal.");
+            }
+
+            $this->assertSame(0, $questions->where('difficulty', 'mudah')->count(), "{$pack} tidak boleh berisi soal mudah.");
+
+            foreach ($questions as $question) {
+                $options = $question->options ?? [];
+                $this->assertSame(['A', 'B', 'C', 'D', 'E'], array_keys($options));
+
+                $lengths = array_map(fn (string $text): int => mb_strlen(trim($text)), $options);
+                $correctLen = $lengths[$question->correct_answer];
+                $wrongLens = array_values(array_diff_key($lengths, [$question->correct_answer => true]));
+                $avgWrongLen = array_sum($wrongLens) / count($wrongLens);
+
+                $this->assertLessThanOrEqual(
+                    1.28,
+                    $correctLen / max(1, $avgWrongLen),
+                    "{$pack} soal ID {$question->id} memiliki bias panjang opsi benar."
+                );
+
+                $explanation = (string) $question->explanation_md;
+                $this->assertStringContainsString('Analisis Jawaban Benar', $explanation);
+                $this->assertStringContainsString('Mengapa Opsi Lain Salah', $explanation);
+                $this->assertStringContainsString('Poin Kunci', $explanation);
+
+                foreach (['A', 'B', 'C', 'D', 'E'] as $letter) {
+                    if ($letter !== $question->correct_answer) {
+                        $this->assertStringContainsString("Opsi {$letter}", $explanation);
+                    }
+                }
+            }
+        }
+
+        // Verifikasi pengerjaan & Log Tes pada Sesi 5 menampilkan pembahasan lengkap & terdeteksi DiagnosticService
+        $this->actingAs($user)
+            ->get('/practice/quiz?session_pack=session_5')
+            ->assertOk()
+            ->assertSee('CAT BKN')
+            ->assertDontSee('x-text="current.difficulty"', false);
+
+        $session5Sample = Question::where('q_type', 'mcq')
+            ->where('session_pack', 'session_5')
+            ->take(5)
+            ->get();
+
+        $answers = [];
+        foreach ($session5Sample as $idx => $q) {
+            $answers[$q->id] = $idx === 0 ? ($q->correct_answer === 'A' ? 'B' : 'A') : $q->correct_answer;
+        }
+
+        $this->actingAs($user)
+            ->post('/practice/quiz', [
+                'question_ids' => $session5Sample->pluck('id')->all(),
+                'answers' => $answers,
+                'session_pack' => 'session_5',
+                'mode' => 'cat_simulation',
+                'elapsed_seconds' => 420,
+            ])
+            ->assertOk()
+            ->assertSee('Pembahasan Mendetail')
+            ->assertSee('Mengapa Opsi Lain Salah:');
+
+        $diagnostics = app(DiagnosticService::class)->analyzeForUser($user);
+        $this->assertSame(1, $diagnostics['session_stats']['session_5']['attempts']);
+        $this->assertSame(80.0, (float) $diagnostics['session_stats']['session_5']['latest_score']);
+    }
+
     public function test_selection_benchmarks_seeded_filtered_and_synced_cleanly(): void
     {
         Storage::fake('local');
@@ -480,7 +574,12 @@ class PrakomAppTest extends TestCase
         $this->actingAs($user)
             ->get('/benchmarks')
             ->assertOk()
-            ->assertSee('Benchmark Rincian Nilai SKD')
+            ->assertSee('Benchmark & Perankingan SKD + SKB CAT')
+            ->assertSee('Target Motivasi #1 SKD+CAT')
+            ->assertSee('MAULANA NURHENDRONOTO')
+            ->assertSee('71.982')
+            ->assertSee('Maulana Rizki (ANDA)')
+            ->assertSee('SKD-ONLY')
             ->assertSee('Badan Kepegawaian Negara')
             ->assertSee('Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi')
             ->assertSee('Pemerintah Provinsi Jawa Timur')
@@ -496,7 +595,27 @@ class PrakomAppTest extends TestCase
         $this->actingAs($user)
             ->get('/benchmarks?q=ELDY+KURNIADI')
             ->assertOk()
-            ->assertSee('57.223');
+            ->assertSee('56.873')
+            ->assertSee('(PDF: 57.223)');
+
+        QuestionAttempt::create([
+            'user_id' => $user->id,
+            'mode' => 'cat_simulation',
+            'session_pack' => 'session_1',
+            'total_questions' => 100,
+            'correct_count' => 75,
+            'score' => 75.00,
+            'duration_seconds' => 3600,
+        ]);
+
+        $this->actingAs($user)
+            ->get('/benchmarks')
+            ->assertOk()
+            ->assertSee('SIMULASI')
+            ->assertSee('Maulana Rizki (ANDA)')
+            ->assertSee('76.491')
+            ->assertSee('MAULANA NURHENDRONOTO')
+            ->assertSee('+4.509');
 
         $this->actingAs($user)
             ->post('/benchmarks/sync')

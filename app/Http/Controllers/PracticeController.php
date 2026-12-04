@@ -24,11 +24,16 @@ class PracticeController extends Controller
             'questions as flashcard_count' => fn ($q) => $q->where('q_type', 'flashcard'),
         ])->orderBy('sort_order')->get();
 
-        $sessionCounts = [
-            'session_1' => Question::where('q_type', 'mcq')->where('session_pack', 'session_1')->count(),
-            'session_2' => Question::where('q_type', 'mcq')->where('session_pack', 'session_2')->count(),
-            'session_3' => Question::where('q_type', 'mcq')->where('session_pack', 'session_3')->count(),
-        ];
+        $sessionPacks = collect(config('prakom.session_packs', []));
+        $rawSessionCounts = Question::where('q_type', 'mcq')
+            ->whereNotNull('session_pack')
+            ->selectRaw('session_pack, count(*) as total')
+            ->groupBy('session_pack')
+            ->pluck('total', 'session_pack');
+
+        $sessionCounts = $sessionPacks
+            ->mapWithKeys(fn (array $pack, string $key): array => [$key => (int) ($rawSessionCounts[$key] ?? 0)])
+            ->all();
 
         $attempts = $request->user()->questionAttempts()
             ->with('topic')
@@ -41,6 +46,7 @@ class PracticeController extends Controller
         return view('practice.index', [
             'topics' => $topics,
             'selectedTopicId' => $selectedTopicId,
+            'sessionPacks' => $sessionPacks,
             'sessionCounts' => $sessionCounts,
             'diagnostics' => $diagnostics,
             'attempts' => $attempts,
@@ -56,6 +62,7 @@ class PracticeController extends Controller
         $sessionPack = $request->query('session_pack');
         $retryWrong = $request->boolean('retry_wrong');
         $mode = $request->query('mode', $topicId ? 'practice' : 'cat_simulation');
+        $sessionPacks = config('prakom.session_packs', []);
 
         $query = Question::with('topic')->where('q_type', 'mcq');
 
@@ -67,12 +74,12 @@ class PracticeController extends Controller
                 : $query->whereIn('id', $wrongIds)->inRandomOrder()->get();
             $title = 'Latih Ulang Soal yang Pernah Salah';
             $durationSeconds = max($questions->count() * 60, 300);
-        } elseif (in_array($sessionPack, ['session_1', 'session_2', 'session_3'], true)) {
+        } elseif (is_string($sessionPack) && array_key_exists($sessionPack, $sessionPacks)) {
             $questions = $query->where('session_pack', $sessionPack)
                 ->orderBy('topic_id')
                 ->orderBy('id')
                 ->get();
-            $packNumber = str_replace('session_', '', $sessionPack);
+            $packNumber = $sessionPacks[$sessionPack]['number'] ?? str_replace('session_', '', $sessionPack);
             $title = "Simulasi SKB Full — Sesi {$packNumber} ({$questions->count()} Soal)";
             $durationSeconds = 90 * 60; // 90 menit standar CAT
             $mode = 'cat_simulation';
