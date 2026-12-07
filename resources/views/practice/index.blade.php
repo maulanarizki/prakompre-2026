@@ -35,7 +35,7 @@
                 <div class="space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">BARU • HOTS ANTI-TEBAK</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">BARU • HOTS ANTI-TEBAK</span>
                             <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">
                                 Sesi 4–6: Level Lanjutan, Studi Kasus, Kalkulasi &amp; Pembahasan Lengkap A–E
                             </h3>
@@ -48,10 +48,10 @@
                                 $stat = $diagnostics['session_stats'][$packKey] ?? ['attempts' => 0, 'latest_score' => null, 'best_score' => null];
                                 $count = $sessionCounts[$packKey] ?? 0;
                             @endphp
-                            <div class="rounded-2xl bg-gradient-to-b from-indigo-50/70 to-white dark:from-indigo-950/25 dark:to-slate-900 border border-indigo-200 dark:border-indigo-800/70 p-5 flex flex-col justify-between gap-4 shadow-xs">
+                            <div class="rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border-2 border-blue-200 dark:border-blue-800 p-5 flex flex-col justify-between gap-4 shadow-xs">
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2">
-                                        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+                                        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200">
                                             {{ $count }} Soal • 90 Menit
                                         </span>
                                         @if ($stat['attempts'] > 0)
@@ -78,7 +78,7 @@
                                         </div>
                                     @endif
                                     <a href="{{ route('practice.quiz', ['session_pack' => $packKey]) }}"
-                                       class="block w-full text-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 text-sm font-semibold transition">
+                                       class="block w-full text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white py-2.5 text-sm font-semibold transition shadow-xs">
                                         {{ $stat['attempts'] > 0 ? 'Kerjakan Ulang ' . $packMeta['title'] : 'Mulai ' . $packMeta['title'] . ' →' }}
                                     </a>
                                 </div>
@@ -159,7 +159,7 @@
 
             @if (!$diagnostics['has_attempts'])
                 <div class="rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50 p-4 text-xs sm:text-sm text-blue-900 dark:text-blue-200">
-                    Anda belum menyelesaikan simulasi SKB. Kerjakan <strong>Sesi 1: Simulasi Full #1</strong> di atas agar sistem memetakan materi mana yang masih lemah dan memberi rekomendasi modul PDF belajar.
+                    Anda belum menyelesaikan simulasi SKB. Kerjakan <strong>Sesi 4: Simulasi Full #4 (HOTS Kasus)</strong> di atas (atau Sesi 1–3 untuk pemanasan) agar sistem memetakan materi yang masih lemah dan memberi rekomendasi modul PDF belajar.
                 </div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -262,7 +262,10 @@
 
         {{-- Per-Topic Drill Launcher --}}
         <section class="space-y-3">
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Latihan Fokus per Pokok Materi (50+ Soal / Materi)</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Latihan Fokus per Pokok Materi (Prioritas Soal HOTS Sesi 4–6)</h2>
+                <span class="text-xs text-slate-500">Default mengambil soal level HOTS/Sulit (35 soal/sesi)</span>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                 @foreach ($topics->where('mcq_count', '>', 0) as $t)
                     <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col justify-between gap-3">
@@ -273,8 +276,8 @@
                         </div>
                         <div class="flex gap-2 text-xs">
                             <a href="{{ route('practice.quiz', ['topic_id' => $t->id]) }}"
-                               class="flex-1 text-center rounded-xl bg-blue-600 hover:bg-blue-500 text-white py-2.5 font-semibold">
-                                Latihan Topik
+                               class="flex-1 text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white py-2.5 font-semibold">
+                                Latihan HOTS Topik
                             </a>
                             @if ($t->flashcard_count > 0)
                                 <a href="{{ route('practice.flashcards', ['topic_id' => $t->id]) }}"

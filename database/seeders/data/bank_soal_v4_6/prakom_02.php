@@ -6,22 +6,22 @@ return [
         'session_pack' => 'session_4',
         'stem' => 'Ketika portal diseminasi statistik BPS mengalami lonjakan trafik ekstrem hingga tumbang saat rilis berita resmi inflasi, tim Layanan TI merangkai alur kerja respons terpadu mulai dari menerima laporan pengguna, memulihkan node cadangan, memperoleh patch memori dari tim pengembang, menguji kestabilan di staging, menerapkannya ke produksi, hingga mengevaluasi ulang mekanisme pemantauan. Dalam arsitektur ITIL 4, perbedaan paling tepat antara Service Value Chain (SVC) dengan rangkaian alur kerja spesifik kasus tersebut beserta sebutan aktivitas awalnya adalah...',
         'options' => [
-            'A' => 'SVC adalah daftar praktik teknis statis untuk insiden, sedangkan alur kasus tersebut adalah Service Portfolio yang diawali aktivitas Plan',
-            'B' => 'SVC adalah struktur organisasi hierarkis Service Desk, sedangkan alur kasus tersebut adalah Change Schedule yang diawali aktivitas Improve',
-            'C' => 'SVC adalah model operasi generik berisi enam aktivitas inti, sedangkan alur kasus tersebut adalah Value Stream yang diawali aktivitas Engage',
-            'D' => 'SVC adalah kontrak layanan antar-unit internal, sedangkan alur kasus tersebut adalah Continual Improvement Model yang diawali Design & Transition',
-            'E' => 'SVC adalah basis data relasi komponen infrastruktur, sedangkan alur kasus tersebut adalah Service Request Workflow yang diawali Obtain/Build',
+            'A' => 'SVC adalah keseluruhan ekosistem SVS termasuk Guiding Principles, sedangkan alur tersebut adalah Value Stream yang diawali aktivitas Plan',
+            'B' => 'SVC adalah alur kerja spesifik untuk satu skenario insiden, sedangkan sistem tersebut adalah Service Value System yang diawali Obtain/Build',
+            'C' => 'SVC adalah model operasi generik berisi enam aktivitas inti, sedangkan alur tersebut adalah Value Stream yang diawali aktivitas Engage',
+            'D' => 'SVC adalah kerangka siklus hidup berurutan ITIL v3, sedangkan alur tersebut adalah Value Stream yang diawali Design and Transition',
+            'E' => 'SVC adalah daftar 34 praktik teknis manajemen layanan, sedangkan alur tersebut adalah Service Portfolio yang diawali Deliver and Support',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
 **Analisis Jawaban Benar (Opsi C):**
-Dalam ITIL 4, **Service Value Chain (SVC)** adalah model operasi generik fleksibel yang terdiri atas enam aktivitas inti (*Plan, Improve, Engage, Design and Transition, Obtain/Build, Deliver and Support*). Untuk menjawab skenario kebutuhan tertentu (seperti penanganan insiden kritis yang memicu perbaikan kode), organisasi merangkai kombinasi langkah lintas aktivitas SVC tersebut menjadi satu **Value Stream** spesifik yang umumnya dipicu oleh permintaan/keluhan pemangku kepentingan di titik **Engage**.
+Dalam ITIL 4, **Service Value Chain (SVC)** adalah model operasi generik fleksibel yang terdiri atas enam aktivitas inti (*Plan, Improve, Engage, Design and Transition, Obtain/Build, Deliver and Support*). Untuk menjawab skenario kebutuhan tertentu (seperti penanganan insiden kritis yang memicu perbaikan kode), organisasi merangkai kombinasi langkah lintas aktivitas SVC tersebut menjadi satu **Value Stream** spesifik yang umumnya dipicu oleh interaksi/keluhan pemangku kepentingan di titik **Engage**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Service Portfolio* adalah kumpulan seluruh layanan (pipeline, katalog aktif, dan pensiun), bukan alur kerja eksekusi insiden; aktivitas *Plan* berfokus pada penyelarasan visi dan strategi lintas empat dimensi, bukan titik masuk laporan gangguan pengguna.
-- **Opsi B:** *Service Desk* merupakan praktik titik kontak tunggal pengguna (SPOC), bukan nama model operasi SVC, sedangkan *Change Schedule* hanyalah kalender koordinasi jadwal perubahan agar tidak terjadi bentrokan rilis.
-- **Opsi D:** Kontrak layanan internal disebut *OLA (Operational Level Agreement)*, bukan SVC; selain itu *Continual Improvement Model* adalah kerangka 7 langkah perbaikan berkelanjutan, sedangkan alur insiden dimulai dari interaksi pemangku kepentingan (*Engage*), bukan langsung *Design & Transition*.
-- **Opsi E:** Basis data relasi komponen infrastruktur adalah *CMDB*, bukan SVC; alur kasus tersebut merupakan *Incident & Change Value Stream*, bukan *Service Request Workflow* dan tidak diawali *Obtain/Build* sebelum keluhan diterima.
+- **Opsi A:** Keliru menyamakan SVC dengan keseluruhan *Service Value System (SVS)* yang mencakup *Guiding Principles*; selain itu alur respons gangguan dimulai dari interaksi pemangku kepentingan (*Engage*), bukan langsung penyusunan strategi di *Plan*.
+- **Opsi B:** Terbalik antara definisi *Value Stream* (alur kerja spesifik satu skenario) dengan SVC, serta menganggap titik masuk laporan gangguan berada di *Obtain/Build* alih-alih *Engage*.
+- **Opsi D:** Kerangka siklus hidup berurutan (*Strategy–Design–Transition–Operation*) merupakan model ITIL v3 bukan SVC ITIL 4, dan alur respons insiden masuk lewat *Engage* bukan langsung *Design and Transition*.
+- **Opsi E:** *Practices* merupakan kumpulan sumber daya organisasi (34 praktik) pendukung SVC bukan definisi SVC itu sendiri, sedangkan *Service Portfolio* adalah daftar layanan organisasi bukan alur eksekusi pemulihan insiden.
 
 **Poin Kunci Ujian:** SVC adalah model generik 6 aktivitas, sedangkan **Value Stream** adalah jalur urutan spesifik dari aktivitas SVC dan praktik untuk menciptakan nilai pada skenario tertentu.
 MD,
@@ -33,10 +33,10 @@ MD,
         'stem' => 'Untuk mendukung validasi identitas responden pada aplikasi sensus, BPS memutuskan tidak membangun mesin verifikasi sendiri melainkan berlangganan API kependudukan dari kementerian terkait dan mengintegrasikan konektor pihak ketiga ke dalam sistem. Dalam Service Value Chain ITIL 4, aktivitas manakah yang bertanggung jawab memastikan komponen API eksternal tersebut tersedia sesuai spesifikasi pada waktu dan lokasi yang dibutuhkan, serta apa perbedaannya dengan Design and Transition?',
         'options' => [
             'A' => 'Obtain/Build menjamin komponen tersedia sesuai spesifikasi, sedangkan Design and Transition memastikan layanan memenuhi kualitas dan biaya',
-            'B' => 'Design and Transition bertugas melakukan pengadaan lisensi API vendor, sedangkan Obtain/Build hanya mengatur pelatihan pengguna akhir sebelum rilis',
-            'C' => 'Deliver and Support bertugas menegosiasikan kontrak API eksternal, sedangkan Obtain/Build hanya menyusun arsitektur keamanan jaringan internal',
-            'D' => 'Engage bertugas menguji ketahanan beban API di lingkungan produksi, sedangkan Design and Transition hanya mengumpulkan permintaan tiket harian',
-            'E' => 'Plan bertugas menulis kode konektor integrasi antar-instansi, sedangkan Deliver and Support bertugas menyusun rencana anggaran pengadaan server',
+            'B' => 'Design and Transition menjamin komponen eksternal tersedia sesuai spesifikasi, sedangkan Obtain/Build mengelola kesesuaian kualitas serta anggaran',
+            'C' => 'Deliver and Support memastikan komponen pihak ketiga tersedia sesuai jadwal, sedangkan Obtain/Build memvalidasi kepuasan pengguna atas desain layanan',
+            'D' => 'Engage memastikan komponen integrasi dibangun sesuai spesifikasi, sedangkan Design and Transition mengevaluasi dukungan operasional harian tim',
+            'E' => 'Plan menjamin komponen API tersedia sesuai spesifikasi arsitektur, sedangkan Deliver and Support memverifikasi kelayakan kualitas transisi layanan',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -44,10 +44,10 @@ MD,
 Dalam ITIL 4 Service Value Chain, aktivitas **Obtain/Build** mencakup pengadaan komponen dari pihak eksternal (*obtain* — membeli, menyewa, berlangganan API/cloud) maupun pembangunan internal (*build*) agar komponen layanan tersedia tepat waktu sesuai spesifikasi. Sementara itu, **Design and Transition** memastikan layanan baru atau yang diubah memenuhi ekspektasi pemangku kepentingan terkait kualitas, biaya, dan ketepatan waktu rilis (*time-to-market*).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Pengadaan/perolehan komponen eksternal justru menjadi tujuan utama **Obtain/Build**, sedangkan pelatihan operasional dan kesiapan transisi ke produksi merupakan bagian dari transisi dan dukungan layanan, bukan definisi tunggal *Obtain/Build*.
-- **Opsi C:** **Deliver and Support** berfokus pada penyampaian layanan operasional harian dan pemenuhan SLA, bukan negosiasi kontrak pengadaan komponen baru; penyusunan arsitektur merupakan praktik di bawah *Plan* dan *Design*.
-- **Opsi D:** **Engage** berfungsi membangun pemahaman kebutuhan dan hubungan transparan dengan pemangku kepentingan, bukan pengujian beban API teknis; pengumpulan tiket harian terjadi di *Service Desk* (*Deliver and Support*).
-- **Opsi E:** **Plan** menyusun pemahaman bersama atas visi, status saat ini, dan arah perbaikan, bukan penulisan kode konektor (*Obtain/Build*), sedangkan anggaran dikelola dalam perencanaan dan *Service Financial Management*.
+- **Opsi B:** Menukar peran kedua aktivitas; pengadaan/pembangunan komponen sesuai spesifikasi adalah tanggung jawab **Obtain/Build**, sedangkan pemenuhan target kualitas, biaya, dan waktu rilis layanan dikawal **Design and Transition**.
+- **Opsi C:** **Deliver and Support** berfokus pada penyampaian layanan operasional harian sesuai SLA bukan pengadaan komponen baru, sedangkan validasi kepuasan serta kebutuhan pemangku kepentingan terjadi di *Engage*.
+- **Opsi D:** **Engage** berfungsi membangun pemahaman kebutuhan dan hubungan transparan dengan pemangku kepentingan bukan membangun konektor integrasi, dan dukungan operasional harian berada di *Deliver and Support*.
+- **Opsi E:** **Plan** menyelaraskan visi dan arah perbaikan lintas empat dimensi bukan menjamin ketersediaan komponen teknis API, sedangkan verifikasi kualitas transisi sebelum operasional merupakan tugas *Design and Transition*.
 
 **Poin Kunci Ujian:** *Obtain/Build* tidak hanya berarti membuat kode sendiri (*build*), tetapi juga memperoleh layanan atau komponen dari mitra/pihak ketiga (*obtain*).
 MD,
@@ -58,11 +58,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Tim pengembang mikroservis BPS mengeluhkan fitur kecil perbaikan bug pada aplikasi pengolahan survei tertahan hingga 10 hari karena seluruh Normal Change wajib menunggu rapat mingguan Change Advisory Board (CAB) pusat. Manajer layanan menolak melonggarkan kontrol dengan mengubah semuanya menjadi Standard Change tanpa tinjauan risiko. Pendekatan Change Enablement ITIL 4 yang paling tepat untuk menyeimbangkan kecepatan rilis dan kendali risiko adalah...',
         'options' => [
-            'A' => 'Menghapus seluruh mekanisme pencatatan perubahan Normal di sistem tiket agar tim pengembang bebas melakukan push kode langsung ke server produksi',
-            'B' => 'Mengklasifikasikan seluruh perbaikan bug mikroservis sebagai Emergency Change sehingga setiap hari rapat darurat ECAB harus digelar oleh pimpinan',
-            'C' => 'Memindahkan seluruh tinjauan perubahan perangkat lunak ke praktik Service Desk agar agen Tier 1 menyetujui perubahan arsitektur basis data produksi',
+            'A' => 'Mengklasifikasikan seluruh perbaikan bug mikroservis ke dalam Standard Change agar rilis harian otomatis berlanjut dengan verifikasi di akhir tahun',
+            'B' => 'Mengklasifikasikan perbaikan bug mikroservis sebagai Emergency Change agar otorisasi dilakukan cepat oleh komite kecil ECAB sebelum produksi',
+            'C' => 'Memusatkan otorisasi pada rapat CAB mingguan sembari memadatkan seluruh perbaikan bug menjadi satu paket rilis bulanan guna meminimalkan tinjauan',
             'D' => 'Mendelegasikan Change Authority berbasis tingkat risiko, misalnya via peer-review dan uji otomatis bagi perubahan berisiko rendah-menengah',
-            'E' => 'Membekukan seluruh perubahan aplikasi selama enam bulan kecuali yang memiliki persetujuan tertulis langsung dari kepala instansi dan auditor eksternal',
+            'E' => 'Memindahkan otorisasi Normal Change ke praktik Service Desk agar agen Tier 1 menyetujui jadwal rilis setelah memverifikasi kelengkapan tiket',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -70,10 +70,10 @@ MD,
 ITIL 4 mengganti istilah *Change Management* menjadi **Change Enablement** untuk menekankan bahwa praktik ini memperlancar pengiriman nilai secara aman, bukan menjadi penghambat birokrasi. ITIL 4 secara eksplisit menganjurkan **desentralisasi/delegasi Change Authority** sesuai jenis dan tingkat risiko perubahan: perubahan berisiko tinggi tetap dinilai CAB, sedangkan *Normal Change* berisiko rendah-menengah dalam pipeline CI/CD dapat diotorisasi melalui *peer-review* dan gerbang pengujian otomatis (*automated testing gates*).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menghapus pencatatan perubahan melanggar pengendalian jejak audit (*audit trail*), memutus akurasi CMDB, dan meningkatkan risiko gangguan produksi akibat perubahan tak terkoordinasi.
-- **Opsi B:** **Emergency Change** hanya diperuntukkan bagi kondisi kritis mendesak (seperti *Major Incident* atau tambalan celah *zero-day*); menyalahgunakannya untuk bug rutin melelahkan ECAB dan melemahkan verifikasi keselamatan perubahan.
-- **Opsi C:** *Service Desk* bertindak sebagai titik kontak insiden dan permintaan layanan pengguna, bukan otoritas teknis (*Change Authority*) untuk menilai risiko arsitektur basis data produksi.
-- **Opsi E:** Pembekuan perubahan (*change freeze*) jangka panjang tanpa analisis risiko menghambat inovasi serta menghalangi perbaikan bug yang dibutuhkan unit bisnis.
+- **Opsi A:** Mengubah perubahan kode bervariasi menjadi *Standard Change* sekaligus menunda verifikasi ke akhir tahun mengabaikan penilaian risiko per perubahan (*Change Model*) yang tetap diperlukan pada kode aplikasi baru.
+- **Opsi B:** **Emergency Change** hanya diperuntukkan bagi kondisi kritis mendesak (seperti *Major Incident* atau tambalan celah *zero-day*); menggunakannya untuk bug rutin melelahkan ECAB dan melemahkan evaluasi keselamatan normal.
+- **Opsi C:** Menumpuk perbaikan bug menjadi satu paket rilis bulanan tetap memperlambat pengiriman nilai ke bisnis dan memperbesar ukuran risiko *batch* saat rilis dibanding rilis inkremental dengan otorisasi terdelegasi.
+- **Opsi E:** *Service Desk* berperan sebagai titik kontak tunggal pengguna untuk insiden dan permintaan layanan, bukan pemegang kompetensi teknis (*Change Authority*) untuk menilai risiko arsitektur kode mikroservis.
 
 **Poin Kunci Ujian:** Dalam ITIL 4, *Change Authority* tidak harus selalu berupa rapat CAB terpusat; otorisasi harus didelegasikan proporsional terhadap dampak dan risiko perubahan.
 MD,
@@ -84,11 +84,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => "Selama satu minggu operasional TI BPS terjadi tiga aktivitas berikut:\n(1) Operator provinsi memesan VM pengujian lewat portal menggunakan template resmi berisiko rendah yang telah memiliki pra-otorisasi.\n(2) Tim DBA mengubah struktur indeks dan partisi tabel utama produksi berkapasitas 4 TB menjelang periode sensus.\n(3) Tim keamanan menambal celah RCE kritis pada firewall utama yang sedang dieksploitasi aktif.\nKombinasi tipe perubahan dan mekanisme otorisasi yang paling tepat menurut ITIL 4 adalah...",
         'options' => [
-            'A' => '(1) Normal Change via CAB, (2) Standard Change otomatis, dan (3) Emergency Change dengan persetujuan ECAB',
+            'A' => '(1) Normal Change via CAB, (2) Standard Change otomatis, serta (3) Emergency Change melalui persetujuan ECAB',
             'B' => '(1) Standard Change via Service Request, (2) Normal Change via Change Authority, serta (3) Emergency Change via ECAB',
-            'C' => '(1) Emergency Change via ECAB, (2) Service Request rutin, dan (3) Standard Change dengan pra-otorisasi tahunan',
-            'D' => '(1) Standard Change via ECAB, (2) Problem Record tanpa perubahan, dan (3) Normal Change menunggu jadwal CAB bulanan',
-            'E' => '(1) Incident berulang via Tier 1, (2) Standard Change tanpa uji dampak, dan (3) Release Change tanpa dokumentasi',
+            'C' => '(1) Emergency Change via ECAB, (2) Service Request rutin, serta (3) Standard Change dengan pra-otorisasi tahunan',
+            'D' => '(1) Standard Change via ECAB, (2) Release Management via PIR, serta (3) Normal Change menunggu jadwal rapat CAB bulanan',
+            'E' => '(1) Service Request via CAB, (2) Standard Change pra-otorisasi, serta (3) Normal Change mendesak via persetujuan Tier 1',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -100,8 +100,8 @@ MD,
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Keliru menukar (1) sebagai *Normal Change* dan (2) sebagai *Standard Change*; mengubah struktur partisi tabel produksi 4 TB memiliki risiko tinggi dan bukan perubahan rutin pra-otorisasi.
 - **Opsi C:** Salah menempatkan pemesanan VM terstandar sebagai *Emergency Change*, serta keliru menganggap tambalan eksploitasi RCE aktif sebagai *Standard Change* tanpa eskalasi darurat.
-- **Opsi D:** *Standard Change* tidak memerlukan rapat *ECAB* karena sudah pra-otorisasi; perubahan tabel produksi memerlukan tiket Change aktif (bukan sekadar *Problem Record* pasif); dan celah RCE yang sedang dieksploitasi tidak boleh menunggu jadwal CAB bulanan.
-- **Opsi E:** Pemesanan VM bukan gangguan layanan (*Incident*), partisi produksi 4 TB wajib melalui uji dampak, dan setiap perubahan darurat tetap harus didokumentasikan secara retrospektif.
+- **Opsi D:** *Standard Change* tidak memerlukan rapat *ECAB* karena sudah pra-otorisasi; perubahan tabel produksi 4 TB wajib melalui penilaian risiko *Normal Change* (bukan sekadar *PIR* pasca-rilis); dan eksploitasi RCE aktif tidak boleh menunggu jadwal CAB bulanan.
+- **Opsi E:** *Service Request* terstandar tidak perlu melalui rapat CAB; perubahan struktur tabel produksi 4 TB berisiko tinggi sehingga bukan *Standard Change*; dan tambalan eksploitasi RCE aktif ditangani *Emergency Change* via ECAB bukan persetujuan Tier 1.
 
 **Poin Kunci Ujian:** *Standard Change* berisiko rendah dan pra-otorisasi (sering dijalankan lewat *Service Request*); *Normal Change* dinilai *Change Authority*; *Emergency Change* diputus cepat via *ECAB*.
 MD,
@@ -112,11 +112,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Dalam pipeline CI/CD aplikasi survei BPS, tim teknis mengunggah paket kode modul ekspor baru ke klaster produksi pada Jumat pukul 23.00 WIB dalam kondisi menu tersembunyi melalui feature toggle (dark launch). Baru pada Senin pukul 08.00 WIB, setelah panduan pengguna terbit dan tim Helpdesk siap, fitur diaktifkan secara bertahap untuk pegawai di lima provinsi awal. Aktivitas Jumat malam dan Senin pagi tersebut secara berurutan dikendalikan oleh praktik...',
         'options' => [
-            'A' => 'Release Management untuk pemasangan paket di server dan Change Enablement untuk publikasi modul panduan pengguna',
-            'B' => 'Service Configuration Management pada Jumat malam dan Service Validation and Testing pada Senin pagi',
-            'C' => 'Infrastructure and Platform Management pada Jumat malam dan Incident Management pada Senin pagi',
-            'D' => 'Release Management pada Jumat malam dan Deployment Management saat fitur dibuka ke lima provinsi',
-            'E' => 'Deployment Management saat memindahkan kode ke produksi dan Release Management saat membuka akses fitur',
+            'A' => 'Release Management saat memindahkan kode ke produksi dan Change Enablement saat menyusun modul panduan pengguna',
+            'B' => 'Service Configuration Management saat memindahkan kode ke produksi dan Service Validation saat mengaktifkan fitur',
+            'C' => 'Release Management saat mengunggah kode ke produksi Jumat malam dan Deployment Management saat membuka akses fitur',
+            'D' => 'Software Development Management saat memasang kode ke produksi dan Infrastructure Management saat membuka akses fitur',
+            'E' => 'Deployment Management saat memindahkan kode ke produksi dan Release Management saat membuka akses fitur pengguna',
         ],
         'correct_answer' => 'E',
         'explanation_md' => <<<'MD'
@@ -124,10 +124,10 @@ MD,
 ITIL 4 memisahkan secara tegas antara **Deployment Management** (Technical Management Practice) dan **Release Management** (Service Management Practice). Pemindahan paket kode ke klaster produksi Jumat malam tanpa membuka akses ke pengguna (*dark launch* di balik *feature toggle*) adalah **Deployment Management**. Pembukaan akses fitur pada Senin pagi setelah aspek nonteknis (panduan pengguna dan kesiapan Helpdesk) terpenuhi adalah **Release Management**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Pemasangan paket teknis ke lingkungan produksi adalah ranah *Deployment*, bukan *Release*, sedangkan pengaktifan layanan ke pengguna merupakan inti *Release Management*, bukan sekadar *Change Enablement*.
-- **Opsi B:** *Service Configuration Management* mencatat status serta relasi CI di CMDB (sebagai pendukung), dan *Service Validation and Testing* menguji kualitas *Utility/Warranty* sebelum *go-live*, bukan mekanisme *dark launch* dan aktivasi fitur.
-- **Opsi C:** *Infrastructure and Platform Management* mengelola penyediaan server/cloud dasar, sedangkan *Incident Management* menangani gangguan tak terencana, bukan peluncuran fitur terencana ke lima provinsi.
-- **Opsi D:** Urutannya terbalik; secara teknis kode di-*deploy* terlebih dahulu ke lingkungan produksi (*Deployment*), baru kemudian fitur di-*release* agar resmi tersedia dipakai pengguna (*Release*).
+- **Opsi A:** Pemasangan paket teknis ke lingkungan produksi adalah ranah *Deployment*, bukan *Release*, sedangkan pembukaan akses fitur serta koordinasi kesiapan layanan ke pengguna merupakan inti *Release Management*, bukan sekadar *Change Enablement*.
+- **Opsi B:** *Service Configuration Management* mencatat status serta relasi CI di CMDB (sebagai pendukung), dan *Service Validation and Testing* memverifikasi *Utility/Warranty* sebelum rilis, bukan praktik penyediaan akses fitur kepada pengguna.
+- **Opsi C:** Urutannya terbalik; secara teknis kode di-*deploy* terlebih dahulu ke lingkungan produksi (*Deployment Management*), baru kemudian fitur di-*release* agar resmi tersedia dipakai pengguna (*Release Management*).
+- **Opsi D:** *Software Development and Management* berfokus pada perancangan/pengkodean perangkat lunak dan *Infrastructure and Platform Management* mengelola fondasi server/cloud, bukan praktik pemindahan rilis serta penyediaan fitur di hadapan pengguna.
 
 **Poin Kunci Ujian:** **Deployment** memindahkan komponen teknis ke lingkungan target (*bisa tetap tersembunyi*), sedangkan **Release** membuat fitur/layanan tersedia untuk digunakan pelanggan.
 MD,
@@ -138,11 +138,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'BPS hendak mengganti modul autentikasi portal layanan data nasional yang diakses 34 provinsi setiap hari. Jika tim langsung mengganti seluruh sistem secara serentak (Big Bang), kesalahan konfigurasi dapat melumpuhkan akses nasional tanpa cadangan cepat. Kombinasi teknik deployment dan strategi rilis mana yang paling efektif meminimalkan risiko dampak sekaligus memungkinkan pemulihan instan jika terjadi galat?',
         'options' => [
-            'A' => 'Direct Cutover tanpa lingkungan staging disertai penghapusan basis data sesi lama segera setelah layanan baru dijalankan',
-            'B' => 'Manual Cold Deployment pada akhir tahun anggaran dengan menghentikan seluruh portal layanan publik selama 72 jam penuh',
+            'A' => 'Big Bang Cutover serentak disertai penonaktifan langsung instans autentikasi lama untuk menghemat sumber daya server',
+            'B' => 'Cold Maintenance Deployment pada akhir pekan dengan menghentikan sementara akses portal selama jendela pemeliharaan',
             'C' => 'Blue-Green Deployment untuk pengalihan trafik instan dipadukan Canary Release bertahap ke kelompok pengguna terbatas',
-            'D' => 'Waterfall Deployment satu kali setahun dengan menggabungkan seluruh perubahan infrastruktur dan aplikasi tanpa rollback',
-            'E' => 'Shadow Deployment permanen tanpa menguji alur otentikasi nyata maupun memantau rasio kesalahan pada pengguna awal',
+            'D' => 'In-Place Rolling Upgrade pada satu klaster tunggal agar pembaruan biner langsung menimpa modul lama di seluruh server',
+            'E' => 'Shadow Traffic Deployment untuk menduplikasi trafik secara pasif sembari mempertahankan seluruh pengguna pada versi lama',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
@@ -150,10 +150,10 @@ MD,
 **Blue-Green Deployment** menjaga dua lingkungan produksi identik (*Blue* lama dan *Green* baru), sehingga bila terjadi kegagalan, router/load balancer dapat langsung mengembalikan trafik ke lingkungan stabil dalam hitungan detik (*instant rollback*). Memadukannya dengan **Canary Release** (membuka fitur lebih dulu ke porsi kecil pengguna atau satu provinsi percontohan) membatasi *blast radius* risiko sebelum rilis nasional.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Direct Cutover* tanpa *staging* dan menghapus data sesi lama justru memperparah risiko *Big Bang* karena menghilangkan opsi kembali (*rollback*) apabila otentikasi baru gagal.
-- **Opsi B:** Mematikan portal layanan publik nasional selama 72 jam penuh melanggar SLA ketersediaan layanan kritis pemerintah dan tidak memecahkan risiko kegagalan pasca-aktivasi.
-- **Opsi D:** Menumpuk seluruh perubahan menjadi satu rilis raksasa tahunan tanpa rencana *rollback* memperbesar kompleksitas kegagalan dan menyulitkan isolasi akar masalah.
-- **Opsi E:** *Shadow Deployment* yang hanya menduplikasi trafik tanpa evaluasi hasil atau tanpa transisi nyata ke pengguna tidak menyelesaikan peluncuran layanan autentikasi baru.
+- **Opsi A:** *Big Bang Cutover* disertai penonaktifan langsung instans lama menghilangkan opsi pengalihan balik instan (*instant rollback*) dan berdampak nasional jika autentikasi baru gagal.
+- **Opsi B:** *Cold Maintenance Deployment* memaksa penghentian akses layanan nasional dan tetap membutuhkan proses *restore* atau instalasi ulang apabila versi baru gagal pasca-jendela pemeliharaan.
+- **Opsi D:** *In-Place Rolling Upgrade* yang langsung menimpa biner modul lama menyulitkan pemulihan cepat jika sudah terjadi perubahan skema sesi/konfigurasi di tengah klaster.
+- **Opsi E:** *Shadow Traffic Deployment* hanya menguji beban salinan lalu lintas secara pasif di latar belakang tanpa benar-benar merilis layanan autentikasi interaktif ke pengguna akhir.
 
 **Poin Kunci Ujian:** **Blue-Green Deployment** menjamin *rollback* cepat di tingkat infrastruktur, sedangkan **Canary Release** membatasi jangkauan dampak awal ke segmen pengguna kecil.
 MD,
@@ -164,11 +164,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Saat meninjau laporan tren log basis data bulanan dan buletin keamanan vendor, seorang analis Infrastruktur BPS menemukan bahwa versi pustaka driver koneksi saat ini berpotensi memicu kebocoran memori ketika beban melampaui 5.000 kueri per menit, padahal belum pernah ada tiket keluhan pengguna terkait hal itu. Ia segera membuka catatan untuk menginvestigasi penyebab dan merancang perubahan pencegahan. Dalam ITIL 4, aktivitas tersebut merupakan...',
         'options' => [
-            'A' => 'Reactive Problem Management karena tim hanya bertindak setelah menerima banyak tiket keluhan pengguna',
+            'A' => 'Reactive Problem Management karena tim bertindak prospektif saat meninjau laporan tren insiden yang sudah tercatat',
             'B' => 'Proactive Problem Management karena akar potensi gangguan dianalisis sebelum satu pun insiden terjadi',
-            'C' => 'Major Incident Management karena kebocoran memori pasti langsung melumpuhkan seluruh jaringan instansi',
-            'D' => 'Service Request Management karena pembaruan pustaka driver selalu diajukan sebagai permintaan standar',
-            'E' => 'Availability Management karena fokus utamanya mencatat tiket keluhan pengguna harian di Service Desk',
+            'C' => 'Major Incident Management karena potensi kebocoran memori berdampak luas bagi stabilitas jaringan pusat data',
+            'D' => 'Service Request Management karena pembaruan pustaka driver termasuk permintaan perubahan komponen terstandar',
+            'E' => 'Monitoring and Event Management karena aktivitas utamanya melakukan peninjauan log bulanan serta buletin vendor',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -179,7 +179,7 @@ Dalam ITIL 4 **Problem Management**, identifikasi masalah dibagi menjadi dua pen
 - **Opsi A:** *Reactive Problem Management* dipicu sebagai respons atas satu *Major Incident* atau pola beberapa insiden berulang yang telah terjadi, sedangkan pada skenario ini belum ada tiket keluhan atau insiden pengguna.
 - **Opsi C:** *Major Incident Management* menangani gangguan nyata berdampak bisnis kritis yang sedang melumpuhkan layanan, bukan analisis preventif atas potensi risiko yang belum terjadi.
 - **Opsi D:** *Service Request Management* melayani permintaan rutin terstandar dari pengguna (seperti akses atau pemasangan perangkat lunak standar), bukan investigasi potensi kebocoran memori pada komponen produksi.
-- **Opsi E:** *Availability Management* berfokus pada perancangan, pemantauan, dan pemenuhan target ketersediaan layanan (*MTBF, MTRS, % uptime*), bukan pencatatan tiket harian *Service Desk*.
+- **Opsi E:** *Monitoring and Event Management* mengamati serta mengklasifikasikan *event* sistem secara kontinu (*Informational, Warning, Exception*), bukan membuka *Problem record* dan melakukan investigasi akar penyebab.
 
 **Poin Kunci Ujian:** Jika investigasi akar penyebab dilakukan *setelah* insiden muncul = **Reactive Problem Management**; jika dipicu analisis log/advisori *sebelum* insiden terjadi = **Proactive Problem Management**.
 MD,
@@ -190,11 +190,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Tim Problem Management BPS berhasil menemukan akar penyebab error ekspor Excel pada portal survei, yaitu batas memori skrip PHP saat mengolah lebih dari 100.000 baris, dan telah menyusun workaround agar pengguna memecah unduhan per kabupaten. Namun perbaikan permanen dengan refaktor streaming baru bisa masuk anggaran kuartal depan karena biayanya tinggi sementara risiko operasional sudah terkendali. Bagaimana status pengelolaan kasus ini menurut ITIL 4?',
         'options' => [
-            'A' => 'Catatan Problem langsung ditutup permanen sebagai Resolved dan workaround dihapus dari basis pengetahuan Service Desk',
-            'B' => 'Kasus dialihkan menjadi Service Request baru sementara catatan akar penyebab di KEDB dinonaktifkan sampai anggaran cair',
-            'C' => 'Workaround dicatat sebagai Standard Change otomatis lalu tiket Problem diubah menjadi Major Incident hingga kuartal depan',
+            'A' => 'Catatan Problem ditutup dengan status Resolved karena workaround sudah tersedia untuk mengatasi gangguan harian pengguna',
+            'B' => 'Akar masalah dipindahkan menjadi Service Request terbuka sambil menunggu pengadaan refaktor kode pada kuartal berikutnya',
+            'C' => 'Workaround dijadikan Standard Change berulang dan status kasus dinaikkan menjadi Major Incident hingga perbaikan tuntas',
             'D' => 'Kasus dicatat sebagai Known Error beserta workaround di KEDB dan dipantau lewat fase Error Control hingga diperbaiki',
-            'E' => 'Insiden di masa depan terkait ekspor tetap dibiarkan tanpa panduan karena perbaikan permanen belum disetujui manajemen',
+            'E' => 'Catatan Problem ditutup sementara dan baru dibuka kembali sebagai Problem baru saat anggaran refaktor kuartal depan cair',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -202,10 +202,10 @@ MD,
 Dalam ITIL 4, ketika akar penyebab (*root cause*) suatu *Problem* sudah ditemukan tetapi solusi permanen belum diterapkan, status catatan tersebut menjadi **Known Error** yang disimpan bersama *workaround*-nya ke dalam **Known Error Database (KEDB)**. Selama menunggu keputusan atau anggaran perbaikan permanen, kasus dikelola dalam fase **Error Control** (evaluasi rutin biaya-manfaat-risiko perubahan permanen dan pemutakhiran *workaround*).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menemukan *workaround* belum berarti *Problem* selesai permanen; menghapus *workaround* justru membuat *Service Desk* kehilangan panduan cepat saat insiden serupa kembali muncul sebelum kuartal depan.
-- **Opsi B:** *Known Error* tidak berubah menjadi *Service Request*, dan menonaktifkan catatan di KEDB justru meniadakan manfaat utama pendokumentasian akar penyebab untuk pemulihan insiden berulang.
-- **Opsi C:** *Workaround* adalah langkah penanganan insiden, bukan otomatis menjadi *Standard Change* di infrastruktur, dan *Problem* tidak diubah menjadi *Major Incident* ketika layanan tetap berjalan terkendali.
-- **Opsi E:** Membiarkan tim dukungan tanpa panduan menyalahi prinsip *Error Control* dan akan memperpanjang *MTTR* setiap kali batas 100.000 baris terlampaui.
+- **Opsi A:** Menemukan *workaround* belum berarti *Problem* selesai permanen (*Resolved*); sebelum perbaikan permanen diterapkan, kasus tetap berstatus *Known Error* agar tidak hilang dari pantauan *Error Control*.
+- **Opsi B:** *Known Error* merupakan domain *Problem Management*, bukan *Service Request* pengguna, sehingga tidak dialihkan menjadi permintaan layanan standar.
+- **Opsi C:** *Workaround* adalah langkah mitigasi operasional penanganan insiden, bukan *Standard Change* infrastruktur, dan *Problem* tidak diubah menjadi *Major Incident* saat layanan tetap berjalan terkendali.
+- **Opsi E:** Menutup catatan *Problem* dan baru membuka ulang kuartal depan memutus riwayat *Known Error* di KEDB serta menyulitkan korelasi insiden berulang yang masih mungkin terjadi selama masa tunggu.
 
 **Poin Kunci Ujian:** Problem dengan akar penyebab teridentifikasi namun belum diperbaiki permanen berstatus **Known Error** di **KEDB** dan dikelola dalam fase **Error Control**.
 MD,
@@ -217,10 +217,10 @@ MD,
         'stem' => 'Pada sistem pemantauan pusat data BPS, tugas batch sinkronisasi data tengah malam secara rutin menaikkan latensi CPU ke 82% selama 3 menit (event Warning), sedangkan pada pukul 10.15 WIB sebuah event Exception muncul akibat matinya proses daemon basis data utama yang memutuskan akses pengguna. Agar Service Desk tidak mengalami alert fatigue namun tetap merespons kegagalan nyata secara cepat, aturan Monitoring and Event Management yang tepat adalah...',
         'options' => [
             'A' => 'Menerapkan korelasi dan supresi event Warning berulang yang sesuai jadwal batch, serta memicu tiket Incident otomatis hanya pada Exception',
-            'B' => 'Mengonversi setiap event Informational dan Warning malam hari menjadi tiket Incident P1 agar operator terjaga memantau grafik beban server',
-            'C' => 'Menonaktifkan seluruh sensor pemantauan latensi CPU maupun status daemon agar antrean Service Desk hanya diisi laporan manual via telepon',
-            'D' => 'Menaikkan seluruh event Warning menjadi Emergency Change otomatis agar server langsung di-restart setiap kali utilisasi menyentuh angka 82%',
-            'E' => 'Mengategorikan matinya daemon basis data produksi sebagai event Informational yang cukup diarsipkan di log bulanan tanpa notifikasi petugas',
+            'B' => 'Mengonversi seluruh event Informational dan Warning pada jam batch menjadi tiket Incident prioritas tinggi agar operator mengaudit setiap lonjakan',
+            'C' => 'Mengubah ambang batas event Warning ke angka 99% di seluruh server sehingga hanya event Informational yang tersimpan pada sistem pemantauan harian',
+            'D' => 'Menaikkan seluruh event Warning terjadwal menjadi Change Enablement otomatis agar orkestrator mereset klaster saat utilisasi menyentuh angka 82%',
+            'E' => 'Mengategorikan matinya daemon basis data sebagai event Warning berkala yang ditunggu eskalasinya sampai laporan manual pengguna masuk ke Service Desk',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -228,10 +228,10 @@ MD,
 Inti praktik **Monitoring and Event Management** adalah menyaring (*filtering*) dan mengorelasikan ribuan peristiwa teknis menjadi aksi yang proporsional. Lonjakan CPU terjadwal saat *batch* malam berstatus *Warning* cukup dicatat atau disupresi selama dalam batas pola normal agar tidak menimbulkan kebisingan (*alert fatigue*), sedangkan matinya daemon produksi yang memutus layanan berstatus **Exception** sehingga wajib segera memicu tiket *Incident* otomatis atau skrip pemulihan.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Mengubah semua event *Informational* dan *Warning* rutin menjadi tiket P1 membanjiri Service Desk dengan alarm palsu (*alert fatigue*) sehingga insiden kritis berisiko tenggelam.
-- **Opsi C:** Mematikan pemantauan otomatis menghilangkan kemampuan deteksi dini (*MTTD* memburuk) dan memaksa organisasi bergantung penuh pada keluhan manual pengguna.
-- **Opsi D:** Me-restart server otomatis via *Emergency Change* setiap beban mencapai 82% justru menciptakan *downtime* buatan yang merusak *batch* malam serta menyalahi prosedur persetujuan ECAB.
-- **Opsi E:** Matinya proses daemon basis data utama adalah kondisi kegagalan nyata (**Exception**), bukan *Informational* normal, sehingga menundanya ke log bulanan melanggar target SLA.
+- **Opsi B:** Mengubah semua event *Informational* dan *Warning* rutin menjadi tiket Incident prioritas tinggi membanjiri Service Desk dengan alarm palsu (*alert fatigue*) sehingga insiden kritis berisiko tenggelam.
+- **Opsi C:** Menaikkan ambang batas *Warning* hingga 99% menghilangkan peringatan dini kapasitas sebelum server benar-benar jenuh dan gagal melayani pengguna.
+- **Opsi D:** Mereset klaster otomatis setiap utilisasi menyentuh 82% saat *batch* malam justru memutus pekerjaan sinkronisasi data normal serta menyalahi prosedur persetujuan *Change Enablement*.
+- **Opsi E:** Matinya proses daemon basis data utama adalah kegagalan layanan nyata (**Exception**), bukan *Warning* berkala, sehingga menunggu laporan manual pengguna memperburuk *MTTD/MTRS* dan melanggar SLA.
 
 **Poin Kunci Ujian:** *Informational* = catat untuk analisis; *Warning* = pantau/korelasi tren ambang batas; *Exception* = kegagalan nyata yang memicu *Incident* atau tindakan pemulihan segera.
 MD,
@@ -300,11 +300,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'FitSM merampingkan tata kelola ITSM menjadi hanya 14 proses inti agar mudah diterapkan instansi berkapasitas terbatas namun tetap kompatibel dengan ISO/IEC 20000-1. Manakah pasangan praktik yang dalam FitSM sengaja digabungkan ke dalam satu proses tunggal dibanding pemisahan di ITIL 4?',
         'options' => [
-            'A' => 'Incident & Service Request Management (ISRM), Release & Deployment (RDM), serta Service Availability & Continuity (SACM)',
-            'B' => 'Problem Management & Change Management (PMCM), IT Asset & Service Desk (IASD), serta Risk & Capacity Management (RCM)',
-            'C' => 'Service Level & Supplier Management (SLSM), Configuration & Knowledge Management (CKM), serta Audit & Portfolio (APM)',
-            'D' => 'Incident & Problem Management (IPM), Change & Configuration Management (CCM), serta Reporting & Security Management (RSM)',
-            'E' => 'Service Catalog & Financial Management (SCFM), Capacity & Demand Management (CDM), serta Testing & Event Management (TEM)',
+            'A' => 'Incident & Service Request Management, Release & Deployment Management, serta Service Availability & Continuity Management',
+            'B' => 'Incident & Problem Management, Change & Configuration Management, serta Service Level & Service Reporting Management',
+            'C' => 'Service Portfolio & Catalogue Management, Capacity & Availability Management, serta Supplier & Customer Relationship Management',
+            'D' => 'Problem & Known Error Management, Service Design & Transition Management, serta Information Security & Risk Management',
+            'E' => 'Service Level & Supplier Management, Configuration & IT Asset Management, serta Release & Change Enablement Management',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -316,10 +316,10 @@ Untuk mempertahankan keringkasan menjadi **14 proses**, FitSM menggabungkan bebe
 Sementara itu, *Problem (PM), Configuration (CONFM),* dan *Change (CHM)* tetap berdiri sebagai proses terpisah di FitSM.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Di FitSM, *Problem Management (PM)* dan *Change Management (CHM)* dipisahkan secara tegas; selain itu tidak ada proses bernama *PMCM, IASD,* maupun *RCM* dalam daftar 14 proses FitSM.
-- **Opsi C:** *Service Level Management (SLM)* dan *Supplier Relationship Management (SUPPM)* adalah dua proses terpisah di FitSM; tidak ada gabungan *SLSM, CKM,* atau *APM*.
-- **Opsi D:** FitSM tetap memisahkan *Incident (ISRM)* dari *Problem (PM)* serta memisahkan *Change (CHM)* dari *Configuration (CONFM)* agar investigasi akar masalah dan kendali perubahan tidak rancu.
-- **Opsi E:** FitSM mengelola katalog melalui *Service Portfolio Management (SPM)*, memiliki *Capacity Management (CAPM)* tersendiri, dan tidak memiliki proses *SCFM, CDM,* atau *TEM*.
+- **Opsi B:** Di FitSM, *Incident (ISRM)* dan *Problem (PM)* dipisahkan, *Change (CHM)* dan *Configuration (CONFM)* juga terpisah, serta *Service Level Management (SLM)* terpisah dari *Service Reporting Management (SRM)*.
+- **Opsi C:** FitSM memang menampung katalog di dalam *Service Portfolio Management (SPM)*, tetapi *Capacity Management (CAPM)* dipisahkan dari *Availability (SACM)* dan *Supplier (SUPPM)* dipisahkan dari *Customer Relationship (CRM)*.
+- **Opsi D:** *Known Error* adalah bagian *Problem Management (PM)* bukan proses gabungan terpisah, dan FitSM tidak memiliki proses bernama *Service Design & Transition* maupun gabungan *Information Security & Risk*.
+- **Opsi E:** *Service Level (SLM)* terpisah dari *Supplier (SUPPM)*, FitSM tidak memisahkan *IT Asset Management* tersendiri, dan *Release (RDM)* dipisahkan dari *Change Management (CHM)*.
 
 **Poin Kunci Ujian:** Tiga penggabungan khas 14 proses FitSM adalah **ISRM** (Incident + Request), **RDM** (Release + Deployment), dan **SACM** (Availability + Continuity).
 MD,
@@ -330,11 +330,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Sebuah instansi mengontrak vendor cloud publik untuk mengoperasikan infrastruktur pusat data dan tim helpdesk eksternal untuk dukungan Tier 1, sementara instansi ingin meraih sertifikasi ISO/IEC 20000-1:2018. Saat audit Klausul 8.2.3 (Control of parties involved in the service lifecycle), prinsip apakah yang wajib dibuktikan oleh instansi tersebut?',
         'options' => [
-            'A' => 'Seluruh akuntabilitas kepatuhan SMS otomatis berpindah ke vendor selama kontrak mencantumkan denda finansial atas kelalaian layanan',
-            'B' => 'Proses yang dijalankan vendor eksternal otomatis dikecualikan dari ruang lingkup audit ISO/IEC 20000-1 tanpa perlu pemantauan kinerja',
-            'C' => 'Instansi cukup melampirkan sertifikat ISO 9001 milik vendor tanpa mendefinisikan ulang target SLA, proses antarmuka, maupun pelaporan',
+            'A' => 'Akuntabilitas kepatuhan SMS berpindah ke pemasok eksternal selama kontrak mencantumkan klausul SLA serta kompensasi finansial',
+            'B' => 'Proses operasional milik vendor eksternal dikeluarkan dari ruang lingkup audit SMS dan cukup ditinjau melalui laporan tahunan vendor',
+            'C' => 'Sertifikat mutu ISO 9001 milik vendor otomatis memvalidasi kesesuaian proses ITSM dalam ruang lingkup layanan bersama instansi',
             'D' => 'Instansi tetap memegang akuntabilitas atas kesesuaian SMS serta wajib mendefinisikan, memantau, dan mengevaluasi kinerja pihak lain',
-            'E' => 'Pihak ketiga dilarang ikut menangani tiket insiden atau perubahan konfigurasi meskipun di bawah pengawasan dan persetujuan instansi',
+            'E' => 'Pihak ketiga hanya boleh menjalankan dukungan infrastruktur pasif dan menyerahkan seluruh eksekusi proses operasional ke staf internal',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -343,9 +343,9 @@ MD,
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Denda kontraktual komersial tidak menggugurkan akuntabilitas tata kelola dan kepatuhan SMS organisasi di hadapan standar ISO/IEC 20000-1 maupun pelanggan layanan publik.
-- **Opsi B:** Mengecualikan proses kritikal yang dikelola vendor dari kendali organisasi dilarang karena mengaburkan batas tanggung jawab dan melemahkan integritas SMS.
+- **Opsi B:** Mengeluarkan proses operasional kritikal yang dikelola vendor dari kendali organisasi dilarang karena mengaburkan batas tanggung jawab dan melemahkan integritas SMS.
 - **Opsi C:** Sertifikat ISO 9001 milik vendor tidak otomatis membuktikan kesesuaian integrasi proses ITSM (antarmuka tiket, eskalasi, CMDB, dan target SLA) terhadap SMS organisasi.
-- **Opsi E:** ISO/IEC 20000-1 justru mengakui keterlibatan *other parties* (pemasok/subkontraktor) dalam rantai layanan, selama mereka dikendalikan, didefinisikan batas wewenangnya, dan dievaluasi kinerjanya.
+- **Opsi E:** ISO/IEC 20000-1 mengakui keterlibatan *other parties* dalam eksekusi proses operasional seperti Service Desk atau pengelolaan infrastruktur, selama mereka dikendalikan, didefinisikan batas wewenangnya, dan dievaluasi kinerjanya.
 
 **Poin Kunci Ujian:** Pada ISO/IEC 20000-1 Klausul 8.2.3, operasional boleh dialihdayakan ke pihak ketiga, tetapi **akuntabilitas SMS tidak dapat dialihdayakan (*cannot outsource accountability*)**.
 MD,
@@ -359,7 +359,7 @@ MD,
             'A' => 'Check berada pada Klausul 6 (Planning) dan Act berada pada Klausul 7 (Support of the SMS) dengan fokus kompetensi staf',
             'B' => 'Check pada Klausul 9 (Performance Evaluation) dan Act pada Klausul 10 (Improvement termasuk tindakan korektif)',
             'C' => 'Check berada pada Klausul 4 (Context of Organization) dan Act berada pada Klausul 5 (Leadership dan Komitmen Pimpinan)',
-            'D' => 'Check berada pada Klausul 8 (Operation of the SMS) dan Act berada pada Klausul 6 (Risk and Opportunity Assessment)',
+            'D' => 'Check berada pada Klausul 8 (Operation of the SMS) dan Act pada Klausul 6 (Planning termasuk tindakan korektif risiko)',
             'E' => 'Check berada pada Klausul 7 (Documented Information) dan Act berada pada Klausul 8.6 (Incident Resolution & Fulfilment)',
         ],
         'correct_answer' => 'B',
@@ -386,11 +386,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Dalam evaluasi berkala Sistem Manajemen Layanan TI berbasis ISO/IEC 20000-1:2018, manajer mutu harus membedakan tiga mekanisme tinjauan berikut agar tidak tumpang tindih saat audit eksternal: Klausul 9.2 (Internal Audit), Klausul 9.3 (Management Review), dan Klausul 8.3.3 (Service Level Management). Perbedaan fokus utama ketiganya yang paling tepat adalah...',
         'options' => [
-            'A' => 'Klausul 9.2 menilai kinerja vendor harian, Klausul 9.3 menguji kecepatan respons server, dan Klausul 8.3.3 mengaudit laporan keuangan tahunan',
-            'B' => 'Klausul 9.2 dipimpin langsung oleh pelanggan eksternal, Klausul 9.3 oleh teknisi Tier 1, dan Klausul 8.3.3 oleh auditor independen pihak ketiga',
+            'A' => 'Klausul 9.2 menilai kinerja vendor harian, Klausul 9.3 menguji kecepatan respons server, dan 8.3.3 mengaudit kepatuhan keamanan informasi',
+            'B' => 'Klausul 9.2 dipimpin oleh perwakilan pelanggan, Klausul 9.3 oleh koordinator Service Desk, dan 8.3.3 oleh auditor eksternal independen',
             'C' => 'Klausul 9.2 menilai kepatuhan objektif SMS, Klausul 9.3 meninjau kesesuaian strategis oleh pimpinan, dan 8.3.3 mengevaluasi target SLA',
-            'D' => 'Klausul 9.2 hanya dilaksanakan jika terjadi Major Incident, Klausul 9.3 menyusun skrip uji beban, dan Klausul 8.3.3 menghapus tiket kedaluwarsa',
-            'E' => 'Klausul 9.2 membahas desain CMDB, Klausul 9.3 mengatur jadwal perubahan mingguan CAB, dan Klausul 8.3.3 mengelola pencadangan data ke situs DRC',
+            'D' => 'Klausul 9.2 menilai kepuasan pelanggan bulanan, Klausul 9.3 menyusun rencana kapasitas tahunan, dan 8.3.3 menguji kelayakan transisi rilis',
+            'E' => 'Klausul 9.2 mengaudit konfigurasi CMDB, Klausul 9.3 menyetujui jadwal perubahan CAB, dan 8.3.3 memvalidasi kesiapan pemulihan bencana DRC',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
@@ -401,9 +401,9 @@ ISO/IEC 20000-1:2018 memisahkan tiga forum evaluasi berbeda:
 - **Klausul 8.3.3 (Service Level Management):** pemantauan dan tinjauan pencapaian target SLA operasional secara berkala bersama pelanggan.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Pemantauan vendor berada pada Klausul 8.3.4 (*Supplier Management*), uji kecepatan server di *Capacity/Availability*, dan audit keuangan bukan cakupan Klausul 8.3.3.
-- **Opsi B:** Audit internal (9.2) dilakukan oleh auditor internal independen (bukan pelanggan eksternal), *Management Review* (9.3) wajib dipimpin manajemen puncak (bukan Tier 1), dan *Service Review* 8.3.3 melibatkan penyedia layanan serta pelanggan.
-- **Opsi D:** Audit internal wajib terjadwal dalam program audit tahunan (tidak menunggu *Major Incident*), uji beban berada di 8.4.3/8.5.2, dan tidak ada klausul penghapusan tiket kedaluwarsa.
+- **Opsi A:** Pemantauan vendor berada pada Klausul 8.3.4 (*Supplier Management*), uji kecepatan server di *Capacity/Availability*, dan keamanan informasi berada pada Klausul 8.7.3.
+- **Opsi B:** Audit internal (9.2) dilakukan oleh auditor internal independen bukan perwakilan pelanggan, *Management Review* (9.3) wajib dipimpin manajemen puncak bukan Service Desk, dan evaluasi SLA (8.3.3) dilakukan bersama pelanggan.
+- **Opsi D:** Kepuasan pelanggan masuk Klausul 9.1/8.3.2, kapasitas masuk Klausul 8.4.3, dan kelayakan transisi rilis berada pada Klausul 8.5.2.
 - **Opsi E:** CMDB masuk Klausul 8.2.6 (*Configuration Management*), persetujuan jadwal perubahan di 8.5.1 (*Change Management*), dan DRC masuk 8.7.2 (*Service Continuity Management*).
 
 **Poin Kunci Ujian:** **9.2 Internal Audit** = verifikasi kesesuaian SMS independen; **9.3 Management Review** = evaluasi kecukupan strategis oleh pimpinan puncak; **8.3.3 SLM** = evaluasi kinerja SLA bersama pelanggan.

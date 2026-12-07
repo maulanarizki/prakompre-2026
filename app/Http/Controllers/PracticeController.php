@@ -84,13 +84,30 @@ class PracticeController extends Controller
             $durationSeconds = 90 * 60; // 90 menit standar CAT
             $mode = 'cat_simulation';
         } elseif ($topicId) {
-            $questions = $query->where('topic_id', $topicId)->inRandomOrder()->take(35)->get();
+            $tier = $request->query('tier', 'hots');
+            $topicQuery = (clone $query)->where('topic_id', $topicId);
+            if ($tier !== 'all') {
+                $hotsQuery = (clone $topicQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6']);
+                $questions = $hotsQuery->inRandomOrder()->take(35)->get();
+                if ($questions->isEmpty()) {
+                    $questions = $topicQuery->inRandomOrder()->take(35)->get();
+                }
+            } else {
+                $questions = $topicQuery->inRandomOrder()->take(35)->get();
+            }
             $topic = Topic::find($topicId);
-            $title = 'Latihan Topik: '.($topic?->title ?? 'SKB');
+            $title = 'Latihan Topik'.($tier !== 'all' ? ' (HOTS Sesi 4–6)' : '').': '.($topic?->title ?? 'SKB');
             $durationSeconds = max($questions->count() * 60, 600);
         } else {
-            $questions = $query->inRandomOrder()->take(24)->get();
-            $title = 'Latihan Acak Gabungan 6 Pokok Materi';
+            $tier = $request->query('tier', 'hots');
+            $mixQuery = clone $query;
+            if ($tier !== 'all') {
+                $hotsMix = (clone $mixQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6'])->inRandomOrder()->take(24)->get();
+                $questions = $hotsMix->isNotEmpty() ? $hotsMix : $mixQuery->inRandomOrder()->take(24)->get();
+            } else {
+                $questions = $mixQuery->inRandomOrder()->take(24)->get();
+            }
+            $title = 'Latihan Acak Gabungan 6 Pokok Materi'.($tier !== 'all' ? ' (HOTS)' : '');
             $durationSeconds = max($questions->count() * 60, 900);
         }
 
