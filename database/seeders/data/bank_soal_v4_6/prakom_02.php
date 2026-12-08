@@ -32,7 +32,7 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Untuk mendukung validasi identitas responden pada aplikasi sensus, BPS memutuskan tidak membangun mesin verifikasi sendiri melainkan berlangganan API kependudukan dari kementerian terkait dan mengintegrasikan konektor pihak ketiga ke dalam sistem. Dalam Service Value Chain ITIL 4, aktivitas manakah yang bertanggung jawab memastikan komponen API eksternal tersebut tersedia sesuai spesifikasi pada waktu dan lokasi yang dibutuhkan, serta apa perbedaannya dengan Design and Transition?',
         'options' => [
-            'A' => 'Obtain/Build menjamin komponen tersedia sesuai spesifikasi, sedangkan Design and Transition memastikan layanan memenuhi kualitas dan biaya',
+            'A' => 'Obtain/Build memastikan komponen tersedia sesuai spesifikasi, sedangkan Design and Transition memastikan layanan memenuhi target kualitas serta biaya',
             'B' => 'Design and Transition menjamin komponen eksternal tersedia sesuai spesifikasi, sedangkan Obtain/Build mengelola kesesuaian kualitas serta anggaran',
             'C' => 'Deliver and Support memastikan komponen pihak ketiga tersedia sesuai jadwal, sedangkan Obtain/Build memvalidasi kepuasan pengguna atas desain layanan',
             'D' => 'Engage memastikan komponen integrasi dibangun sesuai spesifikasi, sedangkan Design and Transition mengevaluasi dukungan operasional harian tim',
@@ -61,7 +61,7 @@ MD,
             'A' => 'Mengklasifikasikan seluruh perbaikan bug mikroservis ke dalam Standard Change agar rilis harian otomatis berlanjut dengan verifikasi di akhir tahun',
             'B' => 'Mengklasifikasikan perbaikan bug mikroservis sebagai Emergency Change agar otorisasi dilakukan cepat oleh komite kecil ECAB sebelum produksi',
             'C' => 'Memusatkan otorisasi pada rapat CAB mingguan sembari memadatkan seluruh perbaikan bug menjadi satu paket rilis bulanan guna meminimalkan tinjauan',
-            'D' => 'Mendelegasikan Change Authority berbasis tingkat risiko, misalnya via peer-review dan uji otomatis bagi perubahan berisiko rendah-menengah',
+            'D' => 'Mendelegasikan Change Authority berbasis tingkat risiko, misalnya via peer-review dan uji otomatis bagi perubahan berisiko rendah dan menengah',
             'E' => 'Memindahkan otorisasi Normal Change ke praktik Service Desk agar agen Tier 1 menyetujui jadwal rilis setelah memverifikasi kelengkapan tiket',
         ],
         'correct_answer' => 'D',
@@ -193,7 +193,7 @@ MD,
             'A' => 'Catatan Problem ditutup dengan status Resolved karena workaround sudah tersedia untuk mengatasi gangguan harian pengguna',
             'B' => 'Akar masalah dipindahkan menjadi Service Request terbuka sambil menunggu pengadaan refaktor kode pada kuartal berikutnya',
             'C' => 'Workaround dijadikan Standard Change berulang dan status kasus dinaikkan menjadi Major Incident hingga perbaikan tuntas',
-            'D' => 'Kasus dicatat sebagai Known Error beserta workaround di KEDB dan dipantau lewat fase Error Control hingga diperbaiki',
+            'D' => 'Kasus dicatat sebagai Known Error beserta workaround di dalam KEDB dan dipantau melalui fase Error Control hingga diperbaiki',
             'E' => 'Catatan Problem ditutup sementara dan baru dibuka kembali sebagai Problem baru saat anggaran refaktor kuartal depan cair',
         ],
         'correct_answer' => 'D',
@@ -357,7 +357,7 @@ MD,
         'stem' => 'ISO/IEC 20000-1:2018 disusun mengikuti kerangka High-Level Structure (HLS) berbasis siklus PDCA (Plan–Do–Check–Act). Apabila sebuah organisasi layanan TI sedang menjalankan aktivitas pemantauan metrik layanan, audit internal, tinjauan manajemen, serta menindaklanjuti ketidaksesuaian dengan tindakan korektif, pemetaan klausul yang tepat untuk fase Check dan Act adalah...',
         'options' => [
             'A' => 'Check berada pada Klausul 6 (Planning) dan Act berada pada Klausul 7 (Support of the SMS) dengan fokus kompetensi staf',
-            'B' => 'Check pada Klausul 9 (Performance Evaluation) dan Act pada Klausul 10 (Improvement termasuk tindakan korektif)',
+            'B' => 'Check berada pada Klausul 9 (Performance Evaluation) dan Act berada pada Klausul 10 (Improvement dan tindakan korektif)',
             'C' => 'Check berada pada Klausul 4 (Context of Organization) dan Act berada pada Klausul 5 (Leadership dan Komitmen Pimpinan)',
             'D' => 'Check berada pada Klausul 8 (Operation of the SMS) dan Act pada Klausul 6 (Planning termasuk tindakan korektif risiko)',
             'E' => 'Check berada pada Klausul 7 (Documented Information) dan Act berada pada Klausul 8.6 (Incident Resolution & Fulfilment)',
@@ -561,7 +561,7 @@ MD,
             'B' => '43 menit dan 58 menit',
             'C' => '70 menit dan 30 menit',
             'D' => '55 menit dan 70 menit',
-            'E' => '15 menit dan 45 menit',
+            'E' => '30 menit dan 58 menit',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -572,7 +572,7 @@ Dalam ITIL, **MTTR (*Mean Time To Repair*)** mengukur durasi perbaikan teknis ko
 - **Opsi B (43 menit dan 58 menit):** Memulai penghitungan dari waktu alarm muncul (`09.12` WIB), sehingga mengabaikan keterlambatan deteksi (*detection time* `09.00–09.12` = 12 menit) yang nyata dialami pengguna.
 - **Opsi C (70 menit dan 30 menit):** Terbalik menempatkan durasi pemulihan layanan end-to-end (`MTRS`) sebagai `MTTR` dan durasi perbaikan teknis (`MTTR`) sebagai `MTRS`.
 - **Opsi D (55 menit dan 70 menit):** Menghitung `MTTR` sejak layanan jatuh (`09.00` s.d. `09.55`), sehingga ikut mencampurkan waktu deteksi dan triase Service Desk ke dalam durasi perbaikan teknis komponen.
-- **Opsi E (15 menit dan 45 menit):** Hanya menghitung waktu verifikasi (`09.55–10.10` = 15 menit) dan durasi mulai kerja DBA hingga pulih (`09.25–10.10` = 45 menit).
+- **Opsi E (30 menit dan 58 menit):** Menghitung waktu perbaikan teknis `MTTR` secara benar (`30 menit`), tetapi keliru memulai perhitungan `MTRS` sejak alarm pemantauan berbunyi (`09.12–10.10` = `58 menit`) alih-alih saat gangguan dimulai (`09.00 WIB`).
 
 **Poin Kunci Ujian:** **MTTR** = waktu perbaikan teknis komponen; **MTRS** = waktu total *end-to-end* dari saat layanan gagal (*incident start*) sampai layanan pulih normal di sisi pengguna (*service restored*).
 MD,
@@ -610,10 +610,10 @@ MD,
         'stem' => "Pada pukul 10.00 WIB hari terakhir batas pengiriman data Survei Ekonomi Nasional (tersisa 4 jam), Service Desk menerima empat tiket bersamaan:\n(1) Printer lokal di ruang Kepala Bagian Umum macet saat mencetak surat tugas internal (masih tersedia printer ruang sebelah).\n(2) Gateway API pengumpulan data dari 514 BPS kabupaten/kota mengembalikan error 502 menyeluruh.\n(3) Satu node standby klaster basis data survei mati, node utama tetap melayani normal tetapi tanpa cadangan failover.\n(4) Permintaan pembuatan 12 akun enumerator baru untuk survei bulan depan.\nUrutan prioritas penanganan yang paling tepat dari tertinggi ke terendah adalah...",
         'options' => [
             'A' => '(2) -> (1) -> (3) -> (4)',
-            'B' => '(3) -> (2) -> (4) -> (1)',
-            'C' => '(2) -> (4) -> (3) -> (1)',
+            'B' => '(2) -> (3) -> (4) -> (1)',
+            'C' => '(3) -> (2) -> (1) -> (4)',
             'D' => '(2) -> (3) -> (1) -> (4)',
-            'E' => '(1) -> (2) -> (3) -> (4)',
+            'E' => '(2) -> (1) -> (4) -> (3)',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -621,14 +621,14 @@ MD,
 Menggunakan matriks **Impact × Urgency** serta pembedaan *Incident* vs *Service Request*:
 - **(2) Prioritas 1 (Major Incident):** melumpuhkan pengiriman data nasional di 514 satker tepat 4 jam sebelum batas akhir (*Impact* Sangat Tinggi × *Urgency* Kritis).
 - **(3) Prioritas 2 (High Risk Incident):** hilangnya redundansi *failover* pada klaster basis data kritis survei menghilangkan proteksi *Warranty*; jika node utama menyusul jatuh, dampak nasional tak terhindarkan (*Impact* Tinggi jika gagal × *Urgency* Menengah-Tinggi).
-- **(1) Prioritas 3/4 (Low Incident):** hanya memengaruhi satu pengguna dan sudah memiliki *workaround* langsung berupa printer di ruang sebelah (*Impact* Rendah × *Urgency* Rendah).
+- **(1) Prioritas 3/4 (Low Incident):** merupakan insiden operasional hari ini namun hanya memengaruhi satu pengguna dan sudah memiliki *workaround* langsung berupa printer di ruang sebelah (*Impact* Rendah × *Urgency* Rendah).
 - **(4) Service Request Terjadwal:** permintaan akun rutin untuk survei bulan depan tidak mengganggu operasi aktif saat ini (*Fulfilment* sesuai SLA standar).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Mendahulukan printer lokal satu pengguna yang sudah memiliki *workaround* di atas hilangnya redundansi klaster basis data kritis menyalahi penilaian *Impact* organisasi.
-- **Opsi B:** Menempatkan hilangnya node cadangan (yang belum menghentikan layanan aktif) di atas kelumpuhan total API pengumpulan data 514 daerah akan menggagalkan tenggat survei nasional.
-- **Opsi C:** Mendahulukan *Service Request* pembuatan akun untuk bulan depan di atas pemulihan cadangan basis data produksi maupun gangguan printer hari ini bertentangan dengan manajemen prioritas ITIL 4.
-- **Opsi E:** Penanganan berbasis jabatan pelapor (*VIP bias* untuk satu printer) di atas *Major Incident* 514 kabupaten/kota melanggar matriks objektif *Impact × Urgency*.
+- **Opsi A:** Mendahulukan printer lokal satu pengguna (*VIP bias*) di atas hilangnya redundansi klaster basis data kritis menyalahi penilaian *Impact* risiko layanan.
+- **Opsi B:** Mendahulukan *Service Request* pembuatan 12 akun untuk survei bulan depan di atas insiden operasional printer hari ini keliru menukar kategori *Request* terencana dan *Incident* aktif.
+- **Opsi C:** Menempatkan hilangnya node cadangan (yang belum menghentikan layanan aktif) di atas kelumpuhan total API pengumpulan data 514 daerah berisiko menggagalkan tenggat survei nasional.
+- **Opsi E:** Hanya memprioritaskan tiket dengan keluhan pengguna langsung `(1)` dan `(4)` sembari menaruh `(3)` di urutan terakhir mengabaikan ancaman *Single Point of Failure* pada klaster basis data survei.
 
 **Poin Kunci Ujian:** Prioritas ditentukan objektif oleh **Impact × Urgency** (jumlah pengguna/proses kritis terdampak, ada tidaknya *workaround*, dan tenggat bisnis), bukan status jabatan pelapor.
 MD,
@@ -639,11 +639,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Setelah menerapkan target bonus bagi agen Service Desk yang mencapai First Contact Resolution (FCR) minimal 85%, laporan bulanan mencatat FCR melesat dari 62% menjadi 90%. Namun pada saat bersamaan, total volume tiket harian naik 35%, tingkat pembukaan kembali tiket (Reopen Rate) melonjak dari 4% ke 28%, dan survei kepuasan pengguna merosot tajam. Diagnosis dan langkah korektif yang paling tepat adalah...',
         'options' => [
-            'A' => 'Menurunkan target FCR menjadi 40% sambil menonaktifkan fitur buka kembali tiket pada portal pengguna agar laporan SLA tetap hijau',
+            'A' => 'Menurunkan target FCR menjadi 65% sembari memindahkan seluruh laporan pembukaan ulang tiket ke kategori Service Request terpisah',
             'B' => 'Terjadi efek metrik menyimpang akibat penutupan prematur; perlu diterapkan Net FCR berbasis jeda buka ulang dan audit kualitas resolusi',
-            'C' => 'Sistem mengalami lonjakan insiden keamanan siber; seluruh tiket Tier 1 harus langsung dieskalasikan ke tim Problem Management tanpa triase',
-            'D' => 'Bonus FCR tetap dipertahankan karena angka 90% membuktikan efisiensi Tier 1, sedangkan penurunan kepuasan cukup dijawab dengan FAQ baru',
-            'E' => 'Agen perlu diwajibkan menutup setiap tiket kurang dari 5 menit disertai pencatatan ulang tiket baru oleh pengguna untuk menjaga konsistensi',
+            'C' => 'Mengalihkan seluruh tiket yang berpotensi dibuka kembali ke tim Problem Management sejak kontak awal agar tidak membebani FCR Tier 1',
+            'D' => 'Mempertahankan skema bonus FCR 85% namun mewajibkan agen melampirkan artikel FAQ resmi sebelum menutup tiket penyelesaian pertama',
+            'E' => 'Mengganti penilaian bonus dari FCR ke Mean Time to Acknowledge agar agen berfokus pada kecepatan respons awal penerimaan tiket',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -651,10 +651,10 @@ MD,
 Kenaikan FCR yang diikuti lonjakan *Reopen Rate* (`4% -> 28%`), volume tiket baru (`+35%`), dan anjloknya CSAT merupakan gejala klasik **Goodhart's Law / Perverse Incentive** dan **Watermelon Metric**: agen menutup tiket secara prematur atau menyuruh pengguna membuat tiket baru demi memburu bonus FCR. Solusi korektifnya adalah mengganti metrik mentah dengan **Net/Effective FCR** (tiket dihitung FCR hanya jika tidak dibuka ulang atau berulang dalam jendela waktu tertentu, misal 7 hari) dan menyeimbangkannya dengan **audit kualitas resolusi serta CSAT**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menonaktifkan fitur *reopen* hanya menyembunyikan gejala kerusakan layanan (*Watermelon SLA*) dan memaksa pengguna membuat tiket baru berulang kali.
-- **Opsi C:** Melompati triase dan langsung mengirim semua tiket Tier 1 ke *Problem Management* tidak menyelesaikan perilaku penutupan prematur dan menghancurkan fungsi *Service Desk*.
-- **Opsi D:** Mempertahankan insentif pada FCR mentah yang dimanipulasi akan terus memperburuk pengalaman pengguna dan membengkakkan beban antrean tiket berulang.
-- **Opsi E:** Membatasi waktu tutup di bawah 5 menit serta memecah tiket baru justru memperparah akar masalah manipulasi angka tanpa menyelesaikan gangguan pengguna.
+- **Opsi A:** Memindahkan tiket yang dibuka ulang ke kategori *Service Request* hanya menyembunyikan gejala kerusakan layanan (*Watermelon SLA*) dan merusak integritas klasifikasi tiket.
+- **Opsi C:** Mengalihkan tiket bermasalah sejak kontak awal ke *Problem Management* membebani tim investigasi akar masalah dengan pekerjaan operasional harian *Service Desk*.
+- **Opsi D:** Mewajibkan lampiran FAQ saat penutupan tiket pertama belum mencegah penutupan prematur apabila insentif tunggal tetap bertumpu pada jumlah FCR mentah tanpa penalti *reopen*.
+- **Opsi E:** Mengganti fokus ke *Mean Time to Acknowledge* (*MTTA*) hanya mengukur kecepatan menyapa pelapor, bukan ketuntasan pemulihan layanan yang diharapkan pengguna.
 
 **Poin Kunci Ujian:** Metrik tunggal tanpa penyeimbang memicu manipulasi (*gaming the metric*); **FCR** harus selalu dipasangkan dengan **Reopen Rate** dan **CSAT**.
 MD,
@@ -728,7 +728,7 @@ MD,
             'A' => 'Pulih hingga 00.00 WIB dengan kehilangan data 14 jam 28 menit',
             'B' => 'Pulih hingga 12.00 WIB dengan kehilangan data 2 jam 28 menit',
             'C' => 'Pulih hingga 14.00 WIB dengan kehilangan data 28 menit terakhir',
-            'D' => 'Pulih hingga 14.28 WIB tanpa ada kehilangan data sama sekali',
+            'D' => 'Pulih hingga 14.28 WIB dengan kondisi transaksi nol kehilangan data',
             'E' => 'Pulih hingga 14.15 WIB dengan kehilangan data 13 menit terakhir',
         ],
         'correct_answer' => 'E',
@@ -751,11 +751,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => "Hasil simulasi pemulihan bencana (DRP drill) pada Warm Site sistem layanan statistik BPS menunjukkan rincian waktu:\n- Deteksi dan deklarasi bencana: 20 menit\n- Aktivasi jaringan dan booting VM cadangan: 25 menit\n- Pemulihan (restore) Full Backup 2 TB dari repositori: 95 menit\n- Replay file Differential dan log transaksi WAL: 20 menit\n- Uji fungsional dan verifikasi layanan: 15 menit\nTarget kontrak adalah RTO maksimal 120 menit dan RPO maksimal 15 menit. Evaluasi dan perbaikan paling tepat biaya-efektif adalah...",
         'options' => [
-            'A' => 'Total waktu 155 menit sudah aman di bawah RTO karena uji verifikasi tidak dihitung, cukup menambah kapasitas bandwidth kantor pusat',
-            'B' => 'Total waktu 175 menit melampaui RTO 55 menit; solusi terbaik adalah beralih ke Cold Site dan menjalankan Full Backup dua hari sekali',
-            'C' => 'Total waktu 140 menit melampaui RTO 20 menit; cukup meniadakan tahap uji fungsional akhir dan menghapus replikasi log transaksi WAL',
+            'A' => 'Total waktu 155 menit terhitung memenuhi target karena waktu deteksi bencana 20 menit dicatat terpisah sebelum jam RTO berjalan',
+            'B' => 'Total waktu 175 menit melampaui RTO 55 menit; langkah optimal ialah menurunkan frekuensi log WAL menjadi per jam untuk memangkas beban',
+            'C' => 'Total waktu 140 menit melampaui RTO 20 menit; percepat waktu restore dengan memindahkan arsip Full Backup 2 TB ke jalur jaringan lokal',
             'D' => 'Total waktu 175 menit melampaui RTO 55 menit; ganti restore 2 TB manual dengan replikasi log kontinu ke standby DB yang sudah aktif',
-            'E' => 'Total waktu 115 menit telah memenuhi target RTO 120 menit karena waktu deteksi bencana dan aktivasi VM berada di luar tanggung jawab TI',
+            'E' => 'Total waktu 115 menit telah memenuhi RTO 120 menit karena hanya durasi restore 95 menit dan replay log 20 menit yang dihitung ke kontrak',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -765,10 +765,10 @@ MD,
 3. **Perbaikan Biaya-Efektif:** menggunakan **standby database pra-sinkron di DRC dengan replikasi/log shipping kontinu (<= 15 menit)** menghilangkan kebutuhan *restore* manual 2 TB (`95 menit` dipangkas menjadi promosi standby ~5–15 menit), sehingga total pemulihan turun di bawah 90 menit sekaligus menjaga RPO <= 15 menit tanpa biaya ekstrem klaster *Active-Active* penuh.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menjumlahkan secara keliru menjadi `155 menit` dan menganggap `155` di bawah `120`, serta mengecualikan verifikasi layanan yang wajib masuk perhitungan RTO sebelum pengguna diizinkan masuk.
-- **Opsi B:** Beralih ke *Cold Site* justru memperlama RTO hingga berhari-hari (perlu pengadaan dan instalasi perangkat dari nol), dan mencadangkan dua hari sekali memperburuk RPO menjadi 48 jam.
-- **Opsi C:** Penjumlahan durasi salah (`140 menit`), dan menghapus replikasi WAL justru menghancurkan target RPO maksimal 15 menit serta merisikokan kerusakan data saat rilis tanpa verifikasi.
-- **Opsi E:** Waktu deteksi, deklarasi, dan aktivasi VM adalah bagian tak terpisahkan dari RTO (*time from disruption to full recovery*); mengeluarkannya menciptakan ilusi kepatuhan RTO palsu.
+- **Opsi A:** Menjumlahkan secara keliru menjadi `155 menit` dengan membuang waktu deteksi `20 menit`; padahal RTO dihitung sejak gangguan/bencana terjadi hingga layanan siap digunakan kembali.
+- **Opsi B:** Menurunkan frekuensi WAL menjadi per jam (`60 menit`) langsung melanggar target **RPO maksimal 15 menit** dan sama sekali tidak mengurangi durasi *restore Full Backup 2 TB*.
+- **Opsi C:** Penjumlahan durasi salah (`140 menit` mengabaikan 35 menit deteksi/verifikasi), dan meletakkan arsip cadangan di lokasi lokal yang sama menghilangkan proteksi bencana situs utama terhadap DRC jarak jauh.
+- **Opsi E:** Menghitung hanya `restore + replay = 115 menit` mengabaikan waktu deklarasi bencana, aktivasi VM, serta verifikasi aplikasi yang mutlak menjadi bagian dari *Recovery Time Objective*.
 
 **Poin Kunci Ujian:** **RTO** dihitung utuh sejak bencana terjadi hingga sistem terverifikasi siap melayani bisnis; pemangkasan RTO paling signifikan datang dari mengurangi proses *restore* data masif melalui replikasi *standby*.
 MD,
@@ -779,11 +779,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Laporan bulanan Service Desk menampilkan kepatuhan SLA Resolusi sebesar 96%, namun audit internal menemukan puluhan tiket pengguna terbengkalai hingga 14 hari. Penelusuran log mengungkap agen sering mengalihkan status tiket ke Pending User untuk menghentikan (pause) timer SLA dengan meminta konfirmasi yang tidak relevan, lalu menutup paksa tiket dan menyuruh pelapor membuat tiket baru. Pelanggaran tata kelola dan pengendalian teknis yang tepat diterapkan adalah...',
         'options' => [
-            'A' => 'Menghapus status Pending User secara permanen dari sistem tiket sehingga waktu tunggu balasan pelapor selalu menjadi penalti agen',
+            'A' => 'Mengubah seluruh status Pending User agar tetap menghitung mundur timer SLA penuh meski keterlambatan murni berasal dari pihak pelapor',
             'B' => 'Terjadi manipulasi jeda timer SLA dan pemecahan tiket; perlu audit syarat status Pending, pantau Ticket Aging bruto, dan batasi penutupan',
-            'C' => 'Masalah murni disebabkan kesalahan konfigurasi database CMDB; perbaikannya cukup memperpanjang target waktu resolusi SLA dua kali lipat',
-            'D' => 'Kebiasaan membuka tiket baru sudah tepat untuk mempercepat FCR, sehingga agen cukup diberi pelatihan mengetik respons lebih cepat lagi',
-            'E' => 'Seluruh tiket berusia di atas tiga hari harus otomatis dikonversi menjadi Standard Change tanpa perlu persetujuan atau konfirmasi pelapor',
+            'C' => 'Terjadi ketidaksesuaian ambang target SLA resolusi sehingga tim cukup menggandakan durasi target SLA untuk kategori tiket lintas unit',
+            'D' => 'Mekanisme pembukaan tiket lanjutan sudah memadai untuk akurasi FCR selama agen mempercepat jeda respons awal sebelum timer berjalan',
+            'E' => 'Seluruh tiket yang melewati usia tiga hari pada status Pending perlu langsung dialihkan otomatis ke antrean Problem Management untuk audit',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -791,10 +791,10 @@ MD,
 Praktik memindahkan status ke *Pending User* tanpa alasan sah demi menghentikan jam SLA (*SLA Clock Pause Abuse*) serta menyuruh pengguna membuat tiket baru (*ticket splitting*) merupakan manipulasi pelaporan yang menghasilkan ilusi pencapaian SLA 96% (*Watermelon Effect*). Pengendalian teknis ITSM yang tepat mencakup: menetapkan validasi/audit ketat kapan *clock* boleh dijeda, memantau metrik **Ticket Aging** (usia kalender bruto termasuk waktu *Pending*), dan mensyaratkan konfirmasi pelapor (atau aturan kontak 3 kali terdokumentasi) sebelum penutupan tiket.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menghapus status *Pending User* sepenuhnya tidak adil apabila keterlambatan memang murni disebabkan pengguna tidak memberi data krusial (seperti tangkapan layar error atau jadwal *remote*).
-- **Opsi C:** Masalah ini merupakan penyimpangan perilaku operasional dan kelemahan aturan alur kerja sistem tiket (*Service Desk / SLM*), bukan kesalahan struktur relasi CI pada CMDB.
+- **Opsi A:** Membiarkan timer SLA terus berjalan saat keterlambatan memang murni disebabkan pengguna tidak memberi informasi prasyarat menciptakan ketimpangan metrik kinerja agen.
+- **Opsi C:** Menggandakan durasi target SLA tidak menghilangkan penyimpangan perilaku manipulasi status *Pending* maupun kebiasaan memecah tiket (*ticket splitting*).
 - **Opsi D:** Memaksa pelapor membuka tiket baru untuk insiden yang belum tuntas mendistorsi data tren insiden, memutus jejak audit, dan memperburuk kepuasan pengguna.
-- **Opsi E:** Tiket gangguan layanan (*Incident*) tidak boleh disulap otomatis menjadi *Standard Change* karena sifat dan persetujuannya berbeda sama sekali.
+- **Opsi E:** Tiket gangguan layanan harian (*Incident*) yang tertunda tidak boleh langsung dialihkan ke *Problem Management* sebelum diidentifikasi adanya akar penyebab atau pola insiden berulang.
 
 **Poin Kunci Ujian:** Awasi **Ticket Aging bruto**, audit log perubahan status **Pending**, dan larang *ticket splitting* agar pelaporan SLA mencerminkan pengalaman waktu tunggu nyata pengguna.
 MD,
@@ -834,11 +834,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Setiap pukul 09.00–11.00 WIB saat 1.200 petugas lapangan mengirim data survei serentak, aplikasi web melambat ekstrem hingga muncul galat 504 Gateway Timeout. Telemetri server saat puncak beban menunjukkan CPU server basis data hanya 28%, disk I/O 22%, dan bandwidth jaringan 18%, namun metrik active database connections pada aplikasi mentok di batas 100/100 disertai antrean thread HTTP yang penuh. Analisis akar masalah dan tindakan yang paling tepat adalah...',
         'options' => [
-            'A' => 'Terjadi kejenuhan perangkat keras CPU basis data; solusi utamanya menambah jumlah core prosesor dan mengganti seluruh kabel switch inti',
-            'B' => 'Jalur bandwidth internet kantor pusat tidak memadai; perlu menaikkan kontrak langganan ISP tiga kali lipat melalui Emergency Change',
-            'C' => 'Sistem mengalami kelangkaan ruang penyimpanan log; perlu menonaktifkan pencatatan transaksi database selama jam sibuk pengumpulan data',
-            'D' => 'Kegagalan disebabkan bug browser petugas lapangan; perlu membatasi jadwal unggah maksimal 100 petugas per hari agar tidak terjadi antrean',
-            'E' => 'Terjadi saturasi konfigurasi connection pool aplikasi; perlu kalibrasi ukuran pool, optimasi durasi transaksi, serta uji beban terukur',
+            'A' => 'Terjadi kejenuhan perangkat keras CPU basis data; perlu peningkatan jumlah core prosesor dan alokasi memori server basis data untuk beban puncak',
+            'B' => 'Jalur bandwidth antar-lokasi tidak mencukupi lonjakan unggah aplikasi; perlu peningkatan kapasitas tautan jaringan serta penjadwalan ulang lalu lintas',
+            'C' => 'Kapasitas buffer transaksi disk basis data terlampaui; perlu perluasan partisi penyimpanan log dan pengaktifan kompresi tabel sementara saat puncak',
+            'D' => 'Antrean thread aplikasi disebabkan ukuran payload kueri terlalu besar; perlu pembatasan jumlah pengiriman serentak ke 100 petugas per sesi kerja',
+            'E' => 'Terjadi saturasi konfigurasi connection pool aplikasi; perlu kalibrasi ukuran pool, optimasi durasi transaksi, serta uji beban secara terukur',
         ],
         'correct_answer' => 'E',
         'explanation_md' => <<<'MD'
@@ -846,10 +846,10 @@ MD,
 Data telemetri membuktikan tidak ada kejenuhan fisik pada CPU (`28%`), disk I/O (`22%`), maupun jaringan (`18%`). Titik sumbat (*bottleneck*) terletak pada konfigurasi **database connection pool** aplikasi yang mentok di `100/100`, membuat ribuan *request* HTTP mengantre hingga melewati batas waktu *gateway* (`504`). Dalam perspektif *Capacity & Performance Management* dan *Problem Management*, solusinya adalah mengkalibrasi batas `max_connections` serta ukuran *connection pool*, mempercepat pelepasan koneksi lewat optimasi kueri/transaksi pendek, lalu memvalidasinya lewat uji beban sebelum *Change*.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menambah *core* CPU atau mengganti kabel *switch* tidak akan mengatasi antrean bila pool aplikasi tetap dikunci di batas konfigurasi `100` koneksi dan utilisasi CPU masih `28%`.
-- **Opsi B:** Utilisasi *bandwidth* jaringan hanya `18%`, sehingga menaikkan kontrak ISP tiga kali lipat merupakan pemborosan anggaran yang tidak menyentuh akar masalah.
-- **Opsi C:** Disk I/O masih rendah (`22%`) dan menonaktifkan log transaksi basis data membahayakan integritas ACID serta kapabilitas pemulihan (*PITR*).
-- **Opsi D:** Membatasi unggah hanya 100 petugas per hari akan menghambat pengumpulan data lapangan 1.200 petugas selama berminggu-minggu dan melanggar prinsip *Utility* layanan.
+- **Opsi A:** Menambah *core* CPU atau memori server basis data tidak akan mengatasi antrean apabila pool aplikasi tetap dikunci di batas konfigurasi `100` koneksi dan utilisasi CPU masih `28%`.
+- **Opsi B:** Utilisasi *bandwidth* jaringan hanya `18%`, sehingga menaikkan kapasitas tautan jaringan tidak menyentuh akar sumbatan di lapisan koneksi aplikasi.
+- **Opsi C:** Disk I/O masih rendah (`22%`), dan mengaktifkan kompresi tabel sementara di jam puncak justru berpotensi menambah beban CPU tanpa membebaskan batas `100` koneksi pool.
+- **Opsi D:** Membatasi unggah hanya 100 petugas per sesi akan menghambat pengumpulan data lapangan 1.200 petugas dan merusak aspek *Utility* layanan tanpa membenahi konfigurasi pool.
 
 **Poin Kunci Ujian:** *Capacity Management* tidak sekadar menambah perangkat keras; korelasikan metrik sumber daya fisik (`CPU/IO/Net`) dengan batasan konfigurasi perangkat lunak (`connection pool/thread`) sebelum mengambil keputusan.
 MD,
@@ -860,10 +860,10 @@ MD,
         'session_pack' => 'session_5',
         'stem' => "Portal layanan data statistik memiliki AST 500 jam/bulan dengan ketersediaan saat ini 99,00% dan estimasi kerugian dampak gangguan sebesar Rp10.000.000 per jam downtime. Tersedia dua opsi investasi peningkatan keandalan:\n- Paket X: meningkatkan Availability menjadi 99,90% dengan biaya operasional tambahan Rp25.000.000/bulan.\n- Paket Y: meningkatkan Availability menjadi 99,99% dengan biaya operasional tambahan Rp60.000.000/bulan.\nBerdasarkan prinsip cost-justifiable availability ITIL 4, keputusan manajerial terbaik adalah...",
         'options' => [
-            'A' => 'Memilih Paket X karena total biaya risiko dan investasi turun menjadi Rp30 juta/bulan, sedangkan Paket Y naik ke Rp60,5 juta',
-            'B' => 'Memilih Paket Y karena tingkat ketersediaan 99,99% selalu paling menguntungkan secara finansial tanpa membandingkan nilai risiko',
+            'A' => 'Memilih Paket X karena total biaya risiko dan investasi turun menjadi Rp30 juta per bulan, sedangkan Paket Y naik ke Rp60,5 juta/bulan',
+            'B' => 'Memilih Paket Y karena tingkat ketersediaan 99,99% menghasilkan penghematan risiko tertinggi yang menutupi biaya investasi tambahan',
             'C' => 'Mempertahankan kondisi baseline 99,00% karena tambahan biaya Paket X maupun Paket Y selalu lebih besar daripada penghematan downtime',
-            'D' => 'Memilih Paket X dan Paket Y sekaligus secara paralel agar total biaya operasional turun di bawah Rp10 juta per bulan secara otomatis',
+            'D' => 'Menggabungkan Paket X dan Paket Y sekaligus dalam topologi berjenjang agar waktu henti layanan ditekan mendekati nol jam per bulan',
             'E' => 'Memilih Paket Y karena memangkas kerugian gangguan menjadi Rp5 juta per bulan dengan total pengeluaran hanya Rp55 juta setiap bulan',
         ],
         'correct_answer' => 'A',
@@ -875,7 +875,7 @@ MD,
 Maka **Paket X** adalah pilihan optimal sesuai prinsip *cost-justifiable availability*.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Mengejar "four nines" (`99,99%`) tanpa menghitung nilai kerugian bisnis menyebabkan *diminishing returns* (biaya kontrol lebih mahal daripada risiko yang dicegah).
+- **Opsi B:** Meski Paket Y menekan kerugian downtime dari `Rp50 juta` menjadi `Rp500 ribu` (hemat risiko `Rp49,5 juta`), penghematan tersebut lebih kecil daripada biaya operasional tambahannya sebesar `Rp60 juta/bulan`.
 - **Opsi C:** Keliru menyimpulkan Paket X tidak hemat; faktanya total biaya bulanan turun signifikan dari `Rp50 juta` menjadi `Rp30 juta`.
 - **Opsi D:** Menggabungkan kedua paket justru menumpuk biaya langganan (`Rp25 juta + Rp60 juta = Rp85 juta`) tanpa dasar efisiensi ekonomi.
 - **Opsi E:** Menghitung keliru biaya kerugian dampak Paket Y menjadi `Rp5 juta` (angka tersebut milik Paket X `0,5 jam`) serta salah menjumlah biaya total `Rp55 juta` alih-alih `Rp60,5 juta`.
@@ -891,11 +891,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dewan pengarah TI BPS mengevaluasi keselarasan proyek layanan statistik baru dengan kebijakan Satu Data Indonesia, menetapkan arahan standar interoperabilitas, dan memantau kepatuhan audit tanpa terlibat dalam aktivitas teknis pengkodean. Dalam arsitektur ITIL 4 Service Value System (SVS), peran Evaluate–Direct–Monitor tersebut dijalankan oleh komponen Governance yang bekerja berdampingan dengan empat komponen SVS lainnya, yaitu...',
         'options' => [
-            'A' => 'Organizations & People, Information & Technology, Partners & Suppliers, serta Value Streams',
-            'B' => 'Service Strategy, Service Design, Service Transition, serta Service Operation (ITIL v3)',
-            'C' => 'Plan, Engage, Design & Transition, serta Deliver & Support pada Service Value Chain',
-            'D' => 'Guiding Principles, Service Value Chain, Practices, serta Continual Improvement Model',
-            'E' => 'Political, Economic, Social, Technological, Legal, serta Environmental (Faktor PESTLE)',
+            'A' => 'Organizations & People, Information & Technology, Partners & Suppliers, serta Value Streams & Processes',
+            'B' => 'Service Strategy, Service Design, Service Transition, serta Service Operation beserta proses pendukungnya',
+            'C' => 'Plan, Engage, Design & Transition, Obtain/Build, serta Deliver & Support pada alur penciptaan nilai',
+            'D' => 'Guiding Principles, Service Value Chain, Management Practices, serta Continual Improvement terpadu',
+            'E' => 'Demand Management, Opportunity Assessment, Value Stream Mapping, serta Capability Maturity Model',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -904,9 +904,9 @@ MD,
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Merupakan **Four Dimensions of Service Management** yang melingkupi dan menyeimbangkan perspektif seluruh layanan/SVS, bukan nama empat komponen internal penyusun struktur SVS.
-- **Opsi B:** Merupakan tahapan **Service Lifecycle pada ITIL v3** (bersama *Continual Service Improvement*), bukan lima komponen arsitektur SVS pada ITIL 4.
+- **Opsi B:** Merupakan empat fase utama pada siklus hidup layanan **ITIL v3** (sebelum dilengkapi *Continual Service Improvement*), bukan komponen arsitektur SVS ITIL 4.
 - **Opsi C:** Merupakan contoh aktivitas di dalam **Service Value Chain (SVC)** saja, padahal SVC hanyalah satu dari lima komponen SVS.
-- **Opsi E:** Merupakan enam faktor eksternal (**PESTLE**) yang memengaruhi *Four Dimensions of Service Management*, bukan komponen internal SVS.
+- **Opsi E:** Merupakan konsep input SVS (*Demand/Opportunity*) dan metode analisis/kematangan proses, bukan empat komponen struktural yang membentuk SVS bersama *Governance*.
 
 **Poin Kunci Ujian:** Jangan tertukar antara **5 Komponen SVS** (Governance, Guiding Principles, SVC, Practices, Continual Improvement), **6 Aktivitas SVC**, dan **4 Dimensi ITSM**.
 MD,
@@ -917,22 +917,22 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Untuk mempercepat peluncuran portal pengaduan layanan data publik, tim pengembangan hanya membuat formulir web minimal dengan argumen menerapkan prinsip Keep it simple and practical. Namun demi mengejar kesederhanaan, tim memutus integrasi log keamanan SPBE, meniadakan sinkronisasi ke portal Service Desk daerah, serta mengabaikan alur eskalasi petugas. Akibatnya layanan gagal beroperasi terpadu. Keseimbangan prinsip panduan ITIL 4 yang gagal dijaga dan perbaikan tepatnya adalah...',
         'options' => [
-            'A' => 'Mengutamakan Keep it simple and practical secara mutlak dengan menghapus seluruh integrasi keamanan dan alur dukungan lintas unit',
-            'B' => 'Mengganti prinsip Keep it simple and practical dengan Optimize and automate agar formulir langsung menolak laporan tanpa verifikasi',
-            'C' => 'Menyeimbangkan Keep it simple and practical dengan Think and work holistically agar kesederhanaan tidak memutus integrasi sistem',
-            'D' => 'Menerapkan Start where you are dengan mempertahankan formulir terpisah dari Service Desk sehingga tim keamanan tidak perlu terlibat',
-            'E' => 'Menggunakan Focus on value untuk membangun lima aplikasi terpisah di setiap bidang daripada menghubungkannya ke ekosistem terpadu',
+            'A' => 'Mengutamakan Keep it simple and practical secara tunggal dengan memisahkan modul keamanan dan Service Desk ke rilis proyek tahunan berikutnya',
+            'B' => 'Mengganti prinsip Keep it simple and practical dengan Optimize and automate agar validasi laporan langsung dijalankan skrip otomatis di portal',
+            'C' => 'Menyeimbangkan Keep it simple and practical dengan Think and work holistically agar kesederhanaan tidak memutus integrasi sistem antar-unit',
+            'D' => 'Menerapkan Start where you are dengan mempertahankan formulir mandiri terpisah sementara alur eskalasi SPBE ditangani secara manual via email',
+            'E' => 'Menggunakan Focus on value untuk meluncurkan antarmuka pengguna terlebih dahulu sebelum merancang keterhubungan log keamanan dan SLA',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
 **Analisis Jawaban Benar (Opsi C):**
-Ketujuh *Guiding Principles* ITIL 4 saling menyeimbangkan. Menerapkan **Keep it simple and practical** secara sempit dengan memangkas kebutuhan integrasi penting melanggar prinsip **Think and work holistically**, yang menuntut layanan dirancang secara utuh dari ujung ke ujung (*end-to-end*) melibatkan dimensi keamanan, dukungan daerah, serta eskalasi. Solusinya adalah memangkas langkah birokrasi tak bernilai guna sambil tetap mempertahankan keterpaduan ekosistem layanan.
+Ketujuh *Guiding Principles* ITIL 4 saling menyeimbangkan. Menerapkan **Keep it simple and practical** secara sempit dengan memangkas kebutuhan integrasi penting melanggar prinsip **Think and work holistically**, yang menuntut layanan dirancang secara utuh dari ujung ke ujung (*end-to-end*) melibatkan dimensi keamanan, dukungan daerah, serta eskalasi. Solusinya adalah memangkas langkah birokrasi tak bernilai guna sambil tetap mempertahankan keterpaduan ekosistem layanan antar-unit.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menjalankan *Keep it simple* secara ekstrem tanpa mempertimbangkan keamanan dan dukungan operasional justru menghasilkan layanan terisolasi yang melanggar standar SPBE.
-- **Opsi B:** *Optimize and automate* menuntut proses disederhanakan dan diperjelas nilainya terlebih dahulu sebelum diotomasi, bukan memblokir laporan pengguna tanpa verifikasi.
-- **Opsi D:** *Start where you are* berarti mengaudit kondisi eksisting untuk dimanfaatkan, bukan membenarkan arsitektur silo yang terpisah dari sistem *Service Desk* maupun keamanan.
-- **Opsi E:** *Focus on value* justru mendorong integrasi manfaat bagi pemangku kepentingan, sedangkan membangun lima aplikasi terpisah malah menimbulkan fragmentasi dan pemborosan.
+- **Opsi A:** Menunda integrasi keamanan SPBE dan dukungan Service Desk ke proyek tahun berikutnya tetap melanggar prinsip holistik karena merilis layanan yang terputus dari tata kelola operasionalnya.
+- **Opsi B:** *Optimize and automate* menuntut proses disederhanakan dan dipadukan nilainya terlebih dahulu sebelum diotomasi; otomasi formulir terisolasi tetap tidak menyambungkan alur ke Service Desk daerah.
+- **Opsi D:** *Start where you are* berarti mengevaluasi aset eksisting untuk dimanfaatkan secara bernilai, bukan membenarkan alur terpisah yang memaksa eskalasi manual via email.
+- **Opsi E:** *Focus on value* mencakup *Utility* dan *Warranty* (termasuk keamanan dan SLA); meluncurkan antarmuka tanpa merancang integrasi keamanan serta dukungan mengabaikan *Warranty* layanan.
 
 **Poin Kunci Ujian:** Prinsip **Keep it simple and practical** tidak boleh membuang komponen wajib lintas sistem yang dijaga oleh prinsip **Think and work holistically**.
 MD,
@@ -943,11 +943,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam proyek pembaruan sistem layanan TI nasional, pimpinan proyek menginstruksikan penghapusan seluruh modul portal tiket lama sejak minggu pertama dan melarang perilisan bertahap sebelum seluruh 25 fitur sistem baru rampung dibangun dalam siklus 18 bulan. Kebijakan perombakan total satu kali jadi tersebut secara langsung bertentangan dengan dua prinsip panduan ITIL 4, yaitu...',
         'options' => [
-            'A' => 'Start where you are karena mengabaikan nilai aset eksisting, dan Progress iteratively with feedback akibat menolak rilis bertahap',
-            'B' => 'Keep it simple and practical karena memakai terlalu banyak tombol, dan Focus on value karena langsung menanyakan umpan balik awal',
-            'C' => 'Optimize and automate karena memilih pengembangan manual, dan Think and work holistically karena melibatkan tim lintas bagian',
-            'D' => 'Collaborate and promote visibility karena mempublikasikan jadwal rilis, dan Focus on value karena membagi proyek ke fase kecil',
-            'E' => 'Think and work holistically karena memetakan seluruh dependensi, dan Start where you are karena mengaudit log sistem eksisting',
+            'A' => 'Start where you are karena mengabaikan nilai aset eksisting, dan Progress iteratively with feedback karena menunda rilis bertahap',
+            'B' => 'Keep it simple and practical karena membangun 25 fitur sekaligus, dan Focus on value karena mengganti modul eksisting secara bertahap',
+            'C' => 'Optimize and automate karena belum mengotomasi portal lama, dan Think and work holistically karena merilis 25 fitur dalam satu paket',
+            'D' => 'Collaborate and promote visibility karena menunda rilis bertahap, dan Optimize and automate karena mengganti arsitektur eksisting',
+            'E' => 'Think and work holistically karena mengganti sistem eksisting, dan Keep it simple and practical karena memakai siklus proyek 18 bulan',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -956,10 +956,10 @@ MD,
 2. Menahan seluruh rilis selama 18 bulan hingga 25 fitur selesai sekaligus (*Big Bang Waterfall*) tanpa iterasi uji coba kepada pengguna melanggar **Progress iteratively with feedback**, karena risiko kesalahan desain baru terdeteksi di akhir proyek.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Menanyakan umpan balik awal merupakan bentuk penerapan *Focus on value* dan *Progress iteratively*, bukan pelanggaran; selain itu isu utama skenario adalah pembuangan sistem lama dan rilis tunggal 18 bulan.
-- **Opsi C:** Melibatkan tim lintas bagian mencerminkan *Think and work holistically*, bukan pelanggaran terhadapnya.
-- **Opsi D:** Mempublikasikan jadwal rilis dan membagi proyek menjadi fase kecil merupakan praktik baik *Collaborate and promote visibility* dan *Focus on value*, kebalikan dari instruksi pimpinan pada soal.
-- **Opsi E:** Mengaudit log sistem eksisting dan memetakan dependensi justru adalah implementasi benar dari *Start where you are* dan *Think and work holistically*.
+- **Opsi B:** Kebijakan dalam skenario justru melarang penggantian secara bertahap, dan tidak tepat mengaitkan rilis bertahap sebagai pelanggaran *Focus on value*.
+- **Opsi C:** *Optimize and automate* menuntut proses dioptimalkan sebelum otomasi, bukan melarang perombakan total 18 bulan; akar persoalan penahanan rilis 25 fitur adalah penolakan iterasi umpan balik.
+- **Opsi D:** Menunda rilis bertahap adalah pelanggaran **Progress iteratively with feedback**, bukan *Collaborate and promote visibility*, dan mengganti arsitektur eksisting tanpa asesmen melanggar **Start where you are**.
+- **Opsi E:** Membuang sistem eksisting tanpa evaluasi bukan pelanggaran utama *Think and work holistically*, dan proyek 18 bulan paling tepat melanggar prinsip pengiriman nilai secara bertahap lewat umpan balik.
 
 **Poin Kunci Ujian:** Menghapus sistem lama tanpa evaluasi melanggar **Start where you are**; menahan rilis hingga proyek raksasa selesai 100% melanggar **Progress iteratively with feedback**.
 MD,
@@ -996,11 +996,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'BPS mengganti metode pencacahan kertas menjadi aplikasi survei digital di 514 kabupaten/kota. Tim Infrastruktur meninjau dampak teknis API, menjadwalkan rilis ke produksi, dan mengesahkan Request for Change. Di sisi lain, Tim SDM dan Transformasi merancang pendampingan psikologis petugas senior yang resisten terhadap gawai, pelatihan berjenjang, serta jejaring agen perubahan di daerah. Kedua peran tersebut dalam 34 praktik ITIL 4 secara berurutan merupakan...',
         'options' => [
-            'A' => 'Release Management (Service Practice) dan Workforce and Talent Management (General Practice)',
+            'A' => 'Change Enablement (Service Practice) dan Workforce and Talent Management (General Practice)',
             'B' => 'Change Enablement (Service Practice) dan Organizational Change Management (General Practice)',
             'C' => 'Deployment Management (Technical Practice) dan Relationship Management (General Practice)',
             'D' => 'Service Validation and Testing (Service Practice) dan Knowledge Management (General Practice)',
-            'E' => 'Service Configuration Management (Service Practice) dan Business Analysis (Service Practice)',
+            'E' => 'Release Management (Service Practice) dan Organizational Change Management (General Practice)',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -1010,10 +1010,10 @@ ITIL 4 membedakan secara tegas antara perubahan teknis layanan dan perubahan asp
 2. **Organizational Change Management / OCM (*General Management Practice*):** mengelola transisi sisi manusia dan organisasi—mengatasi resistensi pengguna, membina sponsor kepemimpinan, komunikasi budaya, serta pemberdayaan agen perubahan agar adopsi berlangsung permanen.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Workforce and Talent Management* berfokus pada rekrutmen, perencanaan kompetensi jangka panjang, dan jalur karier pegawai, bukan manajemen resistensi adopsi sistem spesifik; sedangkan pengesahan *Request for Change* adalah fungsi *Change Enablement*, bukan *Release*.
+- **Opsi A:** *Change Enablement* tepat untuk peran pertama, tetapi *Workforce and Talent Management* berfokus pada rekrutmen, perencanaan kompetensi jangka panjang, dan jalur karier pegawai, bukan manajemen resistensi adopsi sistem spesifik.
 - **Opsi C:** *Deployment Management* hanya memindahkan paket teknis ke target lingkungan, dan *Relationship Management* membina hubungan strategis dengan pemangku kepentingan di tingkat layanan, bukan program adopsi perubahan perilaku internal.
-- **Opsi D:** *Service Validation and Testing* menguji kelayakan sistem sebelum rilis dan *Knowledge Management* mengelola dokumentasi/informasi pengetahuan, bukan pendampingan resistensi psikologis transisi.
-- **Opsi E:** *Service Configuration Management* memelihara data CI di CMDB dan *Business Analysis* memetakan kebutuhan solusi bisnis, bukan otorisasi *Request for Change* maupun manajemen adopsi manusia.
+- **Opsi D:** *Service Validation and Testing* menguji kelayakan sistem sebelum rilis dan *Knowledge Management* mengelola dokumentasi/informasi pengetahuan, bukan pengesahan RFC maupun pendampingan resistensi psikologis transisi.
+- **Opsi E:** *Organizational Change Management* tepat untuk peran kedua, tetapi pengesahan *Request for Change* beserta penilaian dampak perubahan adalah tanggung jawab **Change Enablement**, bukan *Release Management*.
 
 **Poin Kunci Ujian:** **Change Enablement** mengendalikan perubahan komponen & risiko layanan TI; **Organizational Change Management (OCM)** mengelola adopsi manusia, komunikasi, dan resistensi budaya organisasi.
 MD,
@@ -1053,10 +1053,10 @@ MD,
         'stem' => 'Sebuah instansi memindahkan seluruh sistem analitik datanya ke satu vendor cloud komersial dengan format API tertutup (proprietary) tanpa klausul portabilitas data dan tanpa melatih staf TI internal menguasai manajemen cloud. Tiga tahun kemudian, biaya berlangganan melonjak drastis sementara regulasi nasional mewajibkan penempatan data di Pusat Data Nasional (PDN). Kegagalan perencanaan awal tersebut mencerminkan ketimpangan Dimensi ITIL 4 dan pengabaian faktor eksternal PESTLE terutama pada aspek...',
         'options' => [
             'A' => 'Dimensi Partners & Suppliers serta Organizations & People, ditambah pengabaian faktor eksternal Legal dan Economic',
-            'B' => 'Dimensi Information & Technology serta Value Streams, ditambah pengabaian faktor eksternal Social dan Environmental',
-            'C' => 'Dimensi Service Value Chain serta Governance, ditambah pengabaian faktor eksternal Technological dan Cultural',
-            'D' => 'Dimensi People & Products serta Processes, ditambah pengabaian faktor eksternal Internal Audit dan Warranty',
-            'E' => 'Dimensi Utility & Warranty serta Capacity, ditambah pengabaian faktor eksternal Political dan Operational',
+            'B' => 'Dimensi Information & Technology serta Value Streams & Processes, ditambah pengabaian faktor Social dan Environmental',
+            'C' => 'Dimensi Information & Technology serta Partners & Suppliers, ditambah pengabaian faktor Technological dan Social',
+            'D' => 'Dimensi Organizations & People serta Value Streams & Processes, ditambah pengabaian faktor Political dan Environmental',
+            'E' => 'Dimensi Value Streams & Processes serta Information & Technology, ditambah pengabaian faktor Political dan Technological',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -1066,10 +1066,10 @@ MD,
 - **Faktor Eksternal Legal & Economic (PESTLE):** pengabaian mandat regulasi kedaulatan data pemerintah ke PDN (**Legal**) serta risiko eskalasi biaya kontrak jangka panjang (**Economic**).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Meski aspek teknologi (API tertutup) turut berperan dalam dimensi *Information & Technology*, faktor eksternal *Social* dan *Environmental* tidak menyentuh pokok krisis lonjakan biaya kontrak dan mandat hukum PDN.
-- **Opsi C:** *Service Value Chain* dan *Governance* merupakan komponen SVS, bukan bagian dari *Four Dimensions*, dan *Cultural* bukan huruf dalam akronim *PESTLE* (*Political, Economic, Social, Technological, Legal, Environmental*).
-- **Opsi D:** *People & Products* merujuk pada konsep lama *4P Service Design* ITIL v3 (bukan 4 Dimensi ITIL 4), sedangkan *Internal Audit* serta *Warranty* bukan faktor eksternal PESTLE.
-- **Opsi E:** *Utility & Warranty* adalah dimensi penciptaan nilai serta *Capacity* adalah praktik manajemen, bukan nama 4 Dimensi ITIL 4, dan *Operational* bukan elemen PESTLE.
+- **Opsi B:** Meski API tertutup terkait teknologi, faktor *Social* dan *Environmental* dalam PESTLE tidak menjadi pemicu utama kasus lonjakan biaya kontrak dan kewajiban regulasi PDN.
+- **Opsi C:** Mengabaikan aspek kapabilitas SDM (*Organizations & People*) serta gagal menyoroti dampak hukum regulasi PDN (*Legal*) dan pembengkakan biaya berlangganan (*Economic*).
+- **Opsi D:** *Value Streams & Processes* dan faktor *Environmental* tidak menyentuh akar masalah kontrak vendor (*Partners & Suppliers*) maupun tekanan biaya langganan cloud (*Economic*).
+- **Opsi E:** Tidak mencakup ketimpangan tata kelola pemasok (*Partners & Suppliers*), kurangnya pelatihan pegawai (*Organizations & People*), serta implikasi hukum PDN dan biaya (*Legal* dan *Economic*).
 
 **Poin Kunci Ujian:** Empat Dimensi ITIL 4 (*Organizations & People, Info & Tech, Partners & Suppliers, Value Streams & Processes*) selalu dipengaruhi enam faktor eksternal **PESTLE** (termasuk **Legal** untuk regulasi PDN dan **Economic** untuk eskalasi biaya).
 MD,
@@ -1080,11 +1080,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam pengoperasian ekosistem layanan statistik nasional, instansi bermitra dengan tiga pemasok terpisah: Vendor A mengelola jaringan WAN, Vendor B menyediakan infrastruktur cloud, dan Vendor C memelihara aplikasi survei. Setiap terjadi perlambatan aplikasi, ketiga vendor saling melempar tanggung jawab karena masing-masing mengklaim metrik internalnya aman. Pendekatan tata kelola pemasok modern yang paling tepat untuk menyatukan koordinasi dan akuntabilitas lintas vendor adalah...',
         'options' => [
-            'A' => 'Menghapus seluruh kontrak SLA dan UC tertulis agar ketiga vendor berkolaborasi secara informal tanpa beban target operasional',
-            'B' => 'Menyerahkan kendali penuh kebijakan keamanan SPBE dan audit internal instansi kepada Vendor C tanpa pengawasan tim Supplier Management',
-            'C' => 'Mewajibkan pengguna akhir di BPS daerah menghubungi helpdesk ketiga vendor secara terpisah untuk menanyakan sumber gangguan jaringan',
-            'D' => 'Menerapkan model Service Integration and Management (SIAM) dengan Service Integrator untuk menyelaraskan antarmuka dan SLA end-to-end',
-            'E' => 'Mengganti seluruh jaringan dan cloud menjadi sistem luring tanpa koneksi eksternal agar ketergantungan terhadap vendor hilang seratus persen',
+            'A' => 'Menggabungkan seluruh target metrik internal masing-masing vendor ke dalam satu dokumen SLA agregat dengan pengawasan terpisah per unit',
+            'B' => 'Menunjuk Vendor C selaku pengembang aplikasi sebagai pengendali tunggal atas kontrak jaringan WAN dan infrastruktur cloud secara langsung',
+            'C' => 'Membentuk tiga antrean Service Desk terpisah sesuai kategori jaringan, cloud, dan aplikasi agar tiap vendor langsung menerima laporan pengguna',
+            'D' => 'Menerapkan model Service Integration and Management (SIAM) melalui Service Integrator guna menyelaraskan antarmuka dan SLA end-to-end',
+            'E' => 'Menerapkan mekanisme penalti finansial identik pada masing-masing UC vendor dan menugaskan tiap pemasok mengelola insiden secara mandiri',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -1092,10 +1092,10 @@ MD,
 **SIAM (*Service Integration and Management*)** adalah metodologi manajemen ITSM modern yang dirancang khusus untuk lingkungan *multi-supplier*. Model ini membentuk lapisan **Service Integrator** (dapat dijalankan tim internal atau pihak independen di bawah otoritas pelanggan) untuk mengoordinasikan seluruh pemasok layanan, menyeragamkan alur tiket/insiden lintas vendor, menyelaraskan *end-to-end SLA*, dan menghilangkan saling lempar tanggung jawab (*finger-pointing*).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menghapus perjanjian tertulis melanggar prinsip pengendalian *Supplier Management* serta Klausul 8.2.3/8.3.4 ISO/IEC 20000-1 dan menghilangkan mekanisme penegakan kinerja vendor.
-- **Opsi B:** Menyerahkan tata kelola keamanan dan audit tanpa pengawasan melanggar akuntabilitas organisasi pemilik SMS dan aturan pengendalian pihak ketiga SPBE.
-- **Opsi C:** Menyuruh pengguna akhir menghubungi tiga vendor berbeda melanggar konsep **Single Point of Contact (SPOC)** *Service Desk* dan memperburuk pengalaman pengguna.
-- **Opsi E:** Mengubah sistem nasional menjadi luring menghancurkan fungsionalitas (*Utility*) layanan statistik digital daring di seluruh Indonesia.
+- **Opsi A:** Menggabungkan metrik internal ke satu dokumen tanpa fungsi integrator operasional tetap menyisakan kekosongan koordinasi eskalasi saat gangguan melintasi batas antar-vendor.
+- **Opsi B:** Menjadikan salah satu pemasok operasional (Vendor C) sebagai pengendali langsung atas vendor lain menimbulkan konflik kepentingan dan kendala akuntabilitas kontraktual dibanding *Service Integrator* independen/internal.
+- **Opsi C:** Membagi *Service Desk* menjadi tiga antrean terpisah memecah fungsi **Single Point of Contact (SPOC)** dan memaksa pengguna mendiagnosis sendiri apakah gangguan berasal dari WAN, cloud, atau aplikasi.
+- **Opsi E:** Menyamakan penalti finansial per UC sementara setiap vendor tetap bekerja dalam silo masing-masing tidak menyelesaikan masalah koordinasi diagnosis akar gangguan lintas sistem.
 
 **Poin Kunci Ujian:** Pada ekosistem *multi-vendor*, **SIAM (Service Integration and Management)** berperan sebagai integrator tunggal untuk menyelaraskan tata kelola, antarmuka proses, dan SLA lintas pemasok.
 MD,
@@ -1106,10 +1106,10 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Seorang kepala bidang mengusulkan pengadaan proyek pembangunan aplikasi perkantoran dan kearsipan elektronik baru dari nol karena merasa aplikasi buatan sendiri lebih fleksibel, padahal pemerintah pusat sudah menetapkan Aplikasi Umum SPBE nasional untuk fungsi tersebut. Ditinjau dari keselarasan regulasi SPBE (Perpres No. 95 Tahun 2018 dan Perpres No. 132 Tahun 2022) serta prinsip ITIL 4 Value Streams & Processes, keputusan tata kelola yang paling tepat adalah...',
         'options' => [
-            'A' => 'Menyetujui pembangunan aplikasi baru secara terpisah agar setiap unit kerja memiliki basis data pegawai yang berdiri sendiri tanpa integrasi',
-            'B' => 'Mengklasifikasikan pembuatan aplikasi duplikat tersebut sebagai Standard Change sehingga tidak perlu melewati tinjauan Arsitektur SPBE',
-            'C' => 'Menjalankan pembangunan paralel dua aplikasi identik selama lima tahun tanpa menyambungkannya ke Sistem Penghubung Layanan instansi',
-            'D' => 'Menonaktifkan Aplikasi Umum SPBE nasional di lingkungan instansi dan melarang pertukaran data antar-kementerian melalui API terstandar',
+            'A' => 'Menyetujui pembangunan aplikasi mandiri oleh unit teknis dengan syarat basis data pegawai disalin periodik ke server pusat setiap akhir bulan',
+            'B' => 'Mengklasifikasikan pembangunan aplikasi kearsipan khusus unit tersebut sebagai Standard Change karena hanya melayani alur administrasi internal',
+            'C' => 'Mengizinkan pengembangan aplikasi baru secara paralel selama dua tahun pertama sebagai lingkungan pembanding sebelum migrasi ke Aplikasi Umum SPBE',
+            'D' => 'Meminta unit teknis mengadopsi sebagian modul antarmuka Aplikasi Umum SPBE namun tetap membangun basis data kepegawaian terpisah secara lokal',
             'E' => 'Mengarahkan pemanfaatan Aplikasi Umum SPBE secara berbagi pakai serta mengintegrasikan proses bisnisnya lewat Sistem Penghubung Layanan',
         ],
         'correct_answer' => 'E',
@@ -1118,10 +1118,10 @@ MD,
 **Perpres No. 95 Tahun 2018** dan **Perpres No. 132 Tahun 2022** tentang Arsitektur SPBE Nasional mewajibkan instansi pusat dan daerah menerapkan prinsip **keterpaduan dan berbagi pakai (sharing)**: apabila sudah tersedia **Aplikasi Umum SPBE** nasional (seperti kearsipan/perkantoran umum), instansi wajib memanfaatkannya alih-alih membangun aplikasi duplikat, serta menyambungkan aliran data lintas layanan melalui **Sistem Penghubung Layanan (SPL)**. Hal ini sejalan dengan dimensi *Value Streams & Processes* dan efisiensi *Portfolio Management* ITIL 4.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Membangun aplikasi dan basis data pegawai yang terisolasi per unit kerja menyebabkan silo data dan duplikasi anggaran yang secara tegas dilarang dalam Arsitektur SPBE.
-- **Opsi B:** Pembangunan aplikasi baru berskala besar bukan *Standard Change* (berisiko rendah pra-otorisasi) dan justru wajib melalui evaluasi Arsitektur SPBE serta tata kelola *Portfolio/Architecture Management*.
-- **Opsi C:** Menjalankan dua sistem identik tanpa koneksi SPL hanya menggandakan beban pemeliharaan, pelatihan, dan ketidakkonsistenan data.
-- **Opsi D:** Menonaktifkan Aplikasi Umum SPBE serta memutus pertukaran API bertentangan langsung dengan mandat interoperabilitas Satu Data Indonesia dan tata kelola SPBE nasional.
+- **Opsi A:** Pembangunan aplikasi mandiri dengan salinan data bulanan tetap menciptakan duplikasi aplikasi dan inkonsistensi data antar-unit yang dilarang dalam kebijakan SPBE.
+- **Opsi B:** Pembangunan aplikasi baru bukan *Standard Change* (perubahan rutin pra-otorisasi berisiko rendah) dan tetap wajib melalui kendali Arsitektur SPBE serta *Portfolio Management*.
+- **Opsi C:** Mengembangkan aplikasi paralel selama dua tahun menimbulkan pemborosan ganda atas biaya pembangunan, lisensi, dan pemeliharaan meski sudah ada Aplikasi Umum nasional.
+- **Opsi D:** Memisahkan basis data kepegawaian lokal di luar ekosistem aplikasi umum merusak prinsip satu sumber kebenaran (*single source of truth*) dan keterpaduan Arsitektur Data SPBE.
 
 **Poin Kunci Ujian:** Kebijakan **Aplikasi Umum SPBE** + **Sistem Penghubung Layanan** mencegah pemborosan belanja TI berulang serta menyatukan *Value Stream* layanan publik pemerintah.
 MD,
@@ -1134,9 +1134,9 @@ MD,
         'options' => [
             'A' => 'ITAM memetakan dependensi logis antar-server untuk analisis insiden, sedangkan CMDB mencatat nilai penyusutan akuntansi serta pajak pengadaan',
             'B' => 'ITAM mengelola nilai finansial, kontrak, lisensi, dan siklus hidup aset, sedangkan CMDB memetakan atribut serta relasi dependensi antar-CI',
-            'C' => 'ITAM hanya berlaku untuk aplikasi perangkat lunak gratis, sedangkan CMDB hanya menyimpan nomor seri pembelian meja dan kursi ruang server',
-            'D' => 'ITAM bertujuan mempercepat resolusi insiden Tier 1 via KEDB, sedangkan CMDB berfokus pada manajemen kepuasan pelanggan dan negosiasi SLA',
-            'E' => 'ITAM digunakan saat layanan sudah dipensiunkan saja, sedangkan CMDB digunakan hanya pada tahap perencanaan anggaran belanja modal tahunan',
+            'C' => 'ITAM melacak siklus lisensi serta garansi perangkat keras terpasang, sedangkan CMDB khusus mencatat riwayat penyelesaian tiket insiden pengguna',
+            'D' => 'ITAM bertugas menyimpan artikel solusi workaround di KEDB, sedangkan CMDB mengelola negosiasi kontrak vendor dan target kepatuhan SLA',
+            'E' => 'ITAM mencatat aset berwujud pada fase pengadaan dan penghapusan saja, sedangkan CMDB memantau kapasitas jaringan serta utilisasi CPU real-time',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -1146,9 +1146,9 @@ MD,
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Menukar secara terbalik fungsi inti CMDB (pemetaan dependensi teknis) dan ITAM (nilai finansial/akuntansi aset).
-- **Opsi C:** ITAM mengelola baik perangkat keras maupun perangkat lunak berbayar/berlisensi komersial (tidak terbatas software gratis), sedangkan CMDB mengelola komponen penunjang layanan TI (bukan furnitur kantor).
-- **Opsi D:** Penanganan insiden cepat via KEDB adalah tugas *Incident/Problem/Knowledge Management*, sedangkan negosiasi SLA dan kepuasan pelanggan merupakan domain *Service Level Management*.
-- **Opsi E:** ITAM mengawal aset sepanjang seluruh siklus hidup (sejak pengadaan hingga pensiun), sementara CMDB digunakan terus-menerus selama layanan beroperasi dan berubah.
+- **Opsi C:** Pelacakan riwayat tiket insiden pengguna merupakan fungsi alat *Service Desk / Incident Management*, sedangkan CMDB berfokus pada konfigurasi dan relasi dependensi antar-CI (meski bisa ditautkan ke tiket).
+- **Opsi D:** Penyimpanan *workaround* di KEDB adalah tugas *Problem & Knowledge Management*, sedangkan negosiasi kontrak vendor dan SLA berada pada *Supplier & Service Level Management*.
+- **Opsi E:** ITAM mengelola aset sepanjang keseluruhan siklus hidup (termasuk saat pemakaian aktif/alih fungsi, tidak hanya saat beli dan hapus), sementara pemantauan CPU/jaringan *real-time* adalah tugas *Monitoring & Capacity Management*.
 
 **Poin Kunci Ujian:** **ITAM** = perspektif finansial, kontrak, lisensi, dan siklus kepemilikan aset; **CMDB/CMS** = perspektif teknis atribut dan relasi dependensi antar-CI penopang layanan.
 MD,
@@ -1159,24 +1159,24 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Tim tata kelola TI BPS membahas dua entitas berikut: (1) 300 unit kabel patch dan mouse cadangan yang masih tersegel di gudang perlengkapan belum dipasang di layanan mana pun; (2) dokumen kebijakan target SLA layanan portal statistik serta konfigurasi virtual layanan mikroservis tanpa nilai beli fisik tersendiri. Menurut prinsip ITIL 4 ITAM dan Service Configuration Management, perlakuan yang paling tepat atas kedua entitas tersebut adalah...',
         'options' => [
-            'A' => 'Keduanya wajib dicatat bersama sebagai CI aktif di CMDB agar tim Change Enablement dapat menilai dampak perubahan kabel gudang saat rilis',
-            'B' => 'Barang cadangan di gudang masuk ke CMDB sebagai komponen produksi, sedangkan dokumen SLA tidak pernah boleh dimasukkan ke dalam CMDB',
-            'C' => 'Barang cadangan di gudang dicatat pada Asset Register ITAM tanpa masuk CMDB, sedangkan kebijakan SLA dan layanan virtual dapat menjadi CI',
-            'D' => 'Keduanya diabaikan dari sistem pencatatan ITAM maupun CMDB karena hanya perangkat server fisik bernilai tinggi yang termasuk aset dan CI',
-            'E' => 'Barang gudang dikelola sebagai Known Error di KEDB, sedangkan konfigurasi virtual layanan mikroservis dicatat dalam daftar penyusutan aset',
+            'A' => 'Keduanya dicatat sebagai CI aktif di CMDB agar tim Change Enablement dapat menilai keterkaitan stok gudang dan kebijakan SLA saat rilis',
+            'B' => 'Barang gudang dicatat pada CMDB sebagai komponen infrastruktur siap pakai, sedangkan kebijakan SLA dan layanan virtual dikelola di ITAM',
+            'C' => 'Barang gudang dicatat pada Asset Register ITAM bukan sebagai CI di CMDB, sedangkan kebijakan SLA dan layanan virtual dapat dicatat sebagai CI',
+            'D' => 'Barang gudang serta kebijakan SLA dicatat dalam Asset Register ITAM, sedangkan CMDB hanya menyimpan komponen perangkat keras produksi aktif',
+            'E' => 'Barang gudang dicatat sebagai CI pasif di CMDB hingga garansi berakhir, sedangkan kebijakan SLA disimpan eksklusif pada Service Catalogue',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
 **Analisis Jawaban Benar (Opsi C):**
 Dalam prinsip ITIL 4 berlaku kaidah **"Tidak semua Aset adalah CI, dan tidak semua CI adalah Aset"**:
 - **300 kabel dan mouse tersegel di gudang** memiliki nilai kepemilikan inventaris finansial sehingga dicatat pada **Asset Register (ITAM)** untuk kontrol stok/pengadaan, namun **belum menjadi Configuration Item (CI)** di CMDB karena tidak memengaruhi penyampaian layanan aktif (kecuali jika sudah dipasang di infrastruktur kritis yang dipantau relasinya).
-- **Dokumen SLA dan konfigurasi virtual mikroservis** mungkin tidak memiliki wujud aset fisik berharga beli tersendiri, tetapi perubahan terhadap keduanya dapat memengaruhi penyampaian layanan sehingga layak dicatat sebagai **CI di CMDB** untuk dikendalikan lewat *Change Enablement*.
+- **Dokumen kebijakan SLA dan konfigurasi virtual mikroservis** mungkin tidak memiliki wujud aset fisik berharga beli tersendiri, tetapi perubahan terhadap keduanya dapat memengaruhi penyampaian layanan sehingga layak dicatat sebagai **CI di CMDB** untuk dikendalikan lewat *Change Enablement*.
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Memasukkan ribuan komponen stok kecil pasif di gudang ke CMDB justru membanjiri CMDB dengan data berisik (*noise*) yang mahal dirawat dan tidak relevan terhadap analisis dampak layanan.
-- **Opsi B:** Berlawanan dengan praktik *Configuration Management*; dokumen kontrak/SLA dan konfigurasi logis justru termasuk jenis CI klasik di CMDB karena versi dan persetujuannya harus terkendali.
-- **Opsi D:** Menentukan ruang lingkup CI dan aset hanya berdasarkan "server fisik mahal" melanggar prinsip manajemen konfigurasi atas perangkat lunak, dokumentasi, dan layanan cloud virtual.
-- **Opsi E:** *KEDB* menyimpan akar penyebab masalah yang sudah diketahui (*Known Error*), bukan stok barang gudang, dan konfigurasi virtual tidak masuk daftar penyusutan aset tetap.
+- **Opsi B:** Terbalik antara cakupan ITAM dan CMDB; stok barang di gudang belum terpasang dikelola sebagai inventaris aset di ITAM, sedangkan dokumen SLA dan layanan virtual dikelola konfigurasi serta versinya sebagai CI.
+- **Opsi D:** Membatasi CMDB hanya untuk perangkat keras produksi aktif mengabaikan CI logis/non-fisik penting seperti perangkat lunak, konfigurasi virtual mikroservis, dan dokumen kebijakan SLA.
+- **Opsi E:** Barang gudang belum layak menjadi CI (apalagi hanya berbasis masa garansi), sedangkan dokumen kebijakan SLA yang dikendalikan versinya tetap perlu menjadi CI di CMDB selain ditautkan ke layanan pada *Service Catalogue*.
 
 **Poin Kunci Ujian:** Stok gudang belum terpasang masuk **ITAM (Asset)** bukan CMDB; komponen non-fisik krusial seperti dokumen SLA dan layanan virtual dapat menjadi **CI** di CMDB tanpa harus bernilai aset fisik.
 MD,
@@ -1187,25 +1187,25 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Tim peningkatan berkelanjutan (Continual Improvement) menilai laporan kinerja layanan hanya dari "jumlah tiket ditutup per bulan" dan "persentase server hidup". Akibatnya metrik operasional tampak tinggi (Output), namun petugas survei daerah tetap sering gagal mengirim data tepat waktu menjelang tenggat bulanan. Untuk membangun sistem pengukuran seimbang sesuai praktik Measurement and Reporting ITIL 4, perancangan pasangan CSF, Leading KPI, dan Outcome metric yang paling tepat adalah...',
         'options' => [
-            'A' => 'Mempertahankan jumlah tiket ditutup sebagai Outcome utama serta menambah metrik jumlah email yang dikirim agen sebagai satu-satunya CSF',
-            'B' => 'Mengganti seluruh pemantauan operasional dengan survei kepuasan tahunan tanpa menentukan indikator peringatan dini atau tujuan bisnis',
-            'C' => 'Menetapkan jumlah rapat mingguan sebagai Lagging indicator serta jumlah klik tombol login sebagai Outcome yang menggantikan evaluasi SLA',
-            'D' => 'Menetapkan CSF ketepatan pengiriman data survei, Leading KPI tren galat API pra-tenggat, serta Outcome unggah sukses pertama kali',
-            'E' => 'Mengukur tingkat utilisasi memori server sebagai Outcome bisnis dan menghapus seluruh pengukuran terkait keberhasilan tugas petugas survei',
+            'A' => 'Menetapkan jumlah tiket ditutup per bulan sebagai Outcome utama serta kecepatan respons awal agen sebagai Leading KPI sebelum tenggat',
+            'B' => 'Menggunakan survei kepuasan tahunan sebagai Leading KPI keterlibatan pengguna serta jumlah server hidup sebagai Outcome kepatuhan SLA',
+            'C' => 'Menetapkan jumlah rapat koordinasi sebagai Leading KPI pencegahan gangguan serta jumlah unduhan panduan sebagai Outcome pencapaian CSF',
+            'D' => 'Menetapkan CSF ketepatan waktu pengiriman data survei, Leading KPI tren galat API pra-tenggat, serta Outcome unggah sukses pertama kali',
+            'E' => 'Mengukur utilisasi memori server saat jam sibuk sebagai Outcome utama dan jumlah pembaruan patch mingguan sebagai Leading KPI keberhasilan',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
 **Analisis Jawaban Benar (Opsi D):**
 Dalam *Measurement and Reporting* dan *Continual Improvement* ITIL 4, metrik harus disusun berjenjang dari tujuan strategis hingga sinyal peringatan dini:
-- **CSF (*Critical Success Factor*):** prasyarat agar layanan berhasil memberi nilai (*"kelancaran pengiriman data survei tepat waktu"*).
+- **CSF (*Critical Success Factor*):** prasyarat agar layanan berhasil memberi nilai (*"ketepatan pengiriman data survei"*).
 - **Leading Indicator / KPI:** sinyal prediktif yang bisa ditindak sebelum kegagalan besar terjadi (*"tren galat API atau latensi pra-tenggat pengumpulan"*).
-- **Outcome Metric:** hasil nyata yang dirasakan pengguna/bisnis, bukan sekadar *output* teknis (*"persentase keberhasilan unggah data petugas pada percobaan pertama"*).
+- **Outcome Metric:** hasil nyata yang dirasakan pengguna/bisnis, bukan sekadar *output* teknis (*"keberhasilan unggah data petugas pada percobaan pertama"*).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Jumlah tiket ditutup dan jumlah email terkirim hanyalah **Output** aktivitas internal (bisa dimanipulasi dan tidak mencerminkan keberhasilan pengiriman data petugas survei).
-- **Opsi B:** Hanya menunggu survei kepuasan tahunan (*Lagging* sangat lambat) menghilangkan kemampuan deteksi dini gangguan menjelang tenggat bulanan.
-- **Opsi C:** Jumlah rapat mingguan adalah metrik aktivitas, dan jumlah klik login bukanlah *Outcome* keberhasilan penyampaian nilai bisnis.
-- **Opsi E:** Utilisasi memori server merupakan *Technology/Component metric*, bukan *Outcome* bisnis; menghapus metrik pengguna malah memperparah *Watermelon SLA*.
+- **Opsi A:** Jumlah tiket ditutup hanyalah **Output** aktivitas internal yang tidak membuktikan keberhasilan pengiriman data petugas di lapangan.
+- **Opsi B:** Survei kepuasan tahunan bersifat **Lagging** (diukur jauh setelah kejadian, bukan peringatan dini), sedangkan jumlah server hidup adalah metrik ketersediaan komponen teknis (*Output/Technology*), bukan *Outcome* bisnis.
+- **Opsi C:** Jumlah rapat koordinasi tidak secara prediktif mengukur potensi kegagalan pengiriman data menjelang tenggat, dan jumlah unduhan panduan bukan ukuran keberhasilan transaksi pengiriman data.
+- **Opsi E:** Utilisasi memori server merupakan metrik komponen infrastruktur teknis (*Technology metric*), bukan *Outcome* bisnis yang dirasakan petugas survei daerah.
 
 **Poin Kunci Ujian:** Bedakan **Output** (aktivitas internal seperti jumlah tiket tutup) vs **Outcome** (keberhasilan bisnis pengguna), serta padukan **Leading KPI** (prediktif dini) dengan **Lagging KPI** untuk mendukung **CSF**.
 MD,
@@ -1216,11 +1216,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => "Dalam Continual Improvement Register (CIR) kuartal ini terdapat empat usulan perbaikan, namun kapasitas tim hanya cukup menjalankan dua inisiatif:\n(1) Otomatisasi reset kata sandi SSO self-service (usaha rendah, memangkas 30% beban tiket Tier 1).\n(2) Penggantian ikon dan palet warna dasbor internal admin (usaha rendah, dampak layanan minimal).\n(3) Optimasi kueri ekspor publikasi yang sering memicu Major Incident saat rilis data bulanan (usaha sedang, dampak dan mitigasi risiko sangat tinggi).\n(4) Desain ulang total antarmuka intranet berita pegawai (usaha sangat besar, dampak operasional rendah).\nBerdasarkan prioritas nilai vs usaha (Value vs Effort), dua inisiatif yang paling tepat didahulukan adalah...",
         'options' => [
-            'A' => 'Inisiatif (1) sebagai quick win bernilai tinggi dan inisiatif (3) sebagai perbaikan strategis berisiko kritis',
-            'B' => 'Inisiatif (2) karena paling mudah dikerjakan dan inisiatif (4) karena mempercantik tampilan portal intranet',
-            'C' => 'Inisiatif (4) karena menyerap seluruh kapasitas tim dan inisiatif (2) karena tidak menyentuh skema basis data',
-            'D' => 'Inisiatif (1) untuk mengurangi keluhan admin dan inisiatif (2) agar seluruh usulan berbiaya paling murah selesai',
-            'E' => 'Inisiatif (3) yang ditunda ke tahun depan dan inisiatif (4) karena menyangkut visibilitas beranda utama kantor',
+            'A' => 'Inisiatif (1) sebagai quick win bernilai operasional tinggi dan inisiatif (3) sebagai perbaikan strategis berisiko kritis',
+            'B' => 'Inisiatif (1) karena berdampak cepat dan inisiatif (2) agar dua perbaikan berbiaya usaha rendah tuntas kuartal ini',
+            'C' => 'Inisiatif (3) guna mitigasi risiko rilis dan inisiatif (4) karena pembaruan intranet bernilai visibilitas jangka panjang',
+            'D' => 'Inisiatif (2) karena implementasinya ringkas dan inisiatif (4) karena proyek besar membutuhkan alokasi prioritas awal',
+            'E' => 'Inisiatif (1) karena volume tiketnya tinggi dan inisiatif (4) demi penyegaran menyeluruh portal komunikasi internal',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -1231,10 +1231,10 @@ Dalam pengelolaan **Continual Improvement Register (CIR)** berbasis matriks *Val
 Sementara itu, (2) dan (4) memiliki nilai dampak operasional rendah sehingga harus ditempatkan di prioritas terbawah.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Memilih (2) dan (4) mengabaikan nilai bisnis (*Focus on value*) dan membiarkan risiko *Major Incident* pada (3) terus berulang tiap bulan.
-- **Opsi C:** Menghabiskan kapasitas tim pada proyek besar bernilai rendah (4) merupakan pemborosan sumber daya perbaikan layanan.
-- **Opsi D:** Mendahulukan pergantian ikon (2) dibanding mencegah *Major Incident* rilis data nasional (3) semata karena usaha kecil menyalahi prinsip prioritas risiko dan dampak pada CIR.
-- **Opsi E:** Menunda perbaikan sumber *Major Incident* (3) hingga tahun depan sementara mengerjakan kosmetik intranet (4) bertentangan dengan tata kelola kontinuitas dan nilai layanan.
+- **Opsi B:** Meskipun (1) dan (2) sama-sama berbiaya usaha rendah, menuntaskan (2) yang berdampak minimal sambil membiarkan *Major Incident* pada (3) terus berulang melanggar prioritas nilai risiko.
+- **Opsi C:** Inisiatif (4) membutuhkan usaha sangat besar dengan dampak operasional rendah sehingga menyita kapasitas tim yang seharusnya dapat mengeksekusi *quick win* (1).
+- **Opsi D:** Memilih kombinasi dampak operasional rendah `(2)` dan `(4)` meninggalkan kedua inisiatif bernilai bisnis dan mitigasi risiko tertinggi `(1)` dan `(3)`.
+- **Opsi E:** Memilih `(4)` ketimbang `(3)` menukar perbaikan pencegah *Major Incident* rilis bulanan dengan proyek berbiaya usaha besar yang dampak operasionalnya rendah.
 
 **Poin Kunci Ujian:** Prioritasi **CIR** mengombinasikan **Quick Wins** (*High Value, Low Effort*) dengan inisiatif **Strategic/Risk Reduction** (*High Value, Moderate Effort*), bukan sekadar memilih yang paling mudah atau paling estetis.
 MD,
@@ -1305,7 +1305,7 @@ MD,
             'A' => 'Memutakhirkan IT Asset Register & Financial Plan (8.2.5/8.4.1), menegakkan Deployment & Release (8.5.3), serta menjalankan Event & Capacity (8.4.3)',
             'B' => 'Memperbarui Business Relationship & Demand Plan (8.3.2/8.4.2), menjalankan Service Validation (8.5.2), serta mengaktifkan Request & Continuity (8.6.2)',
             'C' => 'Memutakhirkan Service Catalogue & SLM (Klausul 8.2.4/8.3.3), menegakkan Change & CMDB (8.5.1/8.2.6), serta menjalankan Problem & CIR (8.6.3/10.2)',
-            'D' => 'Menyelaraskan Supplier Contract & Security Policy (8.3.4/8.7.3), menerapkan Standard Change tanpa CMDB (8.5.1), serta membatasi eskalasi di Service Desk',
+            'D' => 'Menyelaraskan Supplier Contract & Security Policy (8.3.4/8.7.3), memakai Standard Change untuk rilis API (8.5.1), serta mengarsip di Service Desk',
             'E' => 'Mengaktifkan Internal Audit & Management Review (9.2/9.3), memindahkan seluruh API ke Availability Plan (8.7.1), serta mengarsipkan tiket di Incident Log',
         ],
         'correct_answer' => 'C',
@@ -1319,7 +1319,7 @@ Ketiga temuan audit langsung terpetakan secara presisi lintas praktik ITIL 4 dan
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** *IT Asset Register (8.2.5)* dan *Budgeting/Accounting (8.4.1)* berfokus pada finansial aset, bukan informasi layanan aktif & SLA; *Event/Capacity (8.4.3)* tidak menyelesaikan investigasi akar masalah berulang maupun usulan CIR.
 - **Opsi B:** *Demand Management (8.4.2)* memproyeksikan pola permintaan kapasitas dan *Service Request/Continuity (8.6.2/8.7.2)* tidak menutup lubang kendali perubahan API di CMDB maupun *Problem Management*.
-- **Opsi D:** Perubahan skema API antar-instansi di produksi berisiko tinggi sehingga tidak boleh dijadikan *Standard Change* tanpa analisis CMDB, dan membatasi eskalasi di *Service Desk* tidak menyelesaikan akar masalah berulang.
+- **Opsi D:** Perubahan skema API antar-instansi di produksi berisiko tinggi sehingga tidak tepat diperlakukan sebagai *Standard Change* tanpa evaluasi dependensi CMDB, dan sekadar mengarsipkan tiket di *Service Desk* tidak menyelesaikan akar masalah berulang.
 - **Opsi E:** *Internal Audit* dan *Management Review* hanya memverifikasi dan meninjau ketidaksesuaian, bukan mekanisme operasional untuk mengendalikan perubahan API maupun investigasi akar penyebab insiden berulang.
 
 **Poin Kunci Ujian:** Kenali pemetaan presisi temuan audit ke praktik ITIL 4 dan klausul ISO/IEC 20000-1: **Katalog/SLA** (8.2.4/8.3.3), **Change/CMDB** (8.5.1/8.2.6), dan **Problem/Improvement** (8.6.3/10.2).

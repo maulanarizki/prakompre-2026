@@ -7,10 +7,10 @@ return [
         'stem' => 'BPS sedang memodernisasi sistem pelaporan survei harga konsumen agar terhubung dengan portal publik dan sistem keuangan internal. Tim arsitek telah merampungkan pemetaan aktor dan alur validasi berjenjang pada Fase B TOGAF ADM, tetapi muncul perdebatan apakah penentuan spesifikasi server Kubernetes dan skema cloud harus dilakukan sebelum merancang model entitas data logis serta katalog antarmuka aplikasi. Berdasarkan ketergantungan fase TOGAF ADM, keputusan arsitektur yang paling tepat adalah...',
         'options' => [
             'A' => 'Menetapkan rancangan entitas data dan antarmuka aplikasi pada Fase C terlebih dahulu sebagai dasar penentuan kapasitas teknologi pada Fase D',
-            'B' => 'Menetapkan spesifikasi klaster server dan topologi jaringan pada Fase D terlebih dahulu agar tim pengembang dapat menyesuaikan struktur data',
-            'C' => 'Menyusun rencana migrasi proyek dan kontrak implementasi pada Fase F–G terlebih dahulu sebelum memodelkan kebutuhan aplikasi serta data',
-            'D' => 'Mengulang siklus mulai dari Preliminary Phase karena penambahan antarmuka aplikasi membatalkan seluruh prinsip arsitektur yang telah disahkan',
-            'E' => 'Menggabungkan spesifikasi perangkat keras, model data, dan tata kelola perubahan ke dalam Fase A agar seluruh keputusan disetujui bersamaan',
+            'B' => 'Menetapkan spesifikasi klaster server pada Fase D terlebih dahulu sebagai acuan tim pengembang menyusun struktur entitas data dan antarmuka',
+            'C' => 'Menyusun rencana migrasi proyek dan kontrak implementasi pada Fase F–G terlebih dahulu sebelum memodelkan struktur entitas data dan aplikasi',
+            'D' => 'Mengulang siklus mulai dari Preliminary Phase karena penambahan antarmuka aplikasi menuntut penyesuaian prinsip arsitektur secara menyeluruh',
+            'E' => 'Mengintegrasikan spesifikasi perangkat keras, model entitas data, dan rancangan kapasitas teknologi ke dalam Fase A agar disahkan bersamaan',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -32,10 +32,10 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Saat merancang arsitektur sistem statistik sektoral, tim BPS mengambil standar protokol autentikasi OAuth 2.0/OIDC umum dari Architecture Repository, memadukannya dengan referensi arsitektur layanan publik pemerintahan nasional, lalu menyusun rancangan modul validasi kuesioner mikrodata khas BPS. Dalam konsep Enterprise Continuum pada TOGAF, pergerakan klasifikasi artefak dari standar umum menuju desain spesifik instansi tersebut menggambarkan pergeseran pada sumbu...',
         'options' => [
-            'A' => 'Implementation Governance menuju Preliminary Phase melalui pengurangan jumlah blok bangunan di dalam Standards Information Base',
-            'B' => 'Organization-Specific Architecture menuju Foundation Architecture guna menghilangkan kebutuhan kustomisasi proses bisnis instansi',
-            'C' => 'Solutions Continuum menuju Architecture Continuum melalui penggantian spesifikasi logis menjadi kode program aplikasi siap pakai',
-            'D' => 'Transition Architecture menuju Baseline Architecture agar seluruh sistem warisan dapat langsung dihentikan tanpa tahap antara',
+            'A' => 'Implementation Governance menuju Preliminary Phase melalui penataan ulang blok bangunan di dalam Standards Information Base',
+            'B' => 'Organization-Specific Architecture menuju Foundation Architecture guna menyeragamkan seluruh proses bisnis instansi secara global',
+            'C' => 'Solutions Continuum menuju Architecture Continuum melalui abstraksi produk fisik menjadi model konsep logis organisasi',
+            'D' => 'Transition Architecture menuju Baseline Architecture sebagai langkah penyelarasan kondisi sasaran ke dalam portofolio eksisting',
             'E' => 'Architecture Continuum dari Foundation, Common Systems, dan Industry Architecture menuju Organization-Specific Architecture',
         ],
         'correct_answer' => 'E',
@@ -44,10 +44,10 @@ MD,
 **Enterprise Continuum** dalam TOGAF mengelompokkan aset arsitektur (*Architecture Continuum*) dan solusi (*Solutions Continuum*) dari tingkat paling generik/abstrak hingga paling spesifik organisasi: dimulai dari **Foundation Architectures** (prinsip & standar dasar universal seperti OAuth/HTTP), bergerak ke **Common Systems Architectures** (pola umum seperti keamanan atau manajemen dokumen), **Industry Architectures** (referensi sektor tertentu seperti pemerintahan/SPBE atau statistik), hingga **Organization-Specific Architectures** (arsitektur khusus untuk misi dan kebutuhan unik suatu instansi seperti validasi mikrodata BPS).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Implementation Governance* (Fase G) dan *Preliminary Phase* adalah fase siklus ADM, bukan spektrum klasifikasi generik-ke-spesifik dalam *Enterprise Continuum*.
-- **Opsi B:** Arah pergerakan pada skenario adalah dari generik (*Foundation*) ke spesifik instansi (*Organization-Specific*), bukan sebaliknya.
-- **Opsi C:** Pergerakan dari konsep arsitektur menuju produk/implementasi fisik bergerak dari *Architecture Continuum* ke *Solutions Continuum*, bukan sebaliknya, dan skenario secara khusus menyoroti gradasi tingkat spesialisasi domain.
-- **Opsi D:** *Transition Architecture* ke *Baseline* membalik arah evolusi arsitektur pada Fase E/F dan tidak menjelaskan spektrum klasifikasi *Enterprise Continuum*.
+- **Opsi A:** *Implementation Governance* (Fase G) dan *Preliminary Phase* adalah fase siklus ADM yang mengawal kepatuhan implementasi serta menata kapabilitas awal, bukan spektrum klasifikasi generik-ke-spesifik dalam *Enterprise Continuum*.
+- **Opsi B:** Arah pergerakan pada skenario adalah dari standar generik (*Foundation*) ke rancangan khusus instansi (*Organization-Specific*), bukan membalik arah menuju penyeragaman global.
+- **Opsi C:** Abstraksi menuju konsep di *Architecture Continuum* berbeda dari skenario yang justru mengkhususkan standar umum hingga ke tingkat organisasi, dan realisasi fisik bergerak dari *Architecture* ke *Solutions Continuum*.
+- **Opsi D:** Pergerakan dari *Transition Architecture* ke *Baseline Architecture* membalik arah evolusi arsitektur pada Fase E/F serta tidak menjelaskan klasifikasi tingkat spesialisasi pada *Enterprise Continuum*.
 
 **Poin Kunci Ujian:** Sumbu kanan-kiri TOGAF Architecture Continuum berurutan: Foundation → Common Systems → Industry → Organization-Specific Architecture.
 MD,
@@ -58,11 +58,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Pada tahap inisiasi proyek integrasi data registrasi sosial ekonomi lintas instansi, muncul resistensi dari pengelola data daerah yang khawatir sistem baru menambah beban entri ganda, sementara pimpinan menginginkan kejelasan manfaat bisnis sebelum menyetujui Statement of Architecture Work. Untuk memetakan tingkat kekuasaan serta kepentingan para pemangku kepentingan sekaligus memvalidasi kebutuhan bisnis konkret pada Fase A TOGAF ADM, kombinasi teknik yang paling tepat diterapkan adalah...',
         'options' => [
-            'A' => 'Technical Reference Model dan Standards Information Base untuk mengunci daftar versi perangkat lunak berlisensi di repository awal',
+            'A' => 'Technical Reference Model dan Architecture Repository untuk memetakan daftar perangkat lunak serta standar teknologi bisnis',
             'B' => 'Stakeholder Management Matrix dan teknik Business Scenarios untuk memetakan pengaruh aktor serta menguji masalah bisnis',
-            'C' => 'Architecture Definition Increments Table dan Consolidated Gaps Matrix untuk menjadwalkan penutupan seluruh server daerah',
-            'D' => 'Architecture Compliance Assessment dan Dispensation Review untuk memberikan sanksi administratif pada unit yang menolak',
-            'E' => 'Implementation Factor Assessment Matrix dan Earned Value Management untuk menghitung selisih biaya aktual proyek berjalan',
+            'C' => 'Consolidated Gaps Matrix dan Architecture Definition Increments untuk memetakan paket solusi bisnis dan transisi layanan',
+            'D' => 'Architecture Compliance Assessment dan teknik Dispensation Review untuk memetakan tingkat kepatuhan teknis unit kerja',
+            'E' => 'Implementation Factor Matrix dan teknik Gap Analysis untuk memetakan risiko proyek serta kesenjangan anggaran bisnis',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -70,10 +70,10 @@ MD,
 Pada **Fase A (Architecture Vision)** TOGAF ADM, dua teknik kunci untuk menyelaraskan ekspektasi organisasi sebelum mengesahkan *Statement of Architecture Work* adalah **Stakeholder Management Matrix** (memetakan pemangku kepentingan berdasarkan matriks *Power vs Interest* beserta strategi komunikasinya) dan **Business Scenarios** (teknik terstruktur untuk mengidentifikasi permasalahan bisnis nyata, aktor, lingkungan, dan hasil bisnis yang diharapkan sehingga kekhawatiran entri ganda tervalidasi sejak awal).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *TRM* dan *SIB* merupakan bagian dari *Architecture Repository* yang dipakai sebagai acuan standar teknis (terutama Fase D dan tata kelola), bukan instrumen resolusi resistensi dan pemetaan kepentingan di Fase A.
-- **Opsi C:** *Architecture Definition Increments Table* dan *Consolidated Gaps, Solutions, and Dependencies Matrix* merupakan artefak Fase E (*Opportunities and Solutions*).
-- **Opsi D:** *Compliance Assessment* dan *Dispensation Review* dijalankan pada Fase G (*Implementation Governance*) saat proyek pembangunan sudah berjalan.
-- **Opsi E:** *Implementation Factor Assessment* dilakukan pada Fase E/F, sedangkan *Earned Value Management* merupakan teknik pengendalian eksekusi proyek berjalan.
+- **Opsi A:** *TRM* dan *Architecture Repository* berperan menyimpan taksonomi standar teknologi (terutama acuan Fase D), bukan instrumen pemetaan pengaruh aktor maupun validasi masalah bisnis di Fase A.
+- **Opsi C:** *Consolidated Gaps, Solutions, and Dependencies Matrix* dan *Architecture Definition Increments* merupakan artefak **Fase E** (*Opportunities and Solutions*), setelah domain B–D rampung.
+- **Opsi D:** *Architecture Compliance Assessment* dan *Dispensation Review* dijalankan pada **Fase G** (*Implementation Governance*) saat proyek implementasi berjalan, bukan pada tahap inisiasi visi.
+- **Opsi E:** *Implementation Factor Matrix* digunakan pada Fase E/F untuk menilai faktor implementasi, sementara *Gap Analysis* membandingkan *Baseline* vs *Target* pada Fase B–D, bukan mengurai resistensi pemangku kepentingan di Fase A.
 
 **Poin Kunci Ujian:** Fase A TOGAF ADM mengandalkan Stakeholder Map Matrix dan teknik Business Scenarios untuk mengunci komitmen pemangku kepentingan dan validitas visi bisnis.
 MD,
@@ -84,11 +84,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Hasil evaluasi tata kelola TI di sebuah lembaga menunjukkan bahwa Dewan Pengarah telah menetapkan piagam prinsip dan kerangka tata kelola TI organisasi. Namun, Direktur TI belum menjabarkannya menjadi struktur organisasi TI operasional, pembagian peran manajerial, serta mekanisme pengelolaan kebijakan teknis harian. Di sisi lain, unit pengawas internal belum melakukan tinjauan independen atas efektivitas sistem pengendalian intern TI. Pemetaan objektif COBIT 2019 yang tepat atas tiga kondisi tersebut secara berurutan adalah...',
         'options' => [
-            'A' => 'APO01 sudah berjalan, EDM01 belum terbentuk di level manajemen, dan BAI11 gagal memantau kepatuhan audit internal',
-            'B' => 'EDM02 sudah berjalan, DSS01 gagal menyusun kerangka kebijakan, dan MEA03 bertugas mengelola kontrak vendor eksternal',
+            'A' => 'APO01 telah ditetapkan di level tata kelola, EDM01 belum dijalankan di level manajemen, dan BAI11 memantau pengendalian internal',
+            'B' => 'EDM02 telah ditetapkan di level tata kelola, DSS01 belum menyusun kerangka manajemen TI, dan MEA03 mengelola pengendalian vendor',
             'C' => 'EDM01 telah ditetapkan di level tata kelola, APO01 belum dijalankan di level manajemen, dan MEA02/MEA04 belum terpenuhi',
-            'D' => 'APO02 telah ditetapkan dewan pengarah, EDM03 gagal menyusun SOP operasional, dan DSS06 menggantikan fungsi audit eksternal',
-            'E' => 'MEA01 telah ditetapkan di level tata kelola, BAI01 gagal membentuk struktur TI, dan EDM05 bertugas menguji kode aplikasi',
+            'D' => 'APO02 telah ditetapkan di level tata kelola, EDM03 belum menyusun struktur manajemen TI, dan DSS06 menjalankan audit eksternal',
+            'E' => 'MEA01 telah ditetapkan di level tata kelola, BAI01 belum membentuk peran manajemen TI, dan EDM05 melakukan evaluasi pengendalian',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
@@ -99,10 +99,10 @@ COBIT 2019 memisahkan secara ketat peran **Governing Body (EDM)** dan **Manageme
 3. Peninjauan independen efektivitas sistem pengendalian intern dan pemberian jaminan objektif merupakan ranah **MEA02 (Managed System of Internal Control)** dan **MEA04 (Managed Assurance)**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Terbalik antara EDM01 (domain *Governance* di level dewan, bukan manajemen) dan APO01 (domain *Management* yang justru belum berjalan), serta BAI11 berkaitan dengan *Managed Projects*.
-- **Opsi B:** EDM02 fokus pada *Benefits Delivery*, DSS01 pada *Managed Operations*, dan MEA03 pada kepatuhan regulasi eksternal (bukan kontrak vendor yang ada di APO10).
-- **Opsi D:** APO02 adalah *Managed Strategy* oleh manajemen (bukan dewan pengarah), EDM03 adalah *Risk Optimization*, dan DSS06 mengelola kontrol proses bisnis operasional (bukan pengganti audit independen).
-- **Opsi E:** MEA01 adalah pemantauan kinerja dan kesesuaian oleh manajemen, BAI01 mengelola program proyek, dan EDM05 mengelola keterlibatan pemangku kepentingan.
+- **Opsi A:** Terbalik antara EDM01 (domain *Governance* di level dewan, bukan manajemen) dan APO01 (domain *Management* yang justru belum berjalan), serta BAI11 berkaitan dengan *Managed Projects* bukan audit internal.
+- **Opsi B:** EDM02 fokus pada *Benefits Delivery*, DSS01 pada *Managed Operations*, dan MEA03 pada kepatuhan regulasi eksternal (bukan pengelolaan vendor yang ada di APO10).
+- **Opsi D:** APO02 adalah *Managed Strategy* oleh manajemen (bukan dewan pengarah), EDM03 adalah *Risk Optimization*, dan DSS06 mengelola kontrol proses bisnis operasional (bukan audit eksternal independen).
+- **Opsi E:** MEA01 adalah pemantauan kinerja dan kesesuaian oleh manajemen, BAI01 mengelola program proyek, dan EDM05 mengelola keterlibatan pemangku kepentingan di level dewan.
 
 **Poin Kunci Ujian:** EDM01 menetapkan kerangka tata kelola di tingkat pimpinan/dewan, APO01 mengelola kerangka manajemen TI operasional, sementara MEA02 & MEA04 mengawal kontrol internal dan assurance independen.
 MD,
@@ -116,8 +116,8 @@ MD,
             'A' => 'APO07 (Managed Human Resources) untuk adopsi pegawai dan DSS02 (Managed Service Requests) untuk prosedur fallback teknis',
             'B' => 'BAI02 (Managed Requirements Definition) untuk adopsi pegawai dan APO11 (Managed Quality) untuk verifikasi kesiapan rilis',
             'C' => 'EDM05 (Managed Stakeholder Engagement) untuk adopsi pegawai dan DSS04 (Managed Continuity) untuk uji penerimaan produksi',
-            'D' => 'BAI05 (Managed Organizational Change) untuk adopsi pegawai dan BAI07 (Change Acceptance and Transitioning) untuk cutover',
-            'E' => 'BAI08 (Managed Knowledge) untuk adopsi pegawai dan BAI09 (Managed Assets) untuk rencana fallback peluncuran aplikasi baru',
+            'D' => 'BAI05 (Managed Organizational Change) untuk adopsi pegawai dan BAI07 (Change Acceptance and Transitioning) untuk transisi rilis',
+            'E' => 'BAI08 (Managed Knowledge) untuk adopsi pegawai dan BAI09 (Managed Assets) untuk pengelolaan rencana fallback peluncuran',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -142,9 +142,9 @@ MD,
         'stem' => 'Sebuah lembaga statistik nasional mengadopsi terobosan pemrosesan citra satelit berbasis machine learning sebagai pendorong utama perubahan arah layanan, sehingga membuka produk statistik pertanian real-time yang mengubah strategi bisnis lembaga dan menuntut penyesuaian struktur organisasi serta alur kerja lapangan. Dalam Strategic Alignment Model (SAM) oleh Henderson dan Venkatraman, perspektif penyelarasan strategis yang tergambar pada kasus tersebut adalah...',
         'options' => [
             'A' => 'Strategy Execution karena strategi bisnis yang telah mapan langsung diterjemahkan menuju penataan infrastruktur sistem informasi internal',
-            'B' => 'Technology Transformation karena strategi bisnis eksternal menuntut pemilihan arsitektur teknologi baru tanpa mengubah strategi organisasi',
+            'B' => 'Technology Transformation karena strategi bisnis eksternal mendorong pemilihan strategi TI serta penyelarasan arsitektur teknologi',
             'C' => 'Service Level Perspective karena strategi TI diarahkan langsung untuk membangun kapabilitas operasi internal guna memuaskan pelanggan',
-            'D' => 'Operational Integration karena koordinasi hanya berlangsung pada tingkat infrastruktur organisasi dan infrastruktur TI tanpa arah strategis',
+            'D' => 'Operational Integration karena penyelarasan berfokus pada koordinasi infrastruktur organisasi dan infrastruktur TI di ranah internal',
             'E' => 'Competitive Potential karena kapabilitas strategi TI baru dimanfaatkan untuk memicu transformasi strategi bisnis dan struktur organisasi',
         ],
         'correct_answer' => 'E',
@@ -154,9 +154,9 @@ MD,
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** *Strategy Execution* dimulai dari *Business Strategy* → *Organizational Infrastructure* → *I/S Infrastructure* (TI sekadar mengikuti struktur organisasi).
-- **Opsi B:** *Technology Transformation* juga berawal dari *Business Strategy* → *IT Strategy* → *I/S Infrastructure* (bisnis mendorong strategi TI, bukan sebaliknya).
+- **Opsi B:** *Technology Transformation* berawal dari *Business Strategy* → *IT Strategy* → *I/S Infrastructure* (strategi bisnis menjadi pendorong awal teknologi, bukan *IT Strategy* yang memicu perubahan strategi bisnis serta struktur organisasi).
 - **Opsi C:** *Service Level* bergerak dari *IT Strategy* → *I/S Infrastructure* → *Organizational Infrastructure*, melewati domain *Business Strategy* dan fokus pada penyediaan layanan TI berkelas dunia.
-- **Opsi D:** Tidak ada perspektif bernama *Operational Integration* sebagai jalur 3-domain resmi SAM; hubungan horizontal antara kedua infrastruktur internal adalah bagian dari *Functional Integration* operasional.
+- **Opsi D:** Tidak ada perspektif bernama *Operational Integration* sebagai jalur 3-domain resmi SAM; hubungan horizontal antara kedua infrastruktur internal merupakan bagian dari *Functional Integration* operasional.
 
 **Poin Kunci Ujian:** Kenali 4 jalur SAM: Strategy Execution (BS→OI→ISI), Technology Transformation (BS→ITS→ISI), Competitive Potential (ITS→BS→OI), dan Service Level (ITS→ISI→OI).
 MD,
@@ -198,8 +198,8 @@ MD,
             'A' => 'Row 2 (Owner) kolom How untuk ERD logis dan Row 1 (Planner) kolom Who untuk konfigurasi jaringan node server',
             'B' => 'Row 3 (Designer) kolom What untuk ERD logis dan Row 4 (Builder) kolom Where untuk topologi jaringan node server',
             'C' => 'Row 4 (Builder) kolom Why untuk ERD logis dan Row 3 (Designer) kolom When untuk topologi jaringan node server',
-            'D' => 'Row 1 (Planner) kolom What untuk ERD logis dan Row 5 (Subcontractor) kolom How untuk topologi jaringan node server',
-            'E' => 'Row 5 (Subcontractor) kolom Who untuk ERD logis dan Row 2 (Owner) kolom Where untuk topologi jaringan node server',
+            'D' => 'Row 3 (Designer) kolom When untuk ERD logis dan Row 5 (Subcontractor) kolom How untuk topologi jaringan node server',
+            'E' => 'Row 5 (Subcontractor) kolom Who untuk ERD logis dan Row 4 (Builder) kolom Why untuk topologi jaringan node server',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -209,10 +209,10 @@ Matriks 6×6 **Zachman Framework** memadukan 6 baris perspektif (*Row 1 Planner/
 2. **Penempatan Node Server & Jaringan Fisik (Builder/Technology Model)** mendeskripsikan lokasi serta konektivitas infrastruktur fisik → **Row 4 (Builder) × Kolom Where (Network)**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Kolom *How* memodelkan proses/fungsi, sedangkan *Who* memodelkan aktor/peran organisasi, bukan ERD dan topologi jaringan.
-- **Opsi C:** Kolom *Why* memuat motivasi/aturan bisnis dan *When* memuat jadwal/kejadian waktu; keduanya keliru untuk model data dan topologi lokasi.
-- **Opsi D:** *Row 1 (Planner)* hanya memuat daftar cakupan entitas tingkat makro (*Semantic Scope*), bukan ERD 3NF; sedangkan konfigurasi fisik jaringan ada di kolom *Where*, bukan *How*.
-- **Opsi E:** *Row 5 (Subcontractor)* memuat definisi tabel DDL spesifik produk/konfigurasi mendetail, sedangkan *Row 2 (Owner)* hanya memuat peta lokasi bisnis konseptual.
+- **Opsi A:** Kolom *How* memodelkan proses/fungsi dan *Who* memodelkan aktor organisasi, sementara *Planner/Owner* berada pada tingkat konseptual/kontekstual, bukan rancangan logis dan fisik.
+- **Opsi C:** Kolom *Why* memuat motivasi/aturan bisnis dan *When* memuat jadwal/kejadian waktu; keduanya keliru untuk model data logis dan topologi jaringan fisik.
+- **Opsi D:** Meski *Row 3 (Designer)* tepat untuk perancang sistem, kolom *When* memetakan waktu/jadwal (bukan ERD logis), dan *How* pada *Row 5* memuat spesifikasi program rinci, bukan lokasi node jaringan.
+- **Opsi E:** *Row 5 (Subcontractor)* memuat definisi skema/kode produk mendetail pada kolom *Who* (keliru untuk data), dan pada *Row 4 (Builder)* kolom *Why* memuat aturan kontrol teknologi, bukan lokasi topologi jaringan.
 
 **Poin Kunci Ujian:** Hafalkan pasangan kolom Zachman: What = Data, How = Function, Where = Network, Who = People, When = Time, Why = Motivation; serta barisnya: Planner → Owner → Designer → Builder → Subcontractor → Functioning Enterprise.
 MD,
@@ -224,9 +224,9 @@ MD,
         'stem' => 'Setelah menuntaskan arsitektur domain B, C, dan D dalam TOGAF ADM, tim arsitek BPS perlu memisahkan pekerjaan antara Fase E (Opportunities and Solutions) dan Fase F (Migration Planning) agar tidak tumpang tindih. Manakah pembagian luaran kerja dan tanggung jawab yang paling akurat membedakan aktivitas pada Fase E dan Fase F?',
         'options' => [
             'A' => 'Fase E merancang skema basis data fisik dan protokol jaringan, sedangkan Fase F menyusun visi arsitektur awal organisasi',
-            'B' => 'Fase E mengaudit kepatuhan kontrak vendor yang sudah berjalan, sedangkan Fase F menutup aplikasi lama tanpa kajian biaya',
+            'B' => 'Fase E melakukan audit kepatuhan kontrak implementasi proyek, sedangkan Fase F menyusun arsitektur teknologi jaringan sasaran',
             'C' => 'Fase E menyusun Consolidated Gaps Matrix serta Transition Architectures awal, sedangkan Fase F memfinalisasi Migration Plan',
-            'D' => 'Fase E menetapkan pagu anggaran tahunan DIPA Kemenkeu, sedangkan Fase F menyusun arsitektur proses bisnis dasar instansi',
+            'D' => 'Fase E menyusun dokumen visi arsitektur awal organisasi, sedangkan Fase F memetakan aktor dan proses bisnis dasar instansi',
             'E' => 'Fase E menetapkan Standards Information Base secara permanen, sedangkan Fase F memantau perubahan pasca-implementasi',
         ],
         'correct_answer' => 'C',
@@ -238,8 +238,8 @@ Dalam TOGAF ADM:
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Perancangan data fisik dan protokol jaringan dilakukan pada Fase C/D, sedangkan visi arsitektur awal merupakan luaran Fase A.
-- **Opsi B:** Audit kepatuhan (*Compliance Assessment*) dilaksanakan pada Fase G, dan penghentian sistem warisan di Fase F wajib disertai kajian biaya, risiko, dan transisi.
-- **Opsi D:** Penetapan anggaran DIPA dilakukan melalui siklus penganggaran pemerintah, sedangkan arsitektur proses bisnis disusun pada Fase B.
+- **Opsi B:** Audit kepatuhan kontrak implementasi (*Compliance Assessment*) dilaksanakan pada Fase G, sedangkan arsitektur teknologi jaringan sasaran disusun pada Fase D.
+- **Opsi D:** Dokumen visi arsitektur awal merupakan luaran Fase A (*Architecture Vision*), sedangkan pemetaan aktor dan proses bisnis dasar instansi berada pada Fase B (*Business Architecture*).
 - **Opsi E:** *Standards Information Base* dikelola di *Architecture Repository* sejak awal siklus, dan pemantauan perubahan teknologi pasca-implementasi adalah tugas Fase H.
 
 **Poin Kunci Ujian:** Fase E menjawab "apa paket solusi, opsi pengadaan, dan arsitektur transisinya", sedangkan Fase F menjawab "urutan prioritas, estimasi biaya-risiko, dan rencana migrasi finalnya".
@@ -251,11 +251,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Pada dokumen RACI proyek pembaruan gerbang API SPBE, ditemukan tiga penetapan peran: (1) Kepala Tim Pengembang ditunjuk sebagai Responsible (R) pembuat kode sekaligus Accountable (A) pemberi otorisasi akhir kelayakan rilis produksi pada BAI07; (2) Kepala Bagian Hukum dan Kepala Pusat Data sama-sama diberi tanda A pada aktivitas pengesahan kebijakan akses data; dan (3) unit pemilik proses bisnis tidak dicantumkan sebagai Consulted maupun Informed saat penjadwalan penghentian layanan sementara. Pelanggaran prinsip tata kelola RACI pada kasus ini adalah...',
         'options' => [
-            'A' => 'Satu aktivitas harus memiliki tepat dua pemegang peran A sebagai mekanisme kontrol ganda dan wajib melibatkan R di semua unit kerja',
-            'B' => 'Peran C dan I tidak diperlukan pada jadwal pemeliharaan karena seluruh otoritas komunikasi sepenuhnya melekat pada tim infrastruktur TI',
-            'C' => 'Tidak ada pelanggaran aturan RACI selama seluruh anggota tim pengembang terdaftar minimal sebagai Informed pada baris aktivitas tersebut',
-            'D' => 'Penyatuan R dan A melanggar pemisahan tugas, dua A melanggar akuntabilitas tunggal, dan absennya C/I mengabaikan pemilik bisnis',
-            'E' => 'Kesalahan hanya terletak pada kurangnya jumlah peran Responsible, sedangkan penetapan dua Accountable diperbolehkan untuk keputusan lintas unit',
+            'A' => 'Satu aktivitas wajib memiliki dua Accountable sebagai kontrol ganda serta melibatkan pemilik bisnis sebagai Responsible',
+            'B' => 'Peran C dan I bagi pemilik bisnis bersifat opsional pada jadwal pemeliharaan karena komunikasi melekat pada unit TI',
+            'C' => 'Penetapan dua Accountable untuk pemilik bisnis diperbolehkan selama tim pengembang terdaftar minimal sebagai Informed',
+            'D' => 'Penyatuan R dan A melanggar pemisahan tugas, dua A melanggar akuntabilitas tunggal, dan absennya C/I melewatkan pemilik bisnis',
+            'E' => 'Kesalahan hanya pada kurangnya jumlah peran Responsible, sedangkan dua Accountable sah bagi pemilik bisnis dan unit TI',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -266,9 +266,9 @@ Ketiga poin pada skenario melanggar prinsip baku RACI dan pengendalian tata kelo
 3. Penjadwalan penghentian layanan berdampak langsung pada operasional instansi, sehingga pemilik proses bisnis wajib dilibatkan sebagai **Consulted (C)** saat penentuan jendela waktu dan/atau **Informed (I)** sebelum eksekusi.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Setiap aktivitas dalam matriks RACI harus memiliki tepat satu (bukan dua) pemegang peran *Accountable*.
-- **Opsi B:** Mengabaikan komunikasi C/I ke pemilik proses bisnis melanggar prinsip keterlibatan pemangku kepentingan (EDM05) dan manajemen perubahan operasional (BAI06).
-- **Opsi C:** Ketiga temuan jelas merupakan cacat struktur RACI yang berisiko memicu konflik kepentingan, duplikasi otoritas, dan gangguan layanan tanpa pemberitahuan.
+- **Opsi A:** Setiap aktivitas dalam matriks RACI harus memiliki tepat satu (bukan dua) pemegang peran *Accountable*, dan pelibatan pemilik bisnis pada penjadwalan layanan dilakukan lewat peran C/I, bukan menjadi R pelaksana teknis.
+- **Opsi B:** Melewatkan komunikasi C/I ke pemilik proses bisnis melanggar prinsip keterlibatan pemangku kepentingan (EDM05) dan manajemen perubahan operasional (BAI06).
+- **Opsi C:** Penunjukan dua A tetap melanggar aturan akuntabilitas tunggal RACI meskipun peran *Informed* telah diisi oleh tim pengembang.
 - **Opsi E:** Sebaliknya, jumlah peran *Responsible* boleh lebih dari satu orang, sedangkan peran *Accountable* mutlak hanya boleh satu pihak.
 
 **Poin Kunci Ujian:** Aturan emas RACI: tepat 1 Accountable (A), minimal 1 Responsible (R), jaga Segregation of Duties antara eksekutor dan pemberi persetujuan akhir pada kontrol kritis, serta libatkan unit terdampak lewat C/I.
@@ -284,7 +284,7 @@ MD,
             'B' => 'User Orientation memicu Corporate Contribution lalu mendorong Future Orientation dan berakhir pada Operational Excellence',
             'C' => 'Operational Excellence memicu Future Orientation lalu mendorong Corporate Contribution dan berakhir pada User Orientation',
             'D' => 'Corporate Contribution memicu User Orientation lalu mendorong Operational Excellence dan berakhir pada Future Orientation',
-            'E' => 'Future Orientation memicu Operational Excellence lalu mendorong User Orientation dan bermuara pada Corporate Contribution',
+            'E' => 'Future Orientation memicu Operational Excellence lalu mendorong User Orientation dan berakhir pada Corporate Contribution',
         ],
         'correct_answer' => 'E',
         'explanation_md' => <<<'MD'
@@ -311,10 +311,10 @@ MD,
         'stem' => 'Saat proyek aplikasi survei memasuki Fase G TOGAF ADM, tim pengembang tetap menggunakan mesin basis data NoSQL komersial berbayar alih-alih standar PostgreSQL yang tercantum dalam Standards Information Base (SIB) instansi karena alasan keterbatasan waktu. Hasil Architecture Compliance Assessment menyatakan proyek berstatus Non-Conformant. Langkah tata kelola yang paling sesuai dengan mekanisme Architecture Governance TOGAF oleh Architecture Board adalah...',
         'options' => [
             'A' => 'Menerbitkan Architecture Dispensation berbatas waktu dengan mitigasi risiko serta jadwal migrasi kembali ke standar SIB',
-            'B' => 'Mengubah standar PostgreSQL di dalam SIB menjadi NoSQL komersial permanen agar laporan audit langsung menjadi patuh',
-            'C' => 'Membiarkan proyek masuk ke produksi tanpa dokumentasi agar tidak mengganggu penyerapan anggaran tahun berjalan',
-            'D' => 'Menghapus komponen basis data dari Architecture Contract Fase G sehingga proyek tidak lagi diawasi Architecture Board',
-            'E' => 'Mengulang siklus ADM dari Fase B untuk menulis ulang proses bisnis instansi agar cocok dengan spesifikasi produk vendor',
+            'B' => 'Memperbarui standar PostgreSQL di dalam SIB untuk proyek tersebut melalui mekanisme Architecture Change Management Fase H',
+            'C' => 'Melanjutkan implementasi dengan mencatat penyimpangan di Governance Log sebagai kelanjutan Architecture Contract pada Fase G',
+            'D' => 'Menyesuaikan lingkup basis data pada Architecture Definition Document di Fase C agar selaras dengan produk NoSQL terpilih',
+            'E' => 'Menyusun Transition Architecture tambahan di Fase E guna menjembatani penggunaan basis data NoSQL sebelum evaluasi siklus ADM',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -322,12 +322,12 @@ MD,
 Dalam **Architecture Governance (TOGAF Fase G)**, ketika sebuah proyek terbukti *Non-Conformant* pada *Architecture Compliance Review* namun memiliki alasan operasional atau tenggat waktu yang sangat mendesak, *Architecture Board* dapat menempuh prosedur **Architecture Dispensation** (pengecualian resmi yang terdokumentasi). Dispensasi tidak bersifat permanen maupun tanpa syarat: wajib diberi batas waktu jelas (*time-bound*), memuat analisis risiko (*vendor lock-in*/biaya), rencana mitigasi, serta komitmen jadwal pemenuhan standar (*remediation/migration plan*) kembali ke SIB.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Mengubah standar korporat (*SIB*) demi membenarkan penyimpangan satu proyek akan merusak konsistensi arsitektur enterprise dan menciptakan *technical debt* sistemik.
-- **Opsi C:** Mengabaikan temuan *Non-Conformant* melanggar akuntabilitas *Architecture Contract* dan melemahkan tata kelola pengamanan serta interoperabilitas data.
-- **Opsi D:** Menghilangkan ruang lingkup pengawasan dari *Architecture Contract* justru merupakan pelanggaran terhadap prinsip *Architecture Governance*.
-- **Opsi E:** *Business Architecture* (Fase B) tidak boleh didikte oleh produk vendor tunggal; perubahan produk teknis tidak serta-merta menuntut perombakan proses bisnis organisasi.
+- **Opsi B:** Mekanisme Fase H (*Architecture Change Management*) ditujukan untuk pembaruan arsitektur strategis/standar korporat berbasis justifikasi bisnis jangka panjang, bukan untuk melegalkan penyimpangan jadwal satu proyek ke dalam SIB.
+- **Opsi C:** Sekadar mencatat status *Non-Conformant* ke *Governance Log* tanpa batas waktu dispensasi, rencana mitigasi, dan komitmen migrasi balik tidak memenuhi pengendalian kepatuhan *Architecture Contract*.
+- **Opsi D:** *Architecture Definition Document* pada Fase C dirancang berbasis kebutuhan bisnis dan standar organisasi, bukan diubah mundur untuk menyesuaikan pemilihan produk sepihak tim pengembang.
+- **Opsi E:** *Transition Architecture* di Fase E merupakan rancangan tahapan nilai bisnis arsitektur sebelum Fase G dimulai, bukan instrumen persetujuan pengecualian standar di tengah implementasi proyek.
 
-**Poin Kunci Ujian:** Penyimpangan standar arsitektur pada TOGAF Fase G ditangani lewat Architecture Dispensation resmi (terukur, berbatas waktu, disertai rencana mitigasi dan migrasi balik), bukan pembiaran atau perubahan paksa SIB.
+**Poin Kunci Ujian:** Penyimpangan standar arsitektur pada TOGAF Fase G ditangani lewat Architecture Dispensation resmi (terukur, berbatas waktu, disertai rencana mitigasi dan migrasi balik), bukan perubahan paksa SIB atau pembiaran log.
 MD,
         'source_ref' => 'TOGAF Standard — Architecture Compliance Review & Dispensation (Phase G)',
         'difficulty' => 'sulit',
@@ -336,11 +336,11 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'BPS memerlukan sistem pengolahan mikrodata sensus yang memuat data rahasia responden (dilindungi Undang-Undang Statistik), menggunakan metode imputasi statistik khusus yang tidak tersedia di perangkat lunak pasar, serta wajib terhubung langsung dengan jaringan internal melalui Jaringan Intra Pemerintah. Berdasarkan analisis strategi pengadaan Make vs Buy vs Rent (SaaS) dan ketentuan SPBE, opsi arsitektur pengadaan yang paling dapat dipertanggungjawabkan adalah...',
         'options' => [
-            'A' => 'Menyewa Cloud SaaS publik multi-tenant luar negeri agar tim TI tidak perlu mengelola kode maupun kerahasiaan data',
+            'A' => 'Menyewa sistem Cloud SaaS publik terakreditasi standar global untuk mempercepat peluncuran oleh tim internal BPS',
             'B' => 'Mengembangkan sistem mandiri berbasis komponen internal sebagai Aplikasi Khusus SPBE pada infrastruktur terkendali',
-            'C' => 'Membeli perangkat lunak akuntansi siap pakai lalu memaksa unit statistik mengikuti fitur bawaan standar vendor',
-            'D' => 'Menggunakan formulir survei gratis pihak ketiga untuk menampung mikrodata sensus agar hemat ruang disk internal',
-            'E' => 'Menunggu kementerian lain membangun Aplikasi Umum SPBE meski proses imputasi statistik bersifat eksklusif milik BPS',
+            'C' => 'Membeli sistem perangkat lunak statistik komersial lalu melakukan kustomisasi internal sesuai alur imputasi khusus BPS',
+            'D' => 'Mengadopsi modul Aplikasi Umum SPBE lintas instansi lalu memodifikasi struktur basis datanya bagi mikrodata sensus',
+            'E' => 'Mendelegasikan pembangunan sistem khusus kepada penyedia eksternal dengan skema sewa kelola di infrastruktur vendor',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -350,10 +350,10 @@ Dalam analisis **Make vs Buy vs Rent (SaaS)** yang dipadukan dengan Perpres 95/2
 - Secara regulasi SPBE, karena sistem melayani kebutuhan spesifik fungsi statistik BPS dan bukan kesamaan proses administrasi umum lintas K/L, sistem tersebut didaftarkan sebagai **Aplikasi Khusus SPBE** setelah mendapat pertimbangan kelayakan/clearance.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *SaaS* publik multi-tenant luar negeri menimbulkan risiko tinggi terhadap kedaulatan data, kerahasiaan mikrodata berdasarkan UU Statistik, dan keterbatasan integrasi langsung dengan Jaringan Intra Pemerintah.
-- **Opsi C:** *COTS (Buy)* tidak mendukung algoritma statistik unik yang menjadi kompetensi inti organisasi dan memaksa proses inti tunduk pada logika vendor.
-- **Opsi D:** Pemakaian alat gratisan pihak ketiga atas data sensus sensitif merupakan praktik *Shadow IT* yang melanggar keamanan SPBE dan kerahasiaan statistik.
-- **Opsi E:** *Aplikasi Umum SPBE* ditujukan untuk fungsi serupa lintas instansi (seperti persuratan/kepegawaian), bukan proses bisnis spesifik unik satu lembaga seperti pengolahan mikrodata sensus.
+- **Opsi A:** *Cloud SaaS* publik multi-tenant meskipun tersertifikasi tetap menimbulkan tantangan kedaulatan yurisdiksi data, kerahasiaan mikrodata berdasarkan UU Statistik, serta keterbatasan integrasi ke Jaringan Intra Pemerintah dan fleksibilitas algoritma unik.
+- **Opsi C:** Perangkat lunak COTS komersial berisiko menimbulkan ketergantungan vendor (*vendor lock-in*) dan pembatasan kustomisasi mendalam pada logika imputasi statistik yang sangat spesifik.
+- **Opsi D:** *Aplikasi Umum SPBE* ditujukan untuk proses bisnis sejenis lintas instansi (seperti persuratan/kepegawaian), bukan untuk dimodifikasi guna pengolahan mikrodata sensus yang eksklusif menjadi tugas BPS.
+- **Opsi E:** Menempatkan data mikro sensus sensitif di infrastruktur sewa kelola milik vendor eksternal mengurangi kendali langsung atas kedaulatan dan keamanan infrastruktur pemerintah.
 
 **Poin Kunci Ujian:** Pilih Make (Aplikasi Khusus SPBE pada infrastruktur terkendali) saat proses bisnis unik/diferensiator inti dan kerahasiaan/kedaulatan data bersifat mutlak.
 MD,
@@ -394,7 +394,7 @@ MD,
         'stem' => 'Dalam menata dokumen arsitektur BPS menggunakan hierarki Architecture Partitioning pada TOGAF, pimpinan membedakan tiga lapis dokumen: lapis pertama menetapkan visi dan arah arsitektur jangka panjang seluruh korporasi BPS; lapis kedua merinci arsitektur terpadu khusus untuk klaster layanan Statistik Ekonomi dan Harga dalam horizon menengah; dan lapis ketiga merinci implementasi kapabilitas tunggal untuk sistem pengumpulan harga produsen. Lapis kedua pada hierarki granularitas arsitektur TOGAF tersebut dikenal sebagai...',
         'options' => [
             'A' => 'Foundation Architecture karena memuat prinsip umum perangkat keras lintas seluruh industri',
-            'B' => 'Solution Architecture karena hanya berfokus pada penyusunan kode sumber satu modul aplikasi',
+            'B' => 'Solution Architecture karena berfokus pada rancangan implementasi teknis satu modul aplikasi',
             'C' => 'Capability Architecture karena merinci satu kenaikan kapabilitas fungsional jangka pendek',
             'D' => 'Segment Architecture karena memodelkan arsitektur operasional bagi suatu area bisnis spesifik',
             'E' => 'Technology Reference Model karena berisi daftar protokol komunikasi dan perangkat lunak baku',
@@ -422,10 +422,10 @@ MD,
         'session_pack' => 'session_4',
         'stem' => 'Audit tata kelola mendapati empat bidang teknis di instansi diam-diam memakai formulir cloud eksternal gratisan untuk menghimpun data responden lapangan karena layanan penyediaan kuesioner daring unit TI resmi membutuhkan waktu antrean tiga minggu. Bila unit TI hanya memblokir domain formulir tersebut di firewall tanpa membenahi akar penyebabnya, tim teknis dikhawatirkan beralih memakai jaringan seluler pribadi yang makin sulit diawasi. Pendekatan tata kelola konstruktif (enabling governance) yang paling tepat untuk menuntaskan Shadow IT tersebut adalah...',
         'options' => [
-            'A' => 'Melegalkan seluruh aplikasi cloud gratisan tanpa pemeriksaan keamanan agar unit teknis bebas berinovasi tanpa hambatan birokrasi',
-            'B' => 'Menyerahkan seluruh pengadaan perangkat lunak kepada masing-masing bidang teknis serta membubarkan fungsi Architecture Board',
-            'C' => 'Menerapkan pemblokiran firewall serta sanksi disipliner semata tanpa menyediakan layanan survei alternatif yang lincah',
-            'D' => 'Mengabaikan temuan audit selama formulir cloud eksternal tersebut tidak menyebabkan gangguan server internal milik instansi',
+            'A' => 'Memformalkan alat survei eksternal yang sudah dipakai unit kerja ke dalam katalog layanan resmi di Architecture Repository',
+            'B' => 'Mengalihkan wewenang pengadaan perangkat lunak survei ke masing-masing bidang teknis dengan pelaporan inventaris tahunan',
+            'C' => 'Menerapkan pembatasan akses firewall dan inspeksi lalu lintas untuk mengarahkan unit teknis kembali ke antrean layanan resmi',
+            'D' => 'Membatasi cakupan pengawasan Shadow IT hanya pada aplikasi yang terhubung langsung dengan basis data produksi utama instansi',
             'E' => 'Menilai risiko beban kerja Shadow IT, menyediakan platform survei self-service cepat yang aman, lalu memigrasikan data resmi',
         ],
         'correct_answer' => 'E',
@@ -437,10 +437,10 @@ Fenomena **Shadow IT** umumnya dipicu oleh kesenjangan antara kecepatan kebutuha
 3. Melakukan *onboarding* atau migrasi terarah atas data resmi dari alat liar ke sistem institusi yang terlindungi DLP, SSO, dan enkripsi.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Melegalkan layanan cloud eksternal gratisan tanpa evaluasi keamanan dan kedaulatan data melanggar ketentuan keamanan informasi serta regulasi SPBE/Satu Data.
-- **Opsi B:** Pembubaran *Architecture Board* dan desentralisasi pengadaan tanpa kendali memicu duplikasi aplikasi dan inkonsistensi data.
-- **Opsi C:** Pendekatan blokir-dan-hukum (*command and control* semata) gagal mengatasi *agility gap* dan mendorong pengguna memakai jaringan pribadi untuk mencari jalan pintas (*workaround*) lebih berbahaya.
-- **Opsi D:** Risiko kebocoran data pada *Shadow IT* tetap mengancam instansi secara hukum dan reputasi meskipun server internal tidak terganggu.
+- **Opsi A:** Memformalkan langsung alat cloud eksternal ke katalog layanan tanpa asesmen keamanan, privasi responden, dan integrasi kontrol data melanggar prinsip APO13 dan keamanan SPBE.
+- **Opsi B:** Desentralisasi pengadaan perangkat lunak dengan sekadar pelaporan inventaris tahunan tetap menyisakan celah *silo*, duplikasi biaya, dan risiko kebocoran data sepanjang tahun berjalan.
+- **Opsi C:** Pengetatan firewall semata tanpa membenahi antrean layanan resmi yang memakan tiga minggu hanya akan mendorong pengguna memakai koneksi pribadi di luar pengawasan TI.
+- **Opsi D:** Data responden lapangan di alat eksternal tetap berstatus aset informasi instansi yang berisiko bocor secara hukum dan reputasi meskipun tidak terhubung langsung ke basis data produksi utama.
 
 **Poin Kunci Ujian:** Mitigasi Shadow IT terbaik memadukan asesmen risiko/klasifikasi data, penyediaan alternatif layanan internal yang cepat (self-service), serta migrasi terkelola.
 MD,
@@ -657,11 +657,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => "Auditor tata kelola TI menilai tingkat kapabilitas objektif APO12 (Managed Risk) menggunakan skala Capability Level COBIT 2019 (0–5 berbasis CMMI) dan memperoleh temuan berikut:\n- Kriteria Level 1 (praktik dasar identifikasi dan analisis risiko berjalan menghasilkan daftar risiko): Fully Achieved (92%).\n- Kriteria Level 2 (perencanaan, pemantauan, dan pelaporan tanggung jawab di tingkat unit): Partially Achieved (42%).\n- Kriteria Level 3 (kebijakan standar risiko organisasi dan dokumentasi aset proses seragam): Largely Achieved (78%).\nBerdasarkan aturan penilaian kapabilitas COBIT 2019, skor Capability Level yang sah ditetapkan untuk APO12 adalah...",
         'options' => [
-            'A' => 'Capability Level 1, karena Level 2 baru Partially Achieved sehingga proses gagal naik ke Level 2 dan 3',
-            'B' => 'Capability Level 3, karena rata-rata persentase ketiga level mencapai 70,7% melebihi ambang Largely Achieved',
-            'C' => 'Capability Level 2, karena skor Level 3 sebesar 78% mampu mengompensasi kekurangan pemantauan di Level 2',
-            'D' => 'Capability Level 0, karena nilai di bawah 85% pada tingkat mana pun langsung menggugurkan semua pencapaian',
-            'E' => 'Capability Level 2,5, karena skema CMMI COBIT 2019 mengizinkan level pecahan sesuai bobot tiap atribut',
+            'A' => 'Capability Level 1, karena Level 2 belum mencapai status Largely sehingga proses tertahan dari kenaikan Level 2 dan 3',
+            'B' => 'Capability Level 3, karena rata-rata persentase ketiga level proses mencapai 70,7% melebihi ambang Largely Achieved',
+            'C' => 'Capability Level 2, karena skor Level 3 sebesar 78% dapat mengompensasi kekurangan pemantauan proses di Level 2',
+            'D' => 'Capability Level 0, karena status Partially Achieved pada satu level proses menetapkan skor keseluruhan tetap di Level 0',
+            'E' => 'Capability Level 2,5, karena skema CMMI COBIT 2019 mengizinkan level pecahan sesuai bobot masing-masing atribut proses',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -672,12 +672,12 @@ Dalam skema evaluasi kapabilitas **COBIT 2019 (berbasis CMMI)**, penilaian memak
 - `Largely Achieved (L)`: `> 50% – 85%`
 - `Fully Achieved (F)`: `> 85% – 100%`
 
-Aturan penentuan level bersifat berjenjang dan prasyarat (*cumulative prerequisite*): suatu Capability Level `k` hanya dinyatakan tercapai apabila level `k` dan **seluruh level di bawahnya (`1 .. k-1`)** minimal berstatus **Largely Achieved (`> 50%`)** atau **Fully Achieved (`> 85%`)**. Karena Level 2 baru berstatus **Partially Achieved (42%)**, proses gagal naik ke Level 2 dan otomatis tidak boleh mengklaim Level 3 meskipun dokumen kebijakan Level 3 tercatat 78%. Skor sahnya adalah **Capability Level 1**.
+Aturan penentuan level bersifat berjenjang dan prasyarat (*cumulative prerequisite*): suatu Capability Level `k` hanya dinyatakan tercapai apabila level `k` dan **seluruh level di bawahnya (`1 .. k-1`)** minimal berstatus **Largely Achieved (`> 50%`)** atau **Fully Achieved (`> 85%`)**. Karena Level 2 baru berstatus **Partially Achieved (42%)** dan belum mencapai ambang *Largely Achieved*, proses tertahan di **Capability Level 1** serta tidak boleh mengklaim Level 2 maupun Level 3 meskipun dokumen kebijakan Level 3 tercatat 78%.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Penilaian kapabilitas tidak menggunakan rata-rata aritmetika lintas level; kegagalan di level prasyarat langsung menghentikan kenaikan level.
+- **Opsi B:** Penilaian kapabilitas tidak menggunakan rata-rata aritmetika lintas level; kekurangan di level prasyarat langsung menahan kenaikan level proses.
 - **Opsi C:** Kelebihan skor di level lebih tinggi tidak dapat mengompensasi celah di level prasyarat di bawahnya (kebijakan formal di kertas tanpa kontrol pengelolaan unit adalah contoh *paper compliance*).
-- **Opsi D:** Ambang batas lulus suatu level di COBIT 2019 adalah minimal *Largely Achieved* (`> 50%`), sedangkan Level 1 telah mencapai 92% (*Fully Achieved*), sehingga skornya bukan 0.
+- **Opsi D:** Ambang batas lulus suatu level di COBIT 2019 adalah minimal *Largely Achieved* (`> 50%`), sedangkan Level 1 telah mencapai 92% (*Fully Achieved*), sehingga proses sah meraih Level 1 dan bukan turun ke Level 0.
 - **Opsi E:** Skor Capability Level COBIT 2019 selalu berupa bilangan bulat `0, 1, 2, 3, 4, atau 5`, tidak mengenal angka pecahan seperti `2,5`.
 
 **Poin Kunci Ujian:** Capability Level COBIT 2019 mensyaratkan status minimal Largely Achieved (>50%) secara berurutan dari Level 1; kegagalan di satu level memblokir level di atasnya.
@@ -689,11 +689,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Sebuah instansi pengolah data publik memiliki profil Design Factors COBIT 2019 sebagai berikut: (1) porsi besar pengembangan aplikasi dialihdayakan ke pihak ketiga dan infrastruktur memakai cloud publik (DF8 Sourcing Model); (2) metode pengembangan menerapkan Agile/DevOps dengan rilis mingguan (DF9 Implementation Methods); (3) beroperasi di lingkungan ancaman siber tinggi (DF5 Threat Landscape); dan (4) terikat regulasi ketat perlindungan data pribadi serta audit SPBE (DF6 Compliance Requirements). Kombinasi objektif manajemen yang paling tepat diprioritaskan target Capability Level-nya berdasarkan profil tersebut adalah...',
         'options' => [
-            'A' => 'EDM04, APO04, BAI09, DSS06, dan MEA02 karena layanan cloud mengeliminasi kebutuhan tata kelola penyedia dan keamanan',
+            'A' => 'EDM04, APO04, BAI09, DSS06, dan MEA02 untuk mengoptimalkan sumber daya cloud, inovasi, aset, dan keamanan siber',
             'B' => 'APO10, APO09, BAI03, BAI06/BAI07, APO12/APO13, DSS05, dan MEA03 untuk mengawal vendor, SLA, Agile, siber, dan kepatuhan',
-            'C' => 'APO06, BAI05, DSS01, DSS03, dan MEA04 karena ancaman siber serta alih daya tidak memengaruhi proses penyedia maupun perubahan',
-            'D' => 'EDM02, APO07, BAI08, DSS02, dan MEA01 karena model Agile/DevOps mengurangi urgensi kontrol perubahan dan kepatuhan regulasi',
-            'E' => 'APO02, BAI01, BAI04, DSS04, dan MEA02 karena Design Factors melarang peningkatan prioritas pada keamanan serta kepatuhan hukum',
+            'C' => 'APO06, BAI05, DSS01, DSS03, dan MEA04 untuk mengawal anggaran cloud, adopsi Agile, operasi, risiko siber, dan assurance',
+            'D' => 'EDM02, APO07, BAI08, DSS02, dan MEA01 untuk mengawal manfaat investasi, SDM Agile, pengetahuan, insiden, dan kinerja',
+            'E' => 'APO02, BAI01, BAI04, DSS04, dan MEA02 untuk mengawal strategi cloud, program, kapasitas, kontinuitas, dan kontrol intern',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -705,10 +705,10 @@ Dalam **COBIT 2019 Design Guide**, keempat *Design Factors* tersebut secara lang
 - **DF6 (High Compliance Requirements):** Mengangkat prioritas **MEA03 (Managed Compliance with External Requirements)**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Layanan cloud justru memperbesar urgensi kontrol penyedia (APO10) dan keamanan (APO13/DSS05), bukan menghilangkannya; BAI09 (aset) dan EDM04 tidak menjawab spesifik keempat faktor tersebut.
-- **Opsi C:** Mengabaikan APO10, APO13, DSS05, BAI06, dan MEA03 yang merupakan target utama DF5, DF6, DF8, dan DF9.
-- **Opsi D:** Pengembangan Agile/DevOps justru membutuhkan disiplin tinggi pada kontrol perubahan terotomasi (BAI06/BAI07), bukan mengendurkannya.
-- **Opsi E:** Bertentangan dengan tujuan *Design Factors* yang memang dirancang untuk menaikkan bobot objektif relevan seperti APO13, DSS05, dan MEA03 saat ancaman serta regulasi tinggi.
+- **Opsi A:** EDM04 (optimasi sumber daya), APO04 (inovasi), BAI09 (aset), DSS06 (kontrol proses bisnis), dan MEA02 (pengendalian intern) bukan sasaran utama yang dipicu langsung oleh *outsourcing*, rilis *Agile*, ancaman siber tinggi, dan kepatuhan eksternal.
+- **Opsi C:** APO06 (anggaran), BAI05 (perubahan organisasi), DSS01/DSS03 (operasi dan problem), serta MEA04 (assurance) tidak menyasar kendali kontrak vendor (APO10), perubahan rilis (BAI06/BAI07), keamanan (APO13/DSS05), dan kepatuhan hukum (MEA03).
+- **Opsi D:** EDM02, APO07, BAI08, DSS02, dan MEA01 bersifat pendukung umum, tetapi belum memprioritaskan objektif inti kontrak pihak ketiga, keamanan siber, dan kepatuhan regulasi eksternal.
+- **Opsi E:** APO02 (strategi), BAI01 (program), BAI04 (kapasitas), dan DSS04 (kontinuitas) penting bagi keandalan umum, namun tidak menangkap pemicu langsung DF5/DF6/DF8/DF9 seperti APO10, BAI06, APO13, dan MEA03.
 
 **Poin Kunci Ujian:** Hubungkan tiap COBIT Design Factor dengan objektif pemicunya: Sourcing → APO09/APO10; Agile/DevOps → BAI03/BAI06/BAI07; Threat → APO12/APO13/DSS05; Compliance → MEA03.
 MD,
@@ -719,11 +719,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => "Dengan pagu anggaran investasi TI terbatas maksimal Rp700 juta, komite portofolio mengevaluasi empat proyek independen yang tidak dapat dipecah (indivisible):\n- Proyek W: Biaya Rp500 juta, PV Manfaat Rp660 juta (NPV +Rp160 juta, PI = 1,32)\n- Proyek X: Biaya Rp400 juta, PV Manfaat Rp540 juta (NPV +Rp140 juta, PI = 1,35)\n- Proyek Y: Biaya Rp350 juta, PV Manfaat Rp455 juta (NPV +Rp105 juta, PI = 1,30)\n- Proyek Z: Biaya Rp200 juta, PV Manfaat Rp262 juta (NPV +Rp62 juta, PI = 1,31)\nUntuk memaksimalkan total NPV dalam batas anggaran Rp700 juta, kombinasi proyek yang wajib dipilih adalah...",
         'options' => [
-            'A' => 'Proyek X dan Y karena keduanya memiliki total nilai investasi tinggi sebesar Rp750 juta dengan kontribusi NPV Rp245 juta',
-            'B' => 'Proyek X dan Z karena Proyek X menempati peringkat Profitability Index tertinggi (1,35) dengan total NPV Rp202 juta',
-            'C' => 'Proyek Y dan Z karena menghabiskan anggaran paling kecil yakni Rp550 juta sehingga menyisakan cadangan kas Rp150 juta',
+            'A' => 'Proyek X dan Y karena keduanya memberikan total nilai sekarang manfaat tinggi dengan kontribusi NPV sebesar Rp245 juta',
+            'B' => 'Proyek X dan Z karena Proyek X mencatat Profitability Index tertinggi (1,35) dalam batas pagu Rp700 juta dengan NPV Rp202 juta',
+            'C' => 'Proyek Y dan Z karena menggunakan porsi pagu Rp550 juta dari Rp700 juta serta memberi manfaat bersih kumulatif Rp167 juta',
             'D' => 'Proyek W dan Z karena memanfaatkan penuh pagu Rp700 juta dan menghasilkan total NPV tertinggi sebesar Rp222 juta',
-            'E' => 'Proyek W saja karena merupakan satu-satunya proyek tunggal yang menyumbang nilai NPV individu terbesar yakni Rp160 juta',
+            'E' => 'Proyek W saja karena proyek tunggal dalam pagu Rp700 juta ini memberi manfaat NPV individu terbesar yakni Rp160 juta',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -822,7 +822,7 @@ MD,
             'A' => 'Skor total tertimbang 67,0 dengan titik rapuh pada Corporate Contribution karena bobot penilaiannya paling tinggi dibanding perspektif lain',
             'B' => 'Skor total tertimbang 71,0 dengan titik rapuh pada Operational Excellence karena efisiensi harian menjadi penentu utama biaya pusat data',
             'C' => 'Skor total tertimbang 68,5 dengan titik rapuh pada User Orientation karena persepsi pengguna langsung menurunkan skor akhir kuartal berjalan',
-            'D' => 'Skor total tertimbang 75,0 dengan titik rapuh pada Future Orientation karena bobotnya paling kecil sehingga tidak perlu diprioritaskan',
+            'D' => 'Skor total tertimbang 75,0 dengan titik rapuh pada Future Orientation yang dampaknya pada skor akhir masih tertahan oleh bobot rendah',
             'E' => 'Skor total tertimbang 71,0 dengan titik rapuh pada Future Orientation karena skor 40 mengancam keberlanjutan inovasi dan SDM TI',
         ],
         'correct_answer' => 'E',
@@ -852,11 +852,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Sebuah kementerian menghabiskan 18 bulan menyusun dokumen cetak biru Enterprise Architecture setebal 600 halaman pada Fase B–D TOGAF ADM secara tertutup tanpa melibatkan pemilik layanan bisnis ataupun tim pengembang proyek. Saat memasuki Fase E–G, sebagian besar rancangan sudah usang, tidak sesuai kebutuhan lapangan, dan ditolak oleh unit teknis. Dalam praktik TOGAF ADM, akar kegagalan arsitektur (sering disebut Ivory Tower Architecture) tersebut paling tepat didiagnosis sebagai kesalahan dalam...',
         'options' => [
-            'A' => 'Menjalankan Requirements Management secara kontinu selama siklus ADM sehingga memperlambat persetujuan dokumen',
+            'A' => 'Menjalankan proses Requirements Management secara kontinu yang memecah fokus perancangan Fase B–D hingga akhir siklus',
             'B' => 'Mengabaikan pendekatan ADM iteratif berbasis partisi bertahap serta kurangnya pelibatan stakeholder sejak Fase A',
-            'C' => 'Memasukkan Solution Building Block secara rinci sejak Preliminary Phase sebelum Architecture Board resmi dibentuk',
-            'D' => 'Menggunakan Architecture Repository digital yang memudahkan seluruh unit kerja mengakses rancangan arsitektur',
-            'E' => 'Menyerahkan pengawasan kepatuhan proyek pada Fase G kepada Architecture Board sehingga memicu birokrasi berulang',
+            'C' => 'Memasukkan Solution Building Block secara rinci sejak Preliminary Phase sebelum Architecture Board resmi terbentuk',
+            'D' => 'Memusatkan penyusunan peta jalan arsitektur pada Fase F sehingga tidak terhubung dengan Baseline Repository awal',
+            'E' => 'Menyerahkan pengawasan kepatuhan proyek pada Fase G kepada Architecture Board sehingga menambah gerbang persetujuan',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -865,8 +865,8 @@ Fenomena **Ivory Tower Architecture** (arsitektur menara gading yang tebal, lamb
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** *Requirements Management* yang dinamis justru mencegah arsitektur menjadi usang; masalah pada kasus ini adalah ketiadaan validasi kebutuhan berkelanjutan, bukan kelebihan prosesnya.
-- **Opsi C:** Penetapan *Solution Building Block* fisik di awal tidak dibahas pada skenario; masalahnya adalah isolasi dan durasi perencanaan B–D yang monolitik selama 18 bulan.
-- **Opsi D:** *Architecture Repository* yang terbuka dan kolaboratif justru mempercepat adopsi arsitektur, bukan menghambatnya.
+- **Opsi C:** Penetapan *Solution Building Block* fisik di awal bukan penyebab skenario; masalahnya adalah isolasi dan durasi perencanaan B–D yang monolitik selama 18 bulan.
+- **Opsi D:** Penyusunan peta jalan pada Fase F secara metodologis memang mengacu pada *Baseline Architecture* di *Repository*; akar masalah skenario terletak pada isolasi dan tidak adanya iterasi sejak Fase A–D.
 - **Opsi E:** *Architecture Board* pada Fase G berfungsi mengawal kepatuhan implementasi agar sejalan dengan kebutuhan bisnis; pembentukannya bukan penyebab gagalnya relevansi desain Fase B–D.
 
 **Poin Kunci Ujian:** TOGAF ADM dirancang untuk dijalankan secara iteratif dan terpartisi (Capability/Segment increments) dengan pelibatan intensif stakeholder, bukan penyusunan dokumen monolitik tertutup berbulan-bulan.
@@ -878,11 +878,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Pimpinan BPS menetapkan bahwa kepatuhan terhadap Undang-Undang Statistik dan Satu Data Indonesia serta keandalan layanan publik digital selama sensus nasional menjadi prioritas utama pemangku kepentingan. Dalam kerangka COBIT 2019 Goals Cascade, tim tata kelola memetakan tuntutan tersebut ke Enterprise Goals (EG03 dan EG06) dan menurunkannya melalui Alignment Goals (AG01, AG05, AG07) sebelum menetapkan prioritas objektif APO/DSS/MEA. Alasan metodologis utama mengapa Goals Cascade wajib dilalui alih-alih langsung memilih 40 objektif secara serentak adalah...',
         'options' => [
-            'A' => 'Menghilangkan kebutuhan target Capability Level karena skor kepatuhan otomatis tercapai melalui Enterprise Goals',
-            'B' => 'Mengurangi jumlah domain COBIT 2019 dari lima menjadi dua domain saja demi menghemat biaya konsultasi tata kelola',
-            'C' => 'Mengganti seluruh fungsi manajemen proyek BAI11 dengan indikator Balanced Scorecard tanpa manajemen risiko TI',
+            'A' => 'Menyeragamkan target Capability Level seluruh 40 objektif agar tingkat kematangan tata kelola tumbuh seimbang di tiap domain',
+            'B' => 'Memusatkan fokus implementasi pada domain APO dan DSS saja karena keduanya paling dekat dengan operasi layanan harian',
+            'C' => 'Mengganti matriks Balanced Scorecard dengan daftar prioritas proyek BAI11 agar selaras langsung dengan eksekusi proyek',
             'D' => 'Menjamin keterlusuran logis dari kebutuhan stakeholder hingga prioritas objektif melalui pemetaan P/S yang terukur',
-            'E' => 'Menetapkan kewajiban agar seluruh 40 objektif manajemen mencapai Capability Level 5 bersamaan pada tahun pertama',
+            'E' => 'Menggunakan Design Factors untuk menetapkan target Capability Level 5 pada seluruh objektif manajemen sejak tahun pertama',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -890,10 +890,10 @@ MD,
 **COBIT 2019 Goals Cascade** menerjemahkan *Stakeholder Drivers & Needs* secara bertahap: ke **13 Enterprise Goals (EG)** pada empat dimensi Balanced Scorecard → ke **13 Alignment Goals (AG)** → ke **40 Governance & Management Objectives** melalui matriks hubungan **Primary (P)** dan **Secondary (S)**. Mekanisme ini memastikan adanya **keterlusuran (*traceability*)** yang objektif agar sumber daya organisasi fokus memprioritaskan objektif yang paling berdampak pada pencapaian misi instansi, bukan mengejar semua 40 objektif secara membabi buta.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Goals Cascade* justru menjadi dasar untuk menetapkan target *Capability Level* objektif terpilih sesuai prioritasnya, bukan menghapus pengukuran kapabilitas.
-- **Opsi B:** Jumlah domain COBIT 2019 tetap lima (EDM, APO, BAI, DSS, MEA); *Goals Cascade* memfilter prioritas objektif, bukan menghapus domain kerangka kerja.
-- **Opsi C:** *Goals Cascade* menggunakan empat dimensi BSC (Finansial, Pelanggan, Internal, Pertumbuhan) untuk menghubungkan kebutuhan ke semua domain termasuk risiko dan proyek, bukan menghapus BAI11.
-- **Opsi E:** Prinsip *Tailored to Enterprise Needs* dalam COBIT 2019 menegaskan bahwa organisasi tidak perlu memaksakan semua 40 objektif mencapai Level 5, melainkan menyesuaikan target sesuai prioritas hasil *Goals Cascade* dan *Design Factors*.
+- **Opsi A:** Prinsip *Tailored to Enterprise Needs* justru menekankan bahwa tiap objektif memiliki target *Capability Level* berbeda sesuai bobot prioritas *Goals Cascade*, bukan disamaratakan ke seluruh 40 objektif.
+- **Opsi B:** Pembatasan hanya pada domain APO dan DSS melewatkan objektif pengarah EDM, pembangunan proyek BAI, serta kepatuhan regulasi MEA03.
+- **Opsi C:** *Goals Cascade* tetap memerlukan matriks empat dimensi BSC (Finansial, Pelanggan, Internal, Pertumbuhan) untuk menghubungkan kebutuhan bisnis ke seluruh domain tata kelola, bukan hanya BAI11.
+- **Opsi E:** Memaksakan Level 5 untuk seluruh 40 objektif tidak realistis secara biaya-manfaat dan bertentangan dengan mekanisme prioritas *Goals Cascade* dan *Design Factors*.
 
 **Poin Kunci Ujian:** COBIT 2019 Goals Cascade (Stakeholder Needs → 13 EG → 13 AG → 40 Objectives lewat relasi P/S) menjamin akuntabilitas dan keterlusuran prioritas tata kelola TI terhadap tujuan organisasi.
 MD,
@@ -904,11 +904,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => "Tim kajian pengadaan menilai tiga kandidat Solution Building Block (SBB) untuk platform integrasi data statistik dengan Weighted Scoring Model (skala 1–10; bobot: Keamanan dan Kedaulatan Data 40%, Biaya Siklus Hidup 25%, Interoperabilitas API 20%, Kecepatan Implementasi 15%):\n- Solusi Alpha (Custom Build): Keamanan 9, Biaya 6, API 9, Kecepatan 4\n- Solusi Beta (COTS Lisensi): Keamanan 7, Biaya 5, API 7, Kecepatan 8\n- Solusi Gamma (Cloud SaaS): Keamanan 5, Biaya 9, API 9, Kecepatan 9\nBerdasarkan skor tertimbang, berapakah nilai tiap kandidat dan solusi mana yang direkomendasikan?",
         'options' => [
-            'A' => 'Solusi Gamma unggul dengan skor rata-rata 8,00 dibanding Alpha 7,00 dan Beta 6,75 sehingga Cloud SaaS dipilih langsung',
-            'B' => 'Solusi Gamma unggul dengan skor tertimbang 7,60 dibanding Alpha 7,30 dan Beta 6,65 karena unggul pada tiga dari empat kriteria',
-            'C' => 'Solusi Beta unggul dengan skor tertimbang 7,25 karena keseimbangan biaya lisensi dan kecepatan rilis melebihi solusi lainnya',
-            'D' => 'Solusi Alpha unggul dengan skor tertimbang 7,30 tipis di bawah Gamma 7,40 sehingga keduanya dinyatakan seri secara matematis',
-            'E' => 'Solusi Alpha unggul dengan skor tertimbang 7,50 mengalahkan Gamma 7,40 dan Beta 6,65 karena bobot dominan kedaulatan data',
+            'A' => 'Solusi Gamma unggul dengan skor rata-rata 8,00 dibanding Alpha 7,00 dan Beta 6,75 termasuk aspek kedaulatan data',
+            'B' => 'Solusi Gamma unggul dengan skor tertimbang 7,60 dibanding Alpha 7,30 dan Beta 6,65 berdasar bobot biaya dan API',
+            'C' => 'Solusi Beta unggul dengan skor tertimbang 7,25 karena bobot kecepatan implementasi dan kedaulatan data seimbang',
+            'D' => 'Solusi Alpha meraih skor tertimbang 7,30 di bawah Gamma 7,40 akibat penalti bobot rendah pada kecepatan rilis',
+            'E' => 'Solusi Alpha unggul dengan skor tertimbang 7,50 mengalahkan Gamma 7,40 dan Beta 6,65 karena bobot kedaulatan data',
         ],
         'correct_answer' => 'E',
         'explanation_md' => <<<'MD'
@@ -938,11 +938,11 @@ MD,
         'session_pack' => 'session_5',
         'stem' => 'Pada pertengahan pelaksanaan proyek integrasi portal statistik, Manajer Proyek memutuskan mengganti mekanisme otorisasi API dari standar OAuth 2.0/OIDC instansi menjadi API Key statis agar mengejar tenggat sprint, tanpa mengajukan permohonan pengecualian maupun persetujuan perubahan arsitektur. Dalam tinjauan gabungan TOGAF Fase G dan COBIT 2019, mekanisme pengendalian yang dilanggar beserta instrumen resmi untuk menyelesaikan situasi tersebut secara sah adalah...',
         'options' => [
-            'A' => 'Melanggar Baseline Architecture Fase B dan diselesaikan langsung oleh tim Helpdesk lewat manajemen insiden DSS02',
-            'B' => 'Melanggar perjanjian SLA internal APO09 dan diselesaikan dengan menghapus dokumentasi arsitektur pada Repository',
+            'A' => 'Melanggar Baseline Architecture Fase B dan diselesaikan oleh tim operasional melalui manajemen insiden pada COBIT DSS02',
+            'B' => 'Melanggar perjanjian SLA internal APO09 dan diselesaikan dengan memutakhirkan entri standar baru di dalam Repository',
             'C' => 'Melanggar Architecture Contract Fase G dan kontrol BAI06/BAI11 sehingga diproses lewat Compliance & Change Request',
-            'D' => 'Melanggar fase Preliminary karena keputusan teknis autentikasi API sepenuhnya berada di tangan mutlak Manajer Proyek',
-            'E' => 'Melanggar manajemen aset BAI09 dan diselesaikan secara sepihak melalui perpanjangan kontrak vendor tanpa Board',
+            'D' => 'Melanggar Architecture Principles Preliminary Phase sehingga diselesaikan lewat pembaruan Statement of Architecture Work',
+            'E' => 'Melanggar manajemen konfigurasi BAI10 dan diselesaikan melalui penyesuaian peta transisi pada Fase F Architecture Roadmap',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
@@ -950,10 +950,10 @@ MD,
 Proyek implementasi di **TOGAF Fase G (Implementation Governance)** terikat oleh **Architecture Contract** yang mewajibkan kesesuaian desain terhadap standar arsitektur dan *SIB* (OAuth 2.0/OIDC). Mengubah mekanisme otorisasi secara sepihak melanggar kontrak arsitektur sekaligus prosedur manajemen perubahan pada **COBIT BAI06 (Managed I&T Changes)** dan manajemen proyek **BAI11 (Managed Projects)**. Penyelesaian sahnya adalah menghentikan perubahan tak berizin, menjalankan **Architecture Compliance Assessment**, dan memproses **Change Request** atau permohonan **Dispensation** berbatas waktu ke *Architecture Board*.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Standar otorisasi API bukan sekadar proses bisnis di Fase B, dan tim Helpdesk (DSS02) menangani tiket gangguan layanan, bukan otorisasi perubahan arsitektur keamanan proyek.
-- **Opsi B:** APO09 mengatur SLA layanan operasional, dan menghapus dokumen dari *Architecture Repository* justru menghilangkan jejak audit tata kelola.
-- **Opsi D:** Manajer Proyek tidak memiliki wewenang mutlak memintas standar keamanan arsitektur enterprise tanpa persetujuan *Architecture Board* maupun *Change Authority*.
-- **Opsi E:** BAI09 mengatur inventaris aset perangkat keras/lisensi, bukan kontrol kepatuhan arsitektur aplikasi dan keamanan.
+- **Opsi A:** Standar otorisasi API bukan sekadar proses bisnis di Fase B, dan tim Helpdesk (DSS02) menangani tiket gangguan layanan operasional, bukan otorisasi perubahan arsitektur keamanan proyek.
+- **Opsi B:** APO09 mengatur SLA layanan operasional, dan memutakhirkan standar SIB secara sepihak di tengah proyek untuk melegalkan penyimpangan sprint melanggar prinsip tata kelola arsitektur.
+- **Opsi D:** Meski standar keamanan selaras dengan *Architecture Principles*, instrumen pengikat langsung tim proyek di tahap implementasi adalah *Architecture Contract* Fase G dan *Dispensation/Change Request*, bukan pembaruan *Statement of Architecture Work* Fase A.
+- **Opsi E:** BAI10 berfokus pada pencatatan item konfigurasi (*CI*), sementara *Architecture Roadmap* Fase F tidak dimaksudkan untuk melegalkan penyimpangan spesifikasi keamanan proyek tanpa persetujuan *Architecture Board*.
 
 **Poin Kunci Ujian:** Manajer Proyek wajib mematuhi Architecture Contract (TOGAF Fase G) dan kontrol perubahan (COBIT BAI06/BAI11); penyimpangan teknis harus melewati Change Request dan Compliance/Dispensation Review di Architecture Board.
 MD,
@@ -966,11 +966,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam penyusunan dokumen perencanaan digitalisasi instansi, seorang Pranata Komputer harus membedakan secara presisi mandat Perpres Nomor 95 Tahun 2018 dan Perpres Nomor 132 Tahun 2022. Pernyataan yang paling tepat mengenai hubungan hukum serta substansi yang diatur oleh Perpres Nomor 132 Tahun 2022 adalah...',
         'options' => [
-            'A' => 'Perpres 132/2022 mencabut seluruh pasal Perpres 95/2018 termasuk ketentuan Audit TIK, Jabatan Fungsional, dan Pusat Data Nasional',
+            'A' => 'Perpres 132/2022 menggantikan keseluruhan Perpres 95/2018 sebagai regulasi induk tata kelola, Audit TIK, dan evaluasi SPBE nasional',
             'B' => 'Perpres 132/2022 menjabarkan amanat Perpres 95/2018 lewat kebijakan, kerangka, Referensi, 6 Domain, dan inisiatif Arsitektur SPBE',
-            'C' => 'Perpres 132/2022 hanya mengatur prosedur pengujian aplikasi di tingkat kecamatan tanpa berlaku bagi kementerian maupun lembaga pusat',
-            'D' => 'Perpres 132/2022 mengalihkan seluruh kewenangan BPS sebagai Pembina Data Statistik Nasional menjadi kewenangan penuh KemenPANRB',
-            'E' => 'Perpres 132/2022 hanya memuat standar kode sumber aplikasi umum tanpa mengatur Domain Proses Bisnis maupun Domain Keamanan SPBE',
+            'C' => 'Perpres 132/2022 hanya mengikat pemerintah daerah dalam penyusunan peta rencana, sedangkan instansi pusat memakai pedoman terpisah',
+            'D' => 'Perpres 132/2022 mengatur khusus penyelenggaraan Satu Data Statistik di BPS sebagai pengganti regulasi Satu Data Indonesia (39/2019)',
+            'E' => 'Perpres 132/2022 berfokus pada pedoman teknis pengadaan perangkat keras Pusat Data Nasional serta standar aplikasi berbasis sumber terbuka',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -978,10 +978,10 @@ MD,
 **Perpres Nomor 132 Tahun 2022 tentang Arsitektur SPBE Nasional** merupakan peraturan pelaksana dari amanat Pasal 9 ayat (4) dan Pasal 74 **Perpres Nomor 95 Tahun 2018 tentang SPBE**. Dalam Pasal 2 dan Pasal 3 Perpres 132/2022 ditegaskan bahwa Arsitektur SPBE Nasional Tahun 2020–2024 memuat lima unsur pokok: (1) arah kebijakan dan strategi; (2) kerangka kerja Arsitektur SPBE Nasional; (3) Referensi Arsitektur SPBE Nasional; (4) Domain Arsitektur SPBE Nasional (6 domain terintegrasi); dan (5) inisiatif strategis, yang wajib menjadi pedoman penyusunan rencana, anggaran, serta Arsitektur SPBE Instansi Pusat dan Pemda.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Perpres 132/2022 tidak mencabut Perpres 95/2018; ia justru menjabarkan mandat operasional penyusunan Arsitektur SPBE Nasional dari Perpres induk 95/2018.
+- **Opsi A:** Perpres 132/2022 tidak menggantikan ataupun mencabut Perpres 95/2018; ia merupakan aturan pelaksana khusus Arsitektur SPBE, sedangkan ketentuan makro tata kelola dan Audit TIK tetap mengacu pada Perpres 95/2018.
 - **Opsi C:** Pasal 3 dan Pasal 4 Perpres 132/2022 secara eksplisit mewajibkan penerapannya pada **Instansi Pusat** (penetapan paling lambat 2022) dan **Pemerintah Daerah** (paling lambat 2023).
-- **Opsi D:** Peran BPS sebagai Pembina Data Statistik diatur dalam Perpres 39/2019 (Satu Data Indonesia) dan tetap berlaku harmonis dengan Domain Data dan Informasi SPBE.
-- **Opsi E:** Perpres 132/2022 mencakup keseluruhan 6 domain terpadu termasuk Proses Bisnis, Data & Informasi, Infrastruktur, Aplikasi, Keamanan, dan Layanan SPBE, bukan kode program semata.
+- **Opsi D:** Penyelenggaraan Satu Data Indonesia tetap diatur tersendiri dalam Perpres Nomor 39 Tahun 2019 dan bersinergi dengan Domain Data dan Informasi SPBE pada Perpres 132/2022.
+- **Opsi E:** Perpres 132/2022 mengatur kerangka menyeluruh enam domain arsitektur (Proses Bisnis, Data & Informasi, Infrastruktur, Aplikasi, Keamanan, dan Layanan SPBE), bukan sekadar pengadaan perangkat keras atau kode sumber terbuka.
 
 **Poin Kunci Ujian:** Perpres 95/2018 = payung makro SPBE; Perpres 132/2022 = penjabaran operasional 5 muatan & 6 Domain Arsitektur SPBE Nasional sebagai pedoman rencana dan anggaran K/L/D.
 MD,
@@ -992,11 +992,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Suatu biro teknis di instansi pusat mengajukan usulan anggaran tahun depan untuk membangun aplikasi pelaporan baru beserta pengadaan server penyimpanan mandiri di kantor daerah. Dalam mekanisme Clearance SPBE lintas kementerian berbasis Perpres 95/2018, Perpres 132/2022, dan Surat Edaran Bersama terkait, bagaimana pembagian peran verifikasi antara KemenPANRB, Kemenkominfo/Komdigi, Bappenas, dan Kemenkeu sebelum pagu anggaran disetujui?',
         'options' => [
-            'A' => 'Kemenkeu menyusun kode API aplikasi baru, Kemenkominfo menetapkan pagu APBN, Bappenas memasang rak server daerah, dan KemenPANRB mengaudit kas',
-            'B' => 'Kemenkominfo menetapkan pagu anggaran APBN nasional, KemenPANRB mengaudit keuangan barang daerah, Bappenas menyewa cloud, dan Kemenkeu menguji API',
-            'C' => 'Bappenas menerbitkan sertifikat keamanan siber nasional, KemenPANRB mengelola Pusat Data Nasional, dan Kemenkominfo mengesahkan DIPA instansi',
+            'A' => 'Kemenkeu menilai arsitektur proses bisnis, Kominfo menelaah pagu RKA-KL, Bappenas mengelola PDN, dan KemenPANRB menguji aplikasi',
+            'B' => 'Kemenkominfo menetapkan pagu anggaran RKA-KL instansi, KemenPANRB mengawasi standar Satu Data, dan Bappenas mengelola Pusat Data',
+            'C' => 'Bappenas mengesahkan kontrak arsitektur aplikasi, KemenPANRB menerbitkan standar infrastruktur, dan Kominfo menelaah DIPA pusat',
             'D' => 'KemenPANRB mengawal arsitektur, Kominfo mencegah duplikasi aplikasi/infrastruktur, Bappenas mengawal RPJMN/SDI, dan Kemenkeu menelaah RKA-KL',
-            'E' => 'Seluruh proses clearance diselesaikan internal kepala biro teknis instansi pengusul tanpa verifikasi dari Tim Koordinasi SPBE Nasional',
+            'E' => 'Proses clearance aplikasi dan server cukup disahkan oleh Koordinator SPBE Instansi masing-masing sebelum masuk ke pagu RKA-KL',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -1008,10 +1008,10 @@ Dalam ekosistem **Clearance Belanja TIK/SPBE** untuk mencegah belanja sistem *si
 - **Kementerian Keuangan:** Memeriksa kelayakan fiskal RKA-KL dengan menjadikan rekomendasi *clearance* Tim Koordinasi SPBE Nasional sebagai prasyarat pengamanan/persetujuan anggaran TIK.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Kemenkeu berwenang di bidang penganggaran fiskal, bukan menulis kode API; Bappenas di perencanaan pembangunan, bukan pemasangan rak server.
-- **Opsi B:** Penetapan pagu APBN/fiskal merupakan fungsi Kemenkeu bersama perencanaan, bukan Kemenkominfo; dan audit keuangan dilakukan BPK/APIP, bukan KemenPANRB.
-- **Opsi C:** Penyelenggara Pusat Data Nasional dan urusan infrastruktur/keamanan teknis terkait berada pada Kemenkominfo/BSSN sesuai tugas masing-masing, bukan KemenPANRB atau Bappenas.
-- **Opsi E:** Justru untuk mengatasi pembangunan sepihak antar-unit itulah mekanisme *clearance* lintas kementerian di tingkat nasional diberlakukan.
+- **Opsi A:** Menukar kewenangan empat kementerian: penelaahan RKA-KL berada di Kemenkeu (bukan Kominfo), PDN dikelola Kominfo (bukan Bappenas), dan arsitektur/tata kelola SPBE dikawal KemenPANRB.
+- **Opsi B:** Penetapan dan penelaahan pagu RKA-KL berada di Kemenkeu, Sekretariat Satu Data Indonesia dikoordinasikan Bappenas, sedangkan PDN berada di bawah Kominfo.
+- **Opsi C:** Penilaian infrastruktur/PDN nasional ditangani Kominfo, arsitektur SPBE oleh KemenPANRB, dan penelaahan DIPA/RKA-KL berada pada Kemenkeu bersama Bappenas.
+- **Opsi E:** Untuk memastikan integrasi lintas instansi dan mencegah aplikasi *silo*, *clearance* anggaran TIK instansi pusat tetap wajib diverifikasi oleh Tim Koordinasi SPBE Nasional sebelum disetujui di RKA-KL.
 
 **Poin Kunci Ujian:** Clearance SPBE mensinergikan KemenPANRB (arsitektur/tata kelola), Kominfo/Komdigi (aplikasi/infrastruktur), Bappenas (perencanaan/SDI), dan Kemenkeu (syarat penelaahan RKA-KL).
 MD,
@@ -1023,10 +1023,10 @@ MD,
         'stem' => 'Pada Perpres Nomor 132 Tahun 2022, regulasi membedakan secara tegas tiga konsep inti dalam penyelenggaraan Arsitektur SPBE Nasional, yaitu Referensi Arsitektur SPBE, Domain Arsitektur SPBE, dan Wali Layanan. Manakah pernyataan yang paling akurat membedakan ketiganya?',
         'options' => [
             'A' => 'Referensi Arsitektur adalah acuan komponen baku; Domain Arsitektur adalah 6 bidang substansi nyata; dan Wali Layanan ialah instansi pengelola layanan SPBE',
-            'B' => 'Referensi Arsitektur memuat rincian gaji pengelola; Domain Arsitektur memuat jadwal piket harian; dan Wali Layanan ialah vendor cloud swasta pemenang tender',
-            'C' => 'Domain Arsitektur bersifat lampiran opsional; Referensi Arsitektur adalah aplikasi umum SRIKANDI; dan Wali Layanan dijabat langsung oleh Prakom Terampil',
-            'D' => 'Wali Layanan bertugas menyusun pagu RKA-KL kementerian; Domain Arsitektur hanya mencakup perangkat keras; dan Referensi Arsitektur khusus pemerintah desa',
-            'E' => 'Referensi Arsitektur dan Domain Arsitektur merupakan sinonim pusat data fisik, sedangkan Wali Layanan ialah auditor independen penguji keamanan siber',
+            'B' => 'Referensi Arsitektur adalah peta rencana 5 tahun instansi; Domain Arsitektur adalah katalog aplikasi umum; dan Wali Layanan ialah Koordinator SPBE daerah',
+            'C' => 'Domain Arsitektur adalah pedoman standar minimal; Referensi Arsitektur adalah 6 bidang terintegrasi; dan Wali Layanan ialah pelaksana independen Audit TIK',
+            'D' => 'Wali Layanan bertugas menetapkan pagu clearance RKA-KL; Domain Arsitektur mencakup proses bisnis saja; dan Referensi Arsitektur ialah proyek tahunan',
+            'E' => 'Referensi Arsitektur dan Domain Arsitektur memetakan arsitektur aplikasi saja, sedangkan Wali Layanan ialah pejabat fungsional pengembang kode layanan SPBE',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -1037,10 +1037,10 @@ Berdasarkan Pasal 1 dan Pasal 2 **Perpres Nomor 132 Tahun 2022**:
 3. **Wali Layanan:** Instansi Pusat atau Pemerintah Daerah yang ditetapkan oleh Menteri PANRB untuk melakukan pengelolaan layanan SPBE di tingkat Instansi Pusat dan Pemda sesuai Arsitektur SPBE Nasional (Pasal 1 angka 8).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Wali Layanan adalah Instansi Pusat/Pemda yang ditetapkan Menteri, bukan vendor komersial swasta; dan Referensi/Domain tidak terkait penggajian atau jadwal piket.
-- **Opsi C:** 6 Domain Arsitektur wajib diacu oleh seluruh K/L/D (Pasal 3 & Pasal 5), SRIKANDI adalah contoh Aplikasi Umum SPBE, dan Wali Layanan menunjuk entitas instansi pengampu layanan.
-- **Opsi D:** Domain Arsitektur meliputi 6 domain lengkap (bukan perangkat keras saja) dan Referensi Arsitektur berlaku nasional bagi Instansi Pusat dan Pemda.
-- **Opsi E:** Auditor TIK independen diatur dalam Pasal 55–58 Perpres 95/2018 (pelaksana audit TIK/BSSN/lembaga terakreditasi), bukan Wali Layanan pada Perpres 132/2022.
+- **Opsi B:** Peta Rencana SPBE adalah dokumen tahapan proyek 5 tahunan (bukan Referensi Arsitektur), dan Koordinator SPBE Instansi adalah Sekretaris K/L atau Sekretaris Daerah sesuai Perpres 95/2018, bukan definisi Wali Layanan.
+- **Opsi C:** Menukar definisi *Referensi Arsitektur* (acuan baku) dan *Domain Arsitektur* (6 bidang substansi), serta keliru menyamakan *Wali Layanan* dengan lembaga pelaksana Audit TIK (Perpres 95/2018 Pasal 55–58).
+- **Opsi D:** Wali Layanan mengelola layanan SPBE yang ditetapkan Menteri (bukan menetapkan pagu RKA-KL), dan Domain Arsitektur mencakup enam domain terpadu, bukan proses bisnis semata.
+- **Opsi E:** Kedua istilah arsitektur mencakup enam domain lintas proses hingga keamanan, sedangkan Wali Layanan menunjuk institusi (Instansi Pusat/Pemda), bukan individu pengembang kode.
 
 **Poin Kunci Ujian:** Pasal 1 angka 8 Perpres 132/2022 mendefinisikan Wali Layanan sebagai Instansi Pusat/Pemda yang ditetapkan Menteri untuk mengelola layanan SPBE sesuai Arsitektur SPBE Nasional.
 MD,
@@ -1081,11 +1081,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam sebuah tim proyek transformasi digital di BPS Provinsi bekerja bersama seorang Pranata Komputer Penyelia (puncak Kategori Keterampilan) dan seorang Pranata Komputer Ahli Pertama (jenjang awal Kategori Keahlian). Berdasarkan pembagian tugas PermenPANRB Nomor 32 Tahun 2020 Pasal 7–9, manakah pembagian kewenangan yang paling tepat membedakan ruang lingkup kerja Penyelia dan Ahli Pertama?',
         'options' => [
-            'A' => 'Penyelia merumuskan kebijakan SPBE Nasional lintas instansi, sedangkan Ahli Pertama menggandakan data mentah serta memasang kabel jaringan',
-            'B' => 'Penyelia dan Ahli Pertama memiliki daftar butir kegiatan identik sehingga tidak ada pembeda antara Kategori Keterampilan dan Keahlian',
+            'A' => 'Penyelia menyusun rancangan arsitektur enterprise, sedangkan Ahli Pertama melaksanakan pemeliharaan rutin perangkat lunak end-user dan jaringan lokal',
+            'B' => 'Penyelia dan Ahli Pertama memiliki rumpun butir operasional yang setara di tata kelola TI sehingga pembagian tugas hanya ditentukan oleh golongan ruang',
             'C' => 'Penyelia menangani kapasitas infrastruktur, pusat data, dan KAK SI; sedangkan Ahli Pertama menyusun arsitektur data dan katalog layanan',
-            'D' => 'Ahli Pertama hanya melakukan perekaman data pemindaian serta validasi manual, sedangkan Penyelia berwenang mengkaji strategi Enterprise',
-            'E' => 'Penyelia dilarang menyusun laporan implementasi data warehouse maupun pengujian sistem informasi karena eksklusif milik jenjang Ahli Utama',
+            'D' => 'Ahli Pertama berfokus pada perawatan basis data dan perakitan jaringan LAN, sedangkan Penyelia bertugas mengkaji kelayakan strategi implementasi EA',
+            'E' => 'Penyelia berfokus pada perekaman data spasial tervalidasi serta query sederhana, sedangkan Ahli Pertama mengelola fasilitas pusat data dan KAK SI',
         ],
         'correct_answer' => 'C',
         'explanation_md' => <<<'MD'
@@ -1095,10 +1095,10 @@ PermenPANRB Nomor 32 Tahun 2020 membedakan secara tegas **Kategori Keterampilan*
 - **Pranata Komputer Ahli Pertama:** Menghasilkan rancangan awal tata kelola dan data seperti taksonomi data, arsitektur data, layanan akses data, laporan pengelolaan katalog layanan TI, studi kelayakan/proposal/kajian *framework* audit TI, serta penyusunan rencana dan analisis faktor risiko TI.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Penggandaan data dan pemasangan kabel merupakan hasil kerja **Terampil** (bukan Ahli Pertama), dan perumusan kebijakan SPBE Nasional bukan wewenang Penyelia.
-- **Opsi B:** Pasal 7–9 PermenPANRB 32/2020 memisahkan secara jelas butir kegiatan dan hasil kerja Kategori Keterampilan vs Keahlian.
-- **Opsi D:** Perekaman data dengan pemindaian adalah butir kegiatan **Terampil**, sedangkan pengkajian strategi EA berada di **Ahli Utama**.
-- **Opsi E:** Laporan implementasi *data warehouse* dan pengujian sistem informasi justru tercantum secara eksplisit sebagai hasil kerja **Pranata Komputer Penyelia**.
+- **Opsi A:** Pemeliharaan perangkat *end-user* dan jaringan lokal (LAN) adalah butir kerja **Terampil** (bukan Ahli Pertama), dan penyusunan arsitektur enterprise tingkat lanjut berada di jenjang **Ahli Madya/Utama**.
+- **Opsi B:** Pasal 7–9 PermenPANRB 32/2020 menetapkan batas butir kegiatan dan hasil kerja tersendiri antara Kategori Keterampilan dan Keahlian, bukan sekadar pembeda golongan ruang.
+- **Opsi D:** Perawatan basis data dan perakitan/instalasi LAN merupakan porsi jenjang **Terampil/Mahir**, sedangkan pengkajian kelayakan strategi implementasi EA merupakan tugas **Ahli Utama**.
+- **Opsi E:** Perekaman data spasial dan *query* sederhana merupakan tugas **Terampil**, sementara pengelolaan fasilitas pusat data serta penyusunan KAK SI justru tercantum pada hasil kerja **Penyelia**.
 
 **Poin Kunci Ujian:** Penyelia mengendalikan operasional lanjutan (pusat data, analisis kapasitas, implementasi data warehouse, KAK SI), sedangkan Ahli Pertama memulai perancangan konseptual-analitis dan tata kelola awal (arsitektur data, katalog layanan, kelayakan audit).
 MD,
@@ -1109,10 +1109,10 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Setelah diangkat sebagai PNS Pranata Komputer Ahli Pertama BPS, seorang pegawai harus memahami tiga instrumen regulasi pembinaan ASN fungsional yang saling melengkapi: Keputusan Kepala BPS Nomor 846 Tahun 2023, Peraturan BPS Nomor 7 Tahun 2023, dan PermenPANRB Nomor 1 Tahun 2023. Kombinasi ruang lingkup yang paling akurat untuk ketiga peraturan tersebut adalah...',
         'options' => [
-            'A' => 'Kepka BPS 846/2023 mengatur pajak digital; Perban BPS 7/2023 mengatur pengadaan server APBN; dan PermenPANRB 1/2023 mengatur batas usia pensiun struktural',
-            'B' => 'Kepka BPS 846/2023 mengatur gaji pokok PNS; Perban BPS 7/2023 mengatur standar cetak publikasi statistik; dan PermenPANRB 1/2023 menghapus jabatan fungsional',
-            'C' => 'Kepka BPS 846/2023 mengatur enkripsi Jaringan Intra; Perban BPS 7/2023 mengatur evaluasi SPBE daerah; dan PermenPANRB 1/2023 mewajibkan DUPAK kertas',
-            'D' => 'Kepka BPS 846/2023 mengatur tata cara sensus pertanian; Perban BPS 7/2023 mengatur tarif PNBP data BPS; dan PermenPANRB 1/2023 mengatur jadwal ujian BKN',
+            'A' => 'Kepka BPS 846/2023 mengatur jenjang pangkat JF Prakom; Perban BPS 7/2023 mengatur konversi SKP tahunan; dan PermenPANRB 1/2023 mengatur diklat teknis',
+            'B' => 'Kepka BPS 846/2023 mengatur Uji Kompetensi Prakom; Perban BPS 7/2023 menetapkan Kamus Kompetensi Teknis; dan PermenPANRB 1/2023 mengatur butir kerja',
+            'C' => 'Kepka BPS 846/2023 mengatur standar Satu Data Statistik; Perban BPS 7/2023 mengatur Audit Keamanan SPBE; dan PermenPANRB 1/2023 mengatur DUPAK',
+            'D' => 'Kepka BPS 846/2023 mengatur rincian angka kredit Prakom; Perban BPS 7/2023 mengatur formasi CPNS BPS; dan PermenPANRB 1/2023 mengatur jadwal ujian',
             'E' => 'Kepka BPS 846/2023 berisi Kamus Kompetensi Teknis Prakom; Perban BPS 7/2023 mengatur Uji Kompetensi Prakom; dan PermenPANRB 1/2023 mengatur SKP ke angka kredit',
         ],
         'correct_answer' => 'E',
@@ -1124,10 +1124,10 @@ Sebagai Instansi Pembina JF Pranata Komputer, BPS menerbitkan regulasi teknis ya
 3. **PermenPANRB Nomor 1 Tahun 2023:** Menyederhanakan tata kelola Jabatan Fungsional ASN melalui evaluasi kinerja berbasis dialog/ekspektasi pimpinan (SKP) dan konversi langsung predikat kinerja menjadi angka kredit tahunan tanpa pengajuan DUPAK butir kegiatan konvensional.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Ketiga regulasi tersebut fokus pada pembinaan kompetensi, uji kompetensi, dan sistem kinerja JF/ASN, bukan pajak digital maupun pengadaan APBN.
-- **Opsi B:** PermenPANRB 1/2023 tidak menghapus jabatan fungsional, melainkan memodernisasi sistem penilaian angka kreditnya.
-- **Opsi C:** PermenPANRB 1/2023 justru meninggalkan mekanisme DUPAK berbasis pengumpulan berkas fisik butir kegiatan menuju konversi predikat SKP, sedangkan Jaringan Intra dan Evaluasi SPBE diatur oleh Perpres 95/2018 & PermenPANRB 59/2020.
-- **Opsi D:** Ketiganya bukan aturan teknis sensus pertanian, tarif PNBP data, maupun jadwal seleksi CPNS BKN.
+- **Opsi A:** Pengaturan jenjang jabatan/pangkat dan rincian tugas JF Prakom diatur oleh **PermenPANRB 32/2020**, sedangkan konversi predikat SKP menjadi angka kredit diatur oleh **PermenPANRB 1/2023**.
+- **Opsi B:** Menukar cakupan antara Kepka BPS 846/2023 (Kamus Kompetensi Teknis) dan Perban BPS 7/2023 (Pedoman Teknis Uji Kompetensi), serta rincian butir kerja berada pada PermenPANRB 32/2020.
+- **Opsi C:** Satu Data Indonesia diatur oleh Perpres 39/2019, Audit Keamanan SPBE oleh Perpres 95/2018, dan PermenPANRB 1/2023 justru menggantikan mekanisme DUPAK konvensional dengan konversi SKP.
+- **Opsi D:** Rincian angka kredit awal JF Prakom tercantum di PermenPANRB 32/2020 (disesuaikan PermenPANRB 1/2023), sementara Perban BPS 7/2023 fokus pada uji kompetensi JF, bukan formasi CPNS.
 
 **Poin Kunci Ujian:** Kepka BPS 846/2023 = Kamus Kompetensi Teknis JF Prakom; Perban BPS 7/2023 = Uji Kompetensi JF Prakom; PermenPANRB 1/2023 = Kinerja JF & Konversi Angka Kredit dari SKP.
 MD,
@@ -1138,11 +1138,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => "Saat melakukan penelaahan hasil evaluasi mandiri SPBE berdasarkan PermenPANRB Nomor 59 Tahun 2020, ditemukan dua kekeliruan pengisian oleh evaluator unit: (1) Indikator Kebijakan Internal Arsitektur SPBE (Domain 1) diberi tingkat kematangan 'Level 3 - Transaksi'; dan (2) Indikator Layanan Pengaduan Publik Berbasis Elektronik (Domain 4) yang sudah memproses pengajuan hingga penyelesaian tiket secara daring dari awal sampai akhir pada satu sistem instansi namun belum terintegrasi lintas instansi diberi label 'Level 3 - Terdefinisi'. Koreksi metodologis yang paling tepat adalah...",
         'options' => [
-            'A' => 'Domain 1–3 memakai skala Proses (Rintisan s.d. Optimum) dan Domain 4 memakai skala Layanan (Informasi s.d. Optimum) sehingga sistem tersebut di Level 3 Transaksi',
-            'B' => 'Seluruh 47 indikator pada Domain 1 sampai Domain 4 wajib dinilai dengan satu skala tunggal yakni Informasi sampai Kolaborasi tanpa pemisahan proses maupun layanan',
-            'C' => 'Domain 1 Kebijakan Internal memang dinilai memakai skala Informasi sampai Transaksi karena produk hukum instansi langsung dinikmati sebagai layanan masyarakat',
-            'D' => 'Layanan Pengaduan daring penuh dalam satu instansi otomatis berada di Level 4 Kolaborasi meski belum terhubung ke sistem luar karena sudah tanpa dokumen kertas',
-            'E' => 'Layanan Pengaduan daring yang sudah menyelesaikan transaksi ujung-ke-ujung dalam satu instansi tetap tertahan di Level 2 Interaksi sebelum terhubung Pusat Data',
+            'A' => 'Domain 1–3 memakai skala Proses (Rintisan–Optimum) dan Domain 4 memakai skala Layanan (Informasi–Optimum) sehingga sistem di Level 3 Transaksi',
+            'B' => 'Seluruh 47 indikator pada Domain 1 sampai Domain 4 dinilai memakai satu skala seragam yakni Informasi hingga Optimum demi keseragaman nilai indeks',
+            'C' => 'Domain 1 Kebijakan Internal dinilai memakai skala Informasi sampai Transaksi karena produk hukum instansi merupakan layanan regulasi bagi masyarakat',
+            'D' => 'Layanan Pengaduan daring penuh dalam satu sistem layak masuk Level 4 Kolaborasi karena seluruh alur proses elektroniknya berjalan terpadu di internal',
+            'E' => 'Layanan Pengaduan daring yang menyelesaikan transaksi ujung-ke-ujung dalam satu sistem berada di Level 2 Interaksi sebelum terhubung Pusat Data',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -1154,9 +1154,9 @@ MD,
 Karena layanan pengaduan menyelesaikan transaksi dari awal hingga selesai tetapi belum berkolaborasi lintas instansi, level sahnya adalah **Level 3 – Transaksi**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Menggunakan satu skala tunggal menyalahi struktur pedoman evaluasi PermenPANRB 59/2020 yang secara eksplisit memisahkan skala proses dan skala layanan.
-- **Opsi C:** Kebijakan internal adalah instrumen tata kelola proses (Domain 1), bukan layanan transaksi publik.
-- **Opsi D:** Syarat mutlak **Level 4 Kolaborasi** pada layanan adalah adanya integrasi dan pertukaran data/layanan lintas sistem atau lintas instansi, bukan sekadar *paperless* internal.
+- **Opsi B:** Menggunakan satu skala seragam menyalahi struktur pedoman evaluasi PermenPANRB 59/2020 yang secara eksplisit memisahkan skala kapabilitas proses (Domain 1–3) dan skala kapabilitas layanan (Domain 4).
+- **Opsi C:** Kebijakan internal adalah instrumen tata kelola proses (Domain 1), bukan layanan transaksi elektronik yang langsung diproses masyarakat.
+- **Opsi D:** Syarat mutlak **Level 4 Kolaborasi** pada layanan adalah adanya integrasi dan pertukaran data/layanan lintas sistem atau lintas instansi, bukan sekadar alur terpadu di satu sistem internal.
 - **Opsi E:** Layanan yang menyelesaikan transaksi penuh ujung-ke-ujung (*end-to-end*) telah melampaui Level 2 Interaksi dan sah berada pada **Level 3 Transaksi**.
 
 **Poin Kunci Ujian:** Ingat dua tangga PermenPANRB 59/2020: Proses (Rintisan–Terkelola–Terdefinisi–Terpadu & Terukur–Optimum) vs Layanan (Informasi–Interaksi–Transaksi–Kolaborasi–Optimum).
@@ -1168,11 +1168,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam integrasi ekosistem layanan rekomendasi statistik (Romantik) dan rujukan metadata nasional (SIRUSA) di BPS, seorang Pranata Komputer menyelaraskan pemetaan lintas kerangka kerja antara TOGAF ADM, 6 Domain Arsitektur SPBE (Perpres 132/2022), dan Satu Data Indonesia (Perpres 39/2019). Pemetaan lintas domain yang paling konsisten dan akurat adalah...',
         'options' => [
-            'A' => 'Standar metadata SIRUSA diletakkan pada Fase D dan Domain Infrastruktur SPBE, sedangkan proteksi enkripsi API baru dirancang setelah memasuki Fase H ADM',
+            'A' => 'Alur rekomendasi dan metadata SIRUSA diletakkan di Fase D Domain Infrastruktur, sedangkan layanan API SPLP dirancang pada Fase H ADM',
             'B' => 'Alur rekomendasi masuk Fase B/Proses Bisnis; metadata SIRUSA masuk Fase C Data/Domain Data/SDI; API masuk Fase C App/SPLP; dan proteksi masuk Domain Keamanan',
-            'C' => 'Seluruh integrasi API serta interoperabilitas metadata cukup dirancang pada Fase A Architecture Vision tanpa perlu dijabarkan ke Domain Data maupun Aplikasi',
-            'D' => 'Domain Keamanan SPBE dipisahkan eksklusif ke dalam Fase B Business Architecture saja karena tidak berkaitan dengan konfigurasi jaringan infrastruktur Fase D',
-            'E' => 'Perpres 39/2019 tentang Satu Data Indonesia hanya mengatur Domain Layanan Publik tanpa keterkaitan dengan arsitektur data ataupun pertukaran API melalui SPLP',
+            'C' => 'Metadata SIRUSA dan kode referensi masuk Fase A Architecture Vision, sedangkan integrasi rekomendasi serta API SPLP digabung di Domain Infrastruktur',
+            'D' => 'Domain Keamanan SPBE hanya dipetakan ke Fase D Technology Architecture untuk proteksi jaringan, sedangkan rekomendasi dan SIRUSA dipusatkan di Fase E',
+            'E' => 'Perpres 39/2019 Satu Data Indonesia dipetakan ke Domain Layanan Publik dan Fase G, sedangkan metadata SIRUSA serta API SPLP di Domain Proses Bisnis',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -1184,10 +1184,10 @@ Integrasi **TOGAF ADM**, **6 Domain SPBE (Perpres 132/2022)**, dan **Satu Data I
 - **Keamanan data, identitas, & enkripsi** ↔ Lintas fase TOGAF B–D ↔ **Domain Keamanan SPBE**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Standar metadata SIRUSA adalah substansi **Data Architecture** (Fase C / Domain Data & Informasi), bukan infrastruktur fisik Fase D; dan keamanan wajib dirancang sejak awal (*security by design*), bukan menunggu Fase H.
-- **Opsi C:** Fase A hanya menghasilkan visi tingkat makro, tidak menggantikan perancangan rinci Fase B–D maupun domain SPBE.
-- **Opsi D:** Domain Keamanan SPBE bersifat lintas lapisan (*cross-cutting*), mencakup kebijakan proses, pengamanan data, aplikasi, hingga infrastruktur jaringan di Fase D.
-- **Opsi E:** Inti Satu Data Indonesia (Standar Data, Metadata, Interoperabilitas, Kode Referensi) justru merupakan pilar langsung bagi Domain Data & Informasi serta pertukaran data melalui SPLP.
+- **Opsi A:** Standar metadata SIRUSA adalah substansi **Data Architecture** (Fase C / Domain Data & Informasi), bukan infrastruktur fisik Fase D; dan layanan API dirancang di Fase C, bukan baru di Fase H.
+- **Opsi C:** Fase A hanya menyusun visi tingkat tinggi, sementara integrasi rekomendasi proses bisnis dan API aplikasi bukan porsi Domain Infrastruktur fisik.
+- **Opsi D:** Domain Keamanan SPBE bersifat lintas lapisan (*cross-cutting*), mencakup kebijakan proses, pengamanan data, aplikasi, hingga infrastruktur; dan Fase E fokus pada paket solusi/transisi, bukan definisi metadata SIRUSA.
+- **Opsi E:** Inti Satu Data Indonesia (Standar Data, Metadata, Interoperabilitas, Kode Referensi) memandu langsung Domain Data & Informasi serta API SPLP, bukan Domain Proses Bisnis atau Fase G.
 
 **Poin Kunci Ujian:** Pemetaan harmonis EA publik: TOGAF B → Proses Bisnis; TOGAF C Data → Data & Informasi + SDI; TOGAF C App → Aplikasi + SPLP; TOGAF D → Infrastruktur + PDN/Jaringan Intra; Keamanan SPBE lintas semua lapis.
 MD,
@@ -1256,10 +1256,10 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Pada Design Factor 7 (Role of I&T) dalam COBIT 2019 Design Guide, peran TI dikelompokkan ke dalam empat kategori adaptasi McFarlan Grid: Support, Factory, Turnaround, dan Strategic. Hasil asesmen menunjukkan bahwa BPS saat ini sangat bergantung secara operasional pada keandalan infrastruktur pengolahan data sensus berjalan, sekaligus mengandalkan inovasi kecerdasan buatan dan integrasi data real-time untuk menentukan keunggulan kualitas layanan statistik nasional masa depan. Profil Design Factor 7 BPS dan fokus objektif COBIT 2019 yang menyertainya adalah...',
         'options' => [
-            'A' => 'Kategori Support sehingga objektif prioritas cukup dibatasi pada pengendalian biaya anggaran APO06 dan operasi rutin DSS01 saja',
-            'B' => 'Kategori Factory (Key Operational) sehingga manajemen inovasi APO04 dan strategi TI APO02 harus diberi prioritas paling rendah',
-            'C' => 'Kategori Turnaround (High Potential) karena organisasi dianggap belum memiliki ketergantungan operasional pada sistem TI saat ini',
-            'D' => 'Kategori Experimental sehingga organisasi dilarang menggunakan kerangka kerja COBIT 2019 untuk pengendalian risiko dan keamanan siber',
+            'A' => 'Kategori Support yang berfokus pada efisiensi anggaran (APO06) serta dukungan operasi rutin (DSS01, DSS02) untuk kebutuhan umum',
+            'B' => 'Kategori Factory (Key Operational) yang menjaga keandalan operasi saat ini (DSS01, DSS04) dengan prioritas rendah pada inovasi (APO04)',
+            'C' => 'Kategori Turnaround (High Potential) yang berfokus pada inovasi AI dan analitik masa depan (APO04) dengan ketergantungan operasi kini rendah',
+            'D' => 'Kategori Dual-Factory yang memisahkan tata kelola operasi sensus (DSS01) dari portofolio inovasi (APO05) dalam kerangka di luar Strategic',
             'E' => 'Kategori Strategic yang menyeimbangkan ketahanan operasi (DSS01, DSS04) serta strategi, arsitektur, dan inovasi (APO02–APO05)',
         ],
         'correct_answer' => 'E',
@@ -1270,10 +1270,10 @@ Pada **Design Factor 7 (Role of I&T)** di COBIT 2019:
 Profil BPS dalam skenario memenuhi kedua syarat tersebut secara penuh. Konsekuensinya, sistem tata kelola harus menyeimbangkan penguatan kapabilitas kelangsungan dan ketahanan operasional (**DSS01, DSS04**) dengan perencanaan strategis, arsitektur, inovasi, serta portofolio investasi masa depan (**APO02, APO03, APO04, APO05**).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Kategori *Support* berarti TI berdampak rendah baik di operasional saat ini maupun inovasi masa depan—bertentangan dengan ketergantungan tinggi sistem sensus BPS.
-- **Opsi B:** *Factory* menggambarkan organisasi yang kritis pada operasi saat ini tetapi kurang mengandalkan TI sebagai pendorong inovasi masa depan; menurunkan APO02 dan APO04 menyalahi mandat inovasi AI/real-time pada skenario.
+- **Opsi A:** Kategori *Support* berarti TI berdampak rendah baik di operasional saat ini maupun inovasi masa depan—bertentangan dengan ketergantungan tinggi sistem sensus BPS dan inovasi AI real-time.
+- **Opsi B:** *Factory* menggambarkan organisasi yang kritis pada operasi saat ini tetapi kurang mengandalkan TI sebagai pendorong inovasi masa depan; menurunkan APO04 menyalahi mandat inovasi AI/real-time pada skenario.
 - **Opsi C:** *Turnaround* menggambarkan kondisi operasi saat ini belum kritis bergantung pada TI, tetapi inovasi masa depan sangat bergantung pada TI; padahal BPS sudah sangat bergantung pada sistem pengolahan data berjalan.
-- **Opsi D:** Tidak ada kategori bernama *Experimental* pada daftar resmi empat peran I&T di COBIT 2019 Design Factor 7.
+- **Opsi D:** Tidak ada kategori bernama *Dual-Factory* dalam empat kategori resmi Design Factor 7 COBIT 2019 (*Support, Factory, Turnaround, Strategic*).
 
 **Poin Kunci Ujian:** COBIT 2019 Design Factor 7 memetakan 4 peran I&T: Support (rendah-rendah), Factory (tinggi kini-rendah depan), Turnaround (rendah kini-tinggi depan), Strategic (tinggi kini-tinggi depan).
 MD,
@@ -1284,11 +1284,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Sebuah instansi telah menyusun dokumen Business Strategy (visi pelayanan digital nasional) dan IT Strategy (rencana pemanfaatan komputasi awan serta API terbuka). Namun, hasil Evaluasi SPBE pada Aspek Penyelenggara SPBE dan Penerapan Manajemen SPBE tetap rendah karena struktur organisasi unit pengelola TI belum dibentuk memadai, kompetensi SDM belum diperkuat, serta prosedur kerja internal belum disesuaikan. Dalam Strategic Alignment Model (SAM) Henderson dan Venkatraman, kesenjangan antara strategi eksternal dan kesiapan internal tersebut menunjukkan lemahnya dimensi...',
         'options' => [
-            'A' => 'Strategic Fit karena ada celah vertikal antara strategi eksternal (Business & IT Strategy) dan kesiapan struktur internal',
-            'B' => 'Functional Integration eksternal karena Business Strategy tidak pernah disejajarkan dengan IT Strategy di tingkat visi awan',
-            'C' => 'Technical Reference Model karena instansi belum menetapkan daftar nama perangkat lunak terbuka pada Standards Information Base',
-            'D' => 'Competitive Potential karena seluruh teknologi komputasi awan seharusnya menggantikan struktur organisasi tanpa butuh SDM',
-            'E' => 'Architecture Dispensation karena unit kerja belum menerbitkan pengecualian tertulis atas keterbatasan pegawai fungsional TI',
+            'A' => 'Strategic Fit karena terdapat celah vertikal antara strategi eksternal dan kesiapan struktur internal instansi',
+            'B' => 'Functional Integration eksternal karena strategi bisnis belum selaras dengan arah strategi TI dan kesiapan awan',
+            'C' => 'Technology Transformation karena strategi bisnis eksternal belum mendorong pembaruan strategi TI dan infrastruktur',
+            'D' => 'Competitive Potential karena strategi TI awan eksternal mendorong perubahan struktur internal sebelum visi layanan',
+            'E' => 'Service Level Alignment karena strategi TI eksternal memacu kesiapan struktur internal lewat model Strategic Fit',
         ],
         'correct_answer' => 'A',
         'explanation_md' => <<<'MD'
@@ -1301,9 +1301,9 @@ Pada skenario, kedua domain strategi eksternal sudah dirumuskan, tetapi gagal di
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi B:** Kedua domain strategi eksternal (*Business Strategy* dan *IT Strategy*) justru sudah tergambar sejalan pada visi digital dan pemanfaatan *cloud/API*; celahnya ada pada turunannya ke lapisan internal.
-- **Opsi C:** *TRM* adalah artefak arsitektur teknologi TOGAF, bukan dimensi penyelarasan organisasi-strategi dalam model SAM.
-- **Opsi D:** Teknologi baru justru menuntut transformasi struktur organisasi dan kompetensi SDM (*Organizational Infrastructure*), bukan meniadakannya.
-- **Opsi E:** *Architecture Dispensation* adalah mekanisme pengecualian teknis TOGAF Fase G, bukan konsep kegagalan penyelarasan internal pada SAM.
+- **Opsi C:** *Technology Transformation* menggambarkan perspektif penyelarasan dari *Business Strategy* → *IT Strategy* → *I/S Infrastructure*; padahal pada skenario *IT Strategy* sudah ada, namun struktur dan proses organisasi internalnya tertinggal.
+- **Opsi D:** *Competitive Potential* bergerak dari *IT Strategy* → *Business Strategy* → *Organizational Infrastructure*; skenario tidak menunjukkan *IT Strategy* mendahului terbitnya visi bisnis, melainkan kesenjangan vertikal antara strategi eksternal dan kesiapan internal.
+- **Opsi E:** *Service Level* bergerak dari *IT Strategy* → *I/S Infrastructure* → *Organizational Infrastructure* sebagai perspektif penyampaian layanan TI, bukan penyebutan gabungan untuk celah vertikal *Strategic Fit* antara visi bisnis dan struktur internal.
 
 **Poin Kunci Ujian:** Di SAM Henderson & Venkatraman, Strategic Fit = keselarasan vertikal (Strategi Eksternal ↔ Infrastruktur & Proses Internal); Functional Integration = keselarasan horizontal (Bisnis ↔ TI).
 MD,
@@ -1316,9 +1316,9 @@ MD,
         'options' => [
             'A' => 'What ke Domain Proses Bisnis; How ke Domain Infrastruktur SPBE; Where ke Domain Keamanan; serta Why ke Domain Data dan Informasi',
             'B' => 'What ke Data dan Informasi; How ke Proses Bisnis dan Aplikasi; Where ke Infrastruktur; serta Who ke penyelenggara dan Wali Layanan',
-            'C' => 'What ke Domain Infrastruktur; Who ke Domain Keamanan fisik kabel; When ke Domain Data dan Informasi; serta Why ke spesifikasi kode',
-            'D' => 'How ke struktur organisasi kepegawaian; Where ke kamus metadata statistik; Who ke diagram ERD logis; serta When ke daftar alamat IP',
-            'E' => 'What ke Domain Layanan saja; How ke peta lokasi geografis kantor; Where ke peta jalan Renstra; serta Why ke skrip SQL basis data',
+            'C' => 'What ke Domain Infrastruktur; Who ke Domain Keamanan; When ke Domain Data dan Informasi; serta Why ke Domain Aplikasi SPBE',
+            'D' => 'How ke struktur penyelenggara; Where ke Domain Data dan Informasi; Who ke Domain Aplikasi; serta When ke Domain Infrastruktur',
+            'E' => 'What ke Domain Layanan SPBE; How ke Domain Infrastruktur; Where ke Peta Rencana SPBE; serta Why ke Domain Proses Bisnis',
         ],
         'correct_answer' => 'B',
         'explanation_md' => <<<'MD'
@@ -1333,9 +1333,9 @@ Pemetaan harmonis enam kolom **Zachman Framework** ke **6 Domain & Unsur SPBE (P
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Menukar seluruh pasangan kolom Zachman; *What* fokus pada objek data (bukan proses bisnis) dan *Where* fokus pada lokasi/jaringan (bukan keamanan semata).
-- **Opsi C:** *What* adalah domain data/entitas (bukan infrastruktur), dan *When* berkaitan dengan jadwal/peristiwa waktu (bukan data statistik).
-- **Opsi D:** Struktur kepegawaian berada pada kolom *Who*, kamus metadata pada kolom *What*, dan alamat IP/lokasi pada kolom *Where*.
-- **Opsi E:** Peta lokasi geografis kantor berada pada kolom *Where*, peta jalan jadwal pada kolom *When*, dan kode SQL pada tingkat rinci kolom *What/How*.
+- **Opsi C:** *What* adalah domain data/entitas (bukan infrastruktur), *When* berkaitan dengan jadwal/peristiwa waktu (bukan data), dan *Why* memuat motivasi/kebijakan (bukan aplikasi).
+- **Opsi D:** Struktur penyelenggara berada pada kolom *Who*, Domain Data & Informasi pada kolom *What*, dan Domain Infrastruktur pada kolom *Where* (bukan *When*).
+- **Opsi E:** Peta Rencana SPBE berada pada kolom *When* (bukan *Where*), sementara Domain Infrastruktur berada pada kolom *Where* (bukan *How*).
 
 **Poin Kunci Ujian:** Kolom Zachman (What/How/Where/Who/When/Why) selaras rapi dengan Domain SPBE: Data & Info (What), Proses Bisnis & Aplikasi (How), Infrastruktur (Where), Penyelenggara/Wali Layanan (Who), Peta Rencana (When), dan Arah Kebijakan (Why).
 MD,
@@ -1346,11 +1346,11 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Dalam pertukaran data statistik sektoral antar-instansi melalui Sistem Penghubung Layanan Pemerintah (SPLP), tim audit menemukan tiga masalah berulang: (1) definisi variabel kependudukan berbeda antar-kementerian; (2) tidak terdapat pencatatan asal-usul dan transformasi data (data lineage); serta (3) celah otorisasi ditemukan pada endpoint API penghubung layanan. Kombinasi instrumen regulasi dan tata kelola yang paling tepat untuk mengatasi ketiga persoalan tersebut secara terpadu adalah...',
         'options' => [
-            'A' => 'Penetapan Standar Data oleh vendor aplikasi komersial, penghapusan catatan data lineage demi ruang disk, serta penundaan Audit Keamanan SPBE',
-            'B' => 'Penghapusan seluruh API SPLP agar instansi kembali bertukar berkas Excel via surat elektronik, disertai pembekuan peran Pembina Data Statistik',
-            'C' => 'Pengalihan basis data kementerian ke SaaS komersial luar negeri tanpa metadata baku, disertai audit keuangan oleh tim pengadaan barang daerah',
+            'A' => 'Penyelarasan definisi variabel lewat Audit Aplikasi (Perpres 95/2018), lineage data lewat BAI08, dan uji API lewat Satu Data Indonesia',
+            'B' => 'Harmonisasi metadata lewat COBIT EDM05, pencatatan lineage data lewat Evaluasi SPBE (59/2020), dan uji otorisasi API lewat TOGAF Fase B',
+            'C' => 'Penyeragaman definisi variabel lewat standar SPLP, pencatatan data lineage lewat ITIL Service Desk, dan uji API lewat COBIT APO06',
             'D' => 'Harmonisasi metadata lewat Satu Data Indonesia (Perpres 39/2019), lineage data lewat COBIT APO14, dan uji API lewat Audit TIK (Perpres 95/2018)',
-            'E' => 'Penggantian fungsi SPLP dengan jaringan publik terbuka tanpa autentikasi agar seluruh instansi dapat mengunduh data mentah secara anonim',
+            'E' => 'Pengaturan standar variabel lewat TOGAF Fase D, pencatatan data lineage lewat COBIT BAI09 aset TI, dan uji API lewat manajemen insiden DSS02',
         ],
         'correct_answer' => 'D',
         'explanation_md' => <<<'MD'
@@ -1361,10 +1361,10 @@ Penyelesaian lintas regulasi dan kerangka tata kelola yang presisi:
 3. Celah otorisasi pada API SPLP diuji dan ditindaklanjuti melalui **Audit Aplikasi SPBE** dan **Audit Keamanan SPBE** sesuai mandat Pasal 55–58 **Perpres Nomor 95 Tahun 2018**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menghapus *data lineage* merusak akuntabilitas kualitas data dan menunda Audit Keamanan SPBE melanggar Perpres 95/2018.
-- **Opsi B:** Menghentikan interoperabilitas API dan kembali ke pertukaran file manual justru melanggar mandat efisiensi dan keterpaduan SPBE serta SDI.
-- **Opsi C:** Menyimpan data pemerintahan di *SaaS* luar negeri tanpa metadata melanggar kedaulatan data, dan audit keuangan tidak menggantikan Audit TIK SPBE.
-- **Opsi E:** Membuka akses data tanpa autentikasi maupun metadata melanggar prinsip keamanan informasi dan interoperabilitas SDI.
+- **Opsi A:** Audit Aplikasi memeriksa kepatuhan/kelayakan sistem (bukan penyelarasan standar semantik data), BAI08 mengelola pengetahuan umum (bukan *data lineage* spesifik di APO14), dan uji API adalah ranah Audit TIK.
+- **Opsi B:** EDM05 fokus pada keterlibatan pemangku kepentingan di dewan, PermenPANRB 59/2020 mengukur tingkat kematangan instansi secara makro, dan TOGAF Fase B merancang proses bisnis (bukan pengujian keamanan otorisasi API).
+- **Opsi C:** SPLP adalah infrastruktur penghubung pertukaran layanan (bukan penentu standar definisi variabel), *Service Desk* menangani tiket pengguna, dan APO06 mengelola anggaran biaya TI.
+- **Opsi E:** TOGAF Fase D merancang infrastruktur teknologi (standar data di Fase C), BAI09 mengelola inventaris aset perangkat/lisensi, dan DSS02 menangani tiket insiden operasional, bukan pengujian kerentanan otorisasi API secara audit independen.
 
 **Poin Kunci Ujian:** Masalah semantik data lintas instansi = SDI (Perpres 39/2019); tata kelola & lineage data = COBIT APO14; verifikasi kerentanan API = Audit Aplikasi & Audit Keamanan SPBE (Perpres 95/2018).
 MD,
@@ -1404,10 +1404,10 @@ MD,
         'session_pack' => 'session_6',
         'stem' => 'Hasil Evaluasi SPBE sebuah lembaga menunjukkan Indeks SPBE 2,45 (Predikat Cukup) dengan temuan: (a) tiap deputi membangun 14 aplikasi baru secara terpisah tanpa Arsitektur SPBE dan tanpa clearance anggaran; (b) tidak pernah ada Audit TIK selama dua tahun terakhir; dan (c) layanan publik masih sebatas unggah formulir PDF tanpa transaksi elektronik tuntas. Paket langkah strategis terpadu untuk mengangkat lembaga mencapai target minimal Predikat Baik (>= 2,6) menuju Sangat Baik (>= 3,5) secara berkelanjutan adalah...',
         'options' => [
-            'A' => 'Menghapus prosedur clearance agar tiap deputi bebas menambah aplikasi baru serta menunda Audit TIK hingga lima tahun mendatang',
-            'B' => 'Menetapkan standar formulir PDF statis sebagai inovasi layanan tertinggi Level 5 Optimum tanpa perlu membangun integrasi transaksi daring',
-            'C' => 'Membiarkan 14 aplikasi berjalan terpisah tanpa katalog layanan sambil mengajukan kenaikan predikat otomatis tanpa perbaikan proses',
-            'D' => 'Mengalihkan seluruh pertanggungjawaban evaluasi SPBE kepada vendor pembuat situs web tanpa menyusun Arsitektur dan Peta Rencana Instansi',
+            'A' => 'Menetapkan Arsitektur 5 tahun sebagai pedoman internal, fokus Audit Infrastruktur, serta mempertahankan layanan di Level 2 Interaksi',
+            'B' => 'Memprioritaskan pembangunan ulang 14 aplikasi ke Level 5 Optimum dahulu, baru menyusun Arsitektur SPBE dan prosedur clearance kemudian',
+            'C' => 'Mewajibkan Audit TIK lewat COBIT MEA04 secara berkala sebagai dasar kenaikan indeks, lalu menyatukan layanan di Level 2 Interaksi',
+            'D' => 'Mengajukan clearance anggaran untuk memperluas 14 aplikasi lewat BAI03, menjalankan Audit Keuangan, dan layanan Level 3 Transaksi',
             'E' => 'Menetapkan Arsitektur SPBE syarat clearance, konsolidasi APO05/APO03, Audit TIK rutin, dan layanan Level 3 Transaksi/4 Kolaborasi',
         ],
         'correct_answer' => 'E',
@@ -1420,10 +1420,10 @@ Paket perbaikan ini menyasar langsung seluruh domain penilaian **PermenPANRB 59/
 4. **Domain Layanan SPBE (45,5% — bobot terbesar):** Menaikkan layanan dari unggah formulir (**Level 2 Interaksi**) menjadi layanan elektronik tuntas (**Level 3 Transaksi**) dan terintegrasi lintas instansi melalui SPLP (**Level 4 Kolaborasi**).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menghilangkan *clearance* dan menunda Audit TIK memperparah fragmentasi aplikasi dan menurunkan skor Domain Tata Kelola serta Manajemen SPBE.
-- **Opsi B:** Unggah formulir PDF statis baru mencapai **Level 2 Interaksi**, jauh dari Level 5 Optimum maupun Level 3 Transaksi.
-- **Opsi C:** Evaluasi SPBE menilai bukti dokumentasi, keterpaduan sistem, dan kematangan aktual, sehingga predikat tidak mungkin naik tanpa perbaikan nyata.
-- **Opsi D:** Penyelenggaraan dan pertanggungjawaban Arsitektur serta Evaluasi SPBE merupakan mandat pimpinan dan Tim Koordinasi SPBE Instansi, tidak dapat dialihkan ke vendor web.
+- **Opsi A:** Membatasi arsitektur hanya sebagai pedoman internal tidak mengendalikan belanja aplikasi *silo* lewat *clearance*, hanya mengaudit infrastruktur melewatkan Audit Aplikasi dan Keamanan, serta mempertahankan **Level 2 Interaksi** gagal mendongkrak bobot 45,5% Domain Layanan.
+- **Opsi B:** Membangun ulang 14 aplikasi sebelum menetapkan Arsitektur SPBE dan *clearance* justru mengulangi pola belanja *silo* yang melanggar Perpres 132/2022 dan belum tentu terintegrasi.
+- **Opsi C:** Fokus pada Audit TIK semata tanpa konsolidasi portofolio (APO05/APO03) dan membiarkan layanan tetap di **Level 2 Interaksi** (bobot layanan 45,5%) tidak akan mengangkat skor indeks secara signifikan menuju predikat Baik/Sangat Baik.
+- **Opsi D:** Memperluas 14 aplikasi terpisah lewat BAI03 memperparah duplikasi portofolio, Audit Keuangan tidak menggantikan tiga aspek Audit TIK SPBE, dan layanan Level 3 Transaksi secara terpisah gagal mencapai integrasi lintas instansi Level 4 Kolaborasi.
 
 **Poin Kunci Ujian:** Lonjakan Indeks SPBE dari Cukup (<2,6) ke Baik/Sangat Baik (>=3,5) bertumpu pada Arsitektur/Clearance (Tata Kelola), Audit TIK (Manajemen), dan eskalasi layanan dari Interaksi ke Transaksi & Kolaborasi (Layanan 45,5%).
 MD,

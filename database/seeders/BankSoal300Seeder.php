@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Question;
+use App\Models\QuestionAttempt;
 use App\Models\Topic;
 use Illuminate\Database\Seeder;
 
@@ -13,7 +14,7 @@ class BankSoal300Seeder extends Seeder
         self::seedDirectory(database_path('seeders/data/bank_soal'));
     }
 
-    public static function seedDirectory(string $directory): void
+    public static function seedDirectory(string $directory, bool $pruneStaleInTargetPacks = false): void
     {
         $topics = Topic::pluck('id', 'code');
 
@@ -26,6 +27,8 @@ class BankSoal300Seeder extends Seeder
             'PRAKOM-06' => $directory.'/prakom_06.php',
         ];
 
+        $validStemsByPack = [];
+
         foreach ($fileMap as $topicCode => $path) {
             $topicId = $topics[$topicCode] ?? null;
             if (! $topicId || ! is_file($path)) {
@@ -35,6 +38,9 @@ class BankSoal300Seeder extends Seeder
             $items = require $path;
 
             foreach ($items as $item) {
+                $pack = (string) $item['session_pack'];
+                $validStemsByPack[$pack][] = $item['stem'];
+
                 Question::updateOrCreate(
                     [
                         'topic_id' => $topicId,
@@ -42,7 +48,7 @@ class BankSoal300Seeder extends Seeder
                         'stem' => $item['stem'],
                     ],
                     [
-                        'session_pack' => $item['session_pack'],
+                        'session_pack' => $pack,
                         'options' => $item['options'],
                         'correct_answer' => $item['correct_answer'],
                         'explanation_md' => $item['explanation_md'],
@@ -50,6 +56,30 @@ class BankSoal300Seeder extends Seeder
                         'difficulty' => $item['difficulty'] ?? 'sedang',
                     ]
                 );
+            }
+        }
+
+        if ($pruneStaleInTargetPacks && ! empty($validStemsByPack)) {
+            $protectedIds = [];
+            QuestionAttempt::query()
+                ->select(['answers_json', 'wrong_question_ids_json'])
+                ->each(function (QuestionAttempt $attempt) use (&$protectedIds): void {
+                    foreach (array_keys($attempt->answers_json ?? []) as $qid) {
+                        $protectedIds[(int) $qid] = true;
+                    }
+                    foreach (($attempt->wrong_question_ids_json ?? []) as $qid) {
+                        $protectedIds[(int) $qid] = true;
+                    }
+                });
+
+            $protectedIdList = array_keys($protectedIds);
+
+            foreach ($validStemsByPack as $pack => $stems) {
+                Question::where('q_type', 'mcq')
+                    ->where('session_pack', $pack)
+                    ->whereNotIn('stem', $stems)
+                    ->when(! empty($protectedIdList), fn ($q) => $q->whereNotIn('id', $protectedIdList))
+                    ->delete();
             }
         }
     }

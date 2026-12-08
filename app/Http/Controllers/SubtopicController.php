@@ -79,6 +79,7 @@ class SubtopicController extends Controller
     public function study(Request $request, Subtopic $subtopic): View
     {
         $subtopic->load([
+            'topic.subtopics',
             'topic.resources',
             'notes' => fn ($q) => $q->where('user_id', auth()->id()),
         ]);

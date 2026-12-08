@@ -13,6 +13,7 @@ use App\Models\Subtopic;
 use App\Models\Topic;
 use App\Models\User;
 use App\Services\DiagnosticService;
+use Database\Seeders\BankSoalAdvancedSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -407,7 +408,9 @@ class PrakomAppTest extends TestCase
             ->assertSee('Simulasi SKB Pranata Komputer (600+ Soal)')
             ->assertSee('Sesi 4: Simulasi Full #4')
             ->assertSee('Sesi 5: Simulasi Full #5')
-            ->assertSee('Sesi 6: Simulasi Full #6');
+            ->assertSee('Sesi 6: Simulasi Full #6')
+            ->assertSee('bg-blue-600', false)
+            ->assertDontSee('bg-indigo-600', false);
 
         foreach ($sessionPacks as $pack) {
             $response = $this->actingAs($user)->get("/practice/quiz?session_pack={$pack}");
@@ -524,6 +527,17 @@ class PrakomAppTest extends TestCase
             }
         }
 
+        // Verifikasi drill per topik default memprioritaskan soal HOTS (Sesi 4-6)
+        $topic1 = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $topicDrillResponse = $this->actingAs($user)->get("/practice/quiz?topic_id={$topic1->id}");
+        $topicDrillResponse->assertOk();
+        $drillQuestions = $topicDrillResponse->viewData('questions');
+        $this->assertCount(35, $drillQuestions);
+        $this->assertSame(
+            0,
+            $drillQuestions->reject(fn (Question $q) => in_array($q->session_pack, ['session_4', 'session_5', 'session_6'], true))->count()
+        );
+
         // Verifikasi pengerjaan & Log Tes pada Sesi 5 menampilkan pembahasan lengkap & terdeteksi DiagnosticService
         $this->actingAs($user)
             ->get('/practice/quiz?session_pack=session_5')
@@ -556,6 +570,21 @@ class PrakomAppTest extends TestCase
         $diagnostics = app(DiagnosticService::class)->analyzeForUser($user);
         $this->assertSame(1, $diagnostics['session_stats']['session_5']['attempts']);
         $this->assertSame(80.0, (float) $diagnostics['session_stats']['session_5']['latest_score']);
+
+        // Simulasikan soal usang tak terpakai di session_6 dibersihkan saat re-seed BankSoalAdvancedSeeder
+        Question::create([
+            'topic_id' => $topic1->id,
+            'q_type' => 'mcq',
+            'session_pack' => 'session_6',
+            'stem' => 'Stem usang simulasi prune Sesi 6 yang tidak terpakai.',
+            'options' => ['A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E'],
+            'correct_answer' => 'A',
+            'difficulty' => 'sulit',
+        ]);
+        $this->assertSame(101, Question::where('q_type', 'mcq')->where('session_pack', 'session_6')->count());
+
+        $this->seed(BankSoalAdvancedSeeder::class);
+        $this->assertSame(100, Question::where('q_type', 'mcq')->where('session_pack', 'session_6')->count());
     }
 
     public function test_selection_benchmarks_seeded_filtered_and_synced_cleanly(): void

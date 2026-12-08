@@ -22,6 +22,12 @@
                             <span>Buka Mode Split-View</span>
                         </a>
                     @endif
+                    @if ($topic->questions->where('q_type', 'mcq')->isNotEmpty())
+                        <a href="{{ route('practice.quiz', ['topic_id' => $topic->id]) }}"
+                           class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm font-medium transition">
+                            <span>🎯 Latihan HOTS Topik</span>
+                        </a>
+                    @endif
                     <button @click="showAddSubtopic = !showAddSubtopic" type="button"
                             class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 px-3.5 py-2 text-sm font-medium cursor-pointer">
                         + Sub-Materi
@@ -120,8 +126,20 @@
 
         {{-- Tab 2: Detail Materi & Sub-Topik --}}
         <div x-show="tab === 'detail'" style="display:none;" class="space-y-4">
+            @if ($topic->subtopics->count() > 1)
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-slate-500 uppercase tracking-wider mr-1">Loncat ke Bagian:</span>
+                    @foreach ($topic->subtopics as $navSub)
+                        <a href="#subtopic-{{ $loop->iteration }}"
+                           class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-200 hover:text-blue-600 font-medium transition">
+                            {{ $loop->iteration }}. {{ $navSub->title }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+
             @forelse ($topic->subtopics as $sub)
-                <div x-data="{ editing: false }" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                <div id="subtopic-{{ $loop->iteration }}" x-data="{ editing: false }" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 scroll-mt-20">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div>
                             <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $sub->title }}</h3>

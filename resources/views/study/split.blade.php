@@ -36,6 +36,18 @@
             </form>
         </div>
 
+        @if ($topic->subtopics->count() > 1)
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="font-semibold text-slate-400 uppercase tracking-wider mr-1">Sub-Topik:</span>
+                @foreach ($topic->subtopics as $sibling)
+                    <a href="{{ route('subtopics.study', $sibling) }}"
+                       class="px-3 py-1.5 rounded-xl font-medium transition {{ $sibling->id === $subtopic->id ? 'bg-[#0F2A4A] text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40' }}">
+                        {{ $loop->iteration }}. {{ $sibling->title }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
         {{-- Mobile Pane Switcher (< xl) --}}
         <div class="xl:hidden sticky top-14 z-20 grid grid-cols-2 gap-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 p-1.5 shadow-sm text-xs font-semibold">
             <button @click="mobilePane = 'notes'" type="button"

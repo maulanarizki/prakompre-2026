@@ -6,11 +6,11 @@ return [
         'session_pack' => 'session_4',
         'stem' => 'Portal diseminasi hasil Sensus Ekonomi BPS menuntut ketersediaan tanpa henti (zero-downtime) saat rilis besar dilakukan. Tim wajib melakukan pengujian asap penuh pada lingkungan produksi identik sebelum trafik publik masuk, serta harus mampu melakukan pengembalian versi stabil dalam hitungan detik bila terjadi galat setelah pengalihan router, meski harus menanggung biaya kapasitas komputasi ganda selama masa rilis. Strategi deployment CI/CD mana yang paling tepat dipilih?',
         'options' => [
-            'A' => 'Rolling Update bertahap dengan mengganti pod lama satu per satu menggunakan versi terbaru secara langsung di klaster produksi',
-            'B' => 'Recreate Deployment dengan menghentikan seluruh instans versi lama terlebih dahulu sebelum menyalakan versi rilis yang baru',
-            'C' => 'Blue-Green Deployment dengan menyiapkan dua lingkungan produksi identik lalu mengalihkan trafik penyeimbang beban secara instan',
-            'D' => 'Canary Release dengan mengalirkan dua persen trafik pengguna acak ke versi baru sambil memantau metrik telemetri selama seminggu',
-            'E' => 'Shadow Traffic Deployment dengan menggandakan permintaan produksi secara asinkron ke lingkungan baru tanpa membalas respons klien',
+            'A' => 'Rolling Update bertahap dengan mengganti pod lama satu per satu memakai versi rilis terbaru pada klaster aktif produksi',
+            'B' => 'Recreate Deployment dengan menghentikan seluruh pod aktif lalu menyalakan versi terbaru setelah migrasi selesai penuh',
+            'C' => 'Blue-Green Deployment dengan menyiapkan klaster siaga terpisah untuk uji prarilis penuh lalu membalik rute router instan',
+            'D' => 'Canary Release dengan mengalirkan lima persen trafik awal ke versi baru sambil mengevaluasi telemetri error dan latensi',
+            'E' => 'Shadow Traffic Deployment dengan menggandakan permintaan produksi asinkron ke lingkungan baru tanpa membalas respons klien',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
@@ -30,21 +30,21 @@ return [
         'session_pack' => 'session_4',
         'stem' => 'Tim rekayasa perangkat lunak membandingkan peluncuran fitur baru dasbor statistik memakai mekanisme Canary Deployment dan eksperimen A/B Testing melalui routing di API Gateway. Manakah pernyataan komparasi yang paling tepat membedakan tujuan teknis, kriteria penentuan kelompok trafik, serta indikator keberhasilan kedua pendekatan tersebut?',
         'options' => [
-            'A' => 'Canary menguji stabilitas teknis rilis lewat porsi trafik bertahap memakai metrik error serta latensi, sedangkan A/B Testing membandingkan dua varian fitur pada segmen pengguna nyata',
-            'B' => 'Canary wajib mengirimkan seluruh permintaan pengguna yang sama ke dua server secara paralel sekaligus, sedangkan A/B Testing hanya boleh diaktifkan pada lingkungan staging internal sebelum kode masuk ke server produksi',
-            'C' => 'Canary digunakan khusus untuk menguji performa basis data relasional tanpa mengubah antarmuka pengguna, sedangkan A/B Testing hanya berfungsi untuk mengalihkan beban jaringan antar pusat data primer dan cadangan',
-            'D' => 'Canary selalu membagi trafik tepat lima puluh persen secara permanen sepanjang siklus hidup aplikasi, sedangkan A/B Testing otomatis mematikan server lama begitu rasio galat HTTP melebihi ambang nol koma satu persen',
-            'E' => 'Canary hanya bekerja pada arsitektur monolitik tanpa wadah kontainer, sedangkan A/B Testing memerlukan dua basis data terpisah yang tidak pernah disinkronkan agar hasil pengukuran konversi pengguna tidak tercampur',
+            'A' => 'Canary mengalirkan trafik bertahap berdasar indikator error dan latensi untuk meredam risiko rilis, sedangkan A/B Testing membagi segmen kohort guna mengukur dampak konversi fitur',
+            'B' => 'Canary beroperasi khusus pada lapisan router berbasis header cookie sesi tetap tanpa bobot server, sedangkan A/B Testing hanya menilai metrik CPU dan memori sebelum rilis penuh',
+            'C' => 'Canary mensyaratkan dua klaster panas paralel agar rollback instan tanpa trafik bersama, sedangkan A/B Testing menghentikan seluruh node lama sebelum kedua varian fitur ditayangkan',
+            'D' => 'Canary bertujuan membandingkan hipotesis keterlibatan pengguna pada dua desain antarmuka, sedangkan A/B Testing menaikkan bobot lalu lintas rilis otomatis hingga seratus persen',
+            'E' => 'Canary menyalin permintaan HTTP produksi secara asinkron ke klaster bayangan tanpa membalas klien, sedangkan A/B Testing hanya membatasi uji fitur pada kelompok internal pengembang',
         ],
         'correct_answer' => 'A',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi A):**
-Meskipun sama-sama membagi trafik produksi, **Canary Deployment** adalah teknik *release engineering* untuk mengurangi risiko kegagalan operasional (mengalirkan misalnya 5% → 25% → 100% trafik ke versi baru sambil memantau *error rate*, CPU, dan latensi p95/p99). Sebaliknya, **A/B Testing** adalah metode eksperimen produk berbasis hipotesis untuk membandingkan dua varian fitur (A vs B) pada kelompok pengguna acak guna mengukur metrik bisnis/UX seperti tingkat unduhan atau penyelesaian formulir.
+Meskipun sama-sama membagi trafik produksi, **Canary Deployment** adalah teknik *release engineering* untuk mengurangi risiko kegagalan operasional (mengalirkan misalnya 5% → 25% → 100% trafik ke versi baru sambil memantau *error rate*, CPU, dan latensi p95/p99). Sebaliknya, **A/B Testing** adalah metode eksperimen produk berbasis hipotesis untuk membandingkan dua varian fitur (A vs B) pada segmen/kohort pengguna guna mengukur metrik bisnis atau konversi seperti tingkat unduhan atau penyelesaian formulir.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Penggandaan permintaan paralel ke dua server adalah konsep *Shadow/Mirroring*, sedangkan A/B Testing justru dijalankan di produksi agar perilaku pengguna nyata terukur.
-- **Opsi C:** Canary tidak terbatas pada basis data dan sering mencakup perubahan aplikasi penuh; pengalihan beban lintas pusat data adalah ranah *Geo-DNS/Load Balancing*, bukan A/B Testing.
-- **Opsi D:** Canary dimulai dari persentase kecil (misalnya 1–5%) lalu naik menuju 100% (tidak permanen 50:50), dan mematikan rilis akibat lonjakan *error rate* merupakan mekanisme *automated rollback* pada Canary.
-- **Opsi E:** Canary justru sangat lazim pada arsitektur kontainer/Kubernetes dan layanan mikro, sedangkan A/B Testing tidak mensyaratkan dua basis data yang terputus permanen.
+- **Opsi B:** Pemilihan bobot *upstream* berbasis persentase atau *header* sama-sama dipakai pada *routing*, tetapi pengukuran stabilitas CPU/memori adalah metrik **Canary**, bukan tujuan utama **A/B Testing**.
+- **Opsi C:** Penggandaan dua klaster panas paralel untuk *rollback* instan adalah ciri **Blue-Green Deployment**, sedangkan menghentikan seluruh node lama sebelum rilis baru adalah **Recreate Deployment** (bukan A/B Testing).
+- **Opsi D:** Menukar terbalik fungsi keduanya: pengujian hipotesis keterlibatan dua desain antarmuka adalah **A/B Testing**, sedangkan peningkatan porsi lalu lintas bertahap dari persentase kecil ke 100% adalah **Canary**.
+- **Opsi E:** Menyalin permintaan HTTP ke klaster bayangan tanpa membalas respons klien adalah **Shadow Traffic / Mirroring**, sedangkan pengujian fitur hanya di lingkungan internal sebelum rilis publik merupakan **Alpha / Dogfooding Testing**.
 
 **Poin Kunci Ujian:** **Canary** menguji keandalan teknis rilis sebelum *rollout* penuh; **A/B Testing** mengukur efektivitas produk/UX antar varian.',
         'source_ref' => 'SRE Workbook (Google) & Arsitektur Rilis Modern',
@@ -54,21 +54,21 @@ Meskipun sama-sama membagi trafik produksi, **Canary Deployment** adalah teknik 
         'session_pack' => 'session_4',
         'stem' => 'Suatu lembaga pemerintah membangun sistem informasi tata naskah dan jejak audit kearsipan dengan persyaratan regulasi hukum yang sudah final dan terkunci sejak awal kontrak. Aturan proyek mewajibkan setiap dokumen fase perancangan dipetakan satu-lawan-satu secara eksplisit dengan rencana verifikasi pengujiannya sebelum pengkodean dimulai, mulai dari spesifikasi kebutuhan hingga desain modul rinci. Model SDLC manakah yang paling sesuai?',
         'options' => [
-            'A' => 'Extreme Programming (XP) karena memprioritaskan penulisan kode berpasangan tanpa dokumen spesifikasi kebutuhan formal di awal proyek',
-            'B' => 'Rapid Application Development (RAD) karena mengandalkan pembuatan prototipe cepat berulang dan perubahan lingkup bebas selama konstruksi',
-            'C' => 'Scrum Iteratif karena menunda penetapan seluruh kriteria penerimaan regulasi hingga akhir setiap Sprint dua mingguan bersama pengguna',
-            'D' => 'Waterfall Murni tanpa cabang verifikasi karena pengujian baru dirancang dan dipikirkan setelah seluruh modul aplikasi selesai dikodekan',
-            'E' => 'V-Model (Verification and Validation) karena memasangkan tiap tahapan spesifikasi awal secara simetris dengan level pengujian yang setara',
+            'A' => 'Waterfall Klasik, karena seluruh fase diselesaikan sekuensial lalu penyusunan rencana skenario pengujian baru dimulai di akhir setelah pengkodean usai',
+            'B' => 'Spiral Model (Boehm), karena berfokus mengulang pembuatan prototipe terbuka dan eksplorasi perubahan lingkup kebutuhan bebas pada setiap putaran kuadran',
+            'C' => 'Rapid Application Development (RAD), karena menekankan perakitan komponen cepat berbasis prototipe agar tim dapat meringkas spesifikasi desain rinci',
+            'D' => 'Scrum Iteratif, karena menunda penetapan seluruh arsitektur modul maupun kriteria verifikasi hingga umpan balik diperoleh pada Sprint Review bertahap',
+            'E' => 'V-Model (Verification and Validation), karena memasangkan tiap jenjang spesifikasi desain secara langsung dengan rencana pengujian pada level yang setara',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
 **V-Model** memperluas pendekatan sekuensial dengan memetakan sisi kiri (*Verification*: Requirements → System Design → Architecture Design → Module Design) secara langsung dan simetris ke sisi kanan (*Validation*: Acceptance Testing ↔ Requirements, System Testing ↔ System Design, Integration Testing ↔ Architecture Design, Unit Testing ↔ Module Design). Model ini ideal bagi proyek berkebutuhan stabil, terikat regulasi audit ketat, dan menuntut perencanaan pengujian sejak fase awal.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Extreme Programming* cocok untuk kebutuhan yang cepat berubah dan menekankan dokumentasi ringan, bukan proyek regulasi formal terkunci.
-- **Opsi B:** *RAD* berorientasi pada kecepatan iterasi antarmuka dan toleran terhadap perubahan lingkup, kurang cocok bila aturan hukum mematok spesifikasi baku sejak hari pertama.
-- **Opsi C:** *Scrum* mengakomodasi perubahan *Product Backlog* lintas *Sprint*, bukan kontrak regulasi yang menuntut pemetaan desain-ke-pengujian terkunci sebelum konstruksi.
-- **Opsi D:** Pada *Waterfall* konvensional, aktivitas pengujian ditempatkan sebagai satu fase tunggal di hilir setelah implementasi, bukan berpasangan eksplisit pada tiap level desain sejak fase perencanaan.
+- **Opsi A:** Pada *Waterfall* konvensional, aktivitas pengujian ditempatkan sebagai fase tunggal di hilir setelah implementasi, bukan berpasangan eksplisit pada tiap level desain sejak fase awal.
+- **Opsi B:** *Spiral Model* berorientasi pada mitigasi risiko dan iterasi prototipe untuk proyek berketidakpastian tinggi, bukan kontrak regulasi final yang menuntut kesesuaian desain-pengujian kaku sejak awal.
+- **Opsi C:** *RAD* mengutamakan kecepatan perakitan prototipe cepat dengan dokumentasi ringan, kurang ideal untuk sistem audit hukum dengan kontrak rinci terkunci.
+- **Opsi D:** *Scrum* dirancang untuk kebutuhan dinamis yang berkembang lintas *Sprint*, bukan proyek regulasi dengan rancangan dan peta verifikasi yang sudah terkunci di awal kontrak.
 
 **Poin Kunci Ujian:** Ciri khas **V-Model** adalah pasangan simetris antara setiap fase definisi/desain dan level pengujiannya sejak awal siklus hidup.',
         'source_ref' => 'Software Engineering (Ian Sommerville) & Modul RPL',
@@ -257,23 +257,23 @@ Berdasarkan **Liskov Substitution Principle (LSP)**, setiap objek subkelas harus
         'session_pack' => 'session_4',
         'stem' => 'Sistem diseminasi mikrodata BPS menyediakan fitur ekspor dataset yang dapat diganti-ganti secara dinamis saat runtime ke format CSV, Parquet, atau GeoJSON sesuai pilihan pengguna di antarmuka, tanpa mengubah kelas EksporManager melalui blok percabangan if-else raksasa. Pola desain (Design Pattern) mana yang paling tepat untuk menukar algoritma ekspor tersebut dan perbedaannya dengan pola Factory Method?',
         'options' => [
-            'A' => 'Gunakan Observer Pattern untuk menukar format ekspor di dalam EksporManager, sedangkan Factory Method hanya digunakan untuk memastikan hanya ada satu koneksi basis data aktif',
-            'B' => 'Gunakan Adapter Pattern agar kelas EksporManager mewarisi seluruh pustaka pihak ketiga, sedangkan Factory Method digunakan untuk menyembunyikan langkah validasi skema berkas',
-            'C' => 'Gunakan Strategy Pattern untuk membungkus tiap algoritma ekspor dalam kontrak antarmuka seragam saat runtime, sedangkan Factory Method bertugas membuat objek strategi pilihannya',
-            'D' => 'Gunakan Facade Pattern untuk menghapus seluruh kelas ekspor terpisah ke dalam satu fungsi global, sedangkan Factory Method digunakan untuk memberi notifikasi siaran ke modul lain saat ekspor selesai',
-            'E' => 'Gunakan Singleton Pattern agar seluruh algoritma ekspor disimpan dalam satu array statis global, sedangkan Factory Method digunakan untuk melapisi objek ekspor dengan fitur kompresi Gzip berlapis',
+            'A' => 'Gunakan State Pattern agar perilaku ekspor berpindah otomatis mengikuti status internal berkas, sementara Factory Method menyederhanakan subsistem ekspor ke satu fasad',
+            'B' => 'Gunakan Template Method berbasis pewarisan kelas abstrak agar format ditukar via komposisi objek, sementara Factory Method menjamin satu instans pengekspor tunggal',
+            'C' => 'Gunakan Strategy Pattern untuk memisahkan variasi pengolah format di balik kontrak antarmuka bersama, sedangkan Factory Method mengenkapsulasi pembuatan instansnya',
+            'D' => 'Gunakan Decorator Pattern untuk membungkus objek secara berlapis agar format utama ditukar dinamis, sedangkan Factory Method memancarkan notifikasi setelah ekspor usai',
+            'E' => 'Gunakan Bridge Pattern untuk memicu siaran event ke banyak pendengar ekspor secara paralel, sedangkan Factory Method menjembatani pustaka pihak ketiga tak kompatibel',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
-**Strategy Pattern** termasuk pola *Behavioral* yang mendefinisikan keluarga algoritma (mis. `CsvExportStrategy`, `ParquetExportStrategy`, `GeoJsonExportStrategy`) di balik satu antarmuka seragam sehingga konteks (`EksporManager`) dapat menukar perilaku ekspor secara dinamis tanpa blok `if-else` besar. Keduanya saling melengkapi dengan **Factory Method / Simple Factory** (*Creational*) yang mengapsulasi logika pembuatan objek strategi yang tepat berdasarkan string tipe pilihan pengguna.
+**Strategy Pattern** termasuk pola *Behavioral* yang memisahkan keluarga pengolah/algoritma (mis. `CsvExporter`, `ParquetExporter`, `GeoJsonExporter`) di balik satu kontrak antarmuka seragam sehingga konteks (`EksporManager`) dapat menukar perilaku secara dinamis lewat komposisi tanpa blok `if-else` besar. Keduanya saling melengkapi dengan **Factory Method / Simple Factory** (*Creational*) yang mengenkapsulasi pembuatan instans pengolah sesuai pilihan pengguna.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Observer* untuk notifikasi peristiwa satu-ke-banyak, sedangkan pembatasan satu instans koneksi global adalah ciri *Singleton*.
-- **Opsi B:** *Adapter* berfungsi menjembatani dua antarmuka yang tidak kompatibel, bukan memilih dan menukar keluarga algoritma ekspor sejenis secara dinamis.
-- **Opsi D:** *Facade* menyederhanakan antarmuka subsistem kompleks menjadi titik masuk ringkas, sedangkan siaran notifikasi ke banyak modul adalah ciri *Observer*.
-- **Opsi E:** Menambah fitur berlapis seperti kompresi atau enkripsi secara dinamis pada objek pembungkus adalah peran *Decorator Pattern*, bukan *Factory Method*.
+- **Opsi A:** *State Pattern* memodelkan transisi perilaku objek akibat perubahan *state* internalnya sendiri (bukan pilihan algoritma ekspor oleh pengguna), sedangkan penyederhanaan subsistem ke satu titik masuk adalah peran **Facade**.
+- **Opsi B:** *Template Method* mengandalkan pewarisan kelas abstrak statis (*compile-time*), bukan pertukaran algoritma via komposisi saat *runtime*, dan pembatasan satu instans global adalah peran **Singleton**.
+- **Opsi D:** *Decorator* menambahkan tanggung jawab tambahan secara berlapis (*wrapper*), bukan memilih salah satu algoritma ekspor eksklusif; memancarkan notifikasi ke banyak pendengar adalah peran **Observer**.
+- **Opsi E:** *Bridge* memisahkan hierarki abstraksi dari implementasinya, bukan menyiarkan event (**Observer**), sedangkan menjembatani antarmuka pustaka yang tidak kompatibel adalah peran **Adapter**.
 
-**Poin Kunci Ujian:** **Strategy** (*Behavioral*) menukar **algoritma/perilaku** secara dinamis; **Factory** (*Creational*) mengabstraksi **penciptaan objek**.',
+**Poin Kunci Ujian:** **Strategy** (*Behavioral*) menukar **algoritma/perilaku** secara dinamis via komposisi; **Factory** (*Creational*) mengabstraksi **penciptaan objeknya**.',
         'source_ref' => 'Design Patterns: Elements of Reusable Object-Oriented Software (GoF)',
         'difficulty' => 'sulit',
     ],
@@ -305,23 +305,23 @@ Berdasarkan **Liskov Substitution Principle (LSP)**, setiap objek subkelas harus
         'session_pack' => 'session_4',
         'stem' => 'Dalam arsitektur sistem informasi berorientasi domain di Laravel, tim memisahkan seluruh logika kueri agregasi kompleks beserta join spasial tabel Responden dari lapisan Service dan Controller ke dalam kelas tersendiri di balik antarmuka koleksi domain. Lapisan bisnis cukup memanggil metode cariRespondenAktifPerKecamatan() tanpa mengetahui detail ORM Eloquent ataupun SQL mentah di belakangnya. Pola desain apakah yang diterapkan?',
         'options' => [
-            'A' => 'Repository Pattern yang bertindak sebagai perantara antara lapisan domain bisnis dan lapisan pemetaan data melalui abstraksi koleksi objek domain yang mudah diuji',
-            'B' => 'Builder Pattern yang merakit dokumen HTML dan kueri SQL secara bertahap langkah demi langkah menggunakan rantai metode konstruktor berurutan pada setiap Controller',
-            'C' => 'Flyweight Pattern yang membagikan struktur objek spasial statis di RAM untuk menghemat penggunaan memori pada perangkat klien yang memiliki spesifikasi perangkat keras rendah',
-            'D' => 'Chain of Responsibility Pattern yang meneruskan permintaan pencarian responden secara berurutan melintasi rantai middleware otentikasi hingga berhenti di satu database',
-            'E' => 'Prototype Pattern yang menggandakan instans objek model responden yang sudah ada di memori melalui proses kloning tanpa menjalankan kueri pembuatan objek baru',
+            'A' => 'Repository Pattern yang mengabstraksikan mekanisme persistensi dan pengaksesan data di balik antarmuka terstruktur sehingga kode pengujian dapat memalsukan sumbernya',
+            'B' => 'Active Record Pattern yang mewajibkan setiap entitas mewarisi kelas tabel basis data agar logika agregasi spasial terikat erat bersama pemetaan skema kolom SQL',
+            'C' => 'Data Transfer Object (DTO) yang bertugas mengeksekusi langsung kueri join spasial lintas tabel di basis data sekaligus mengelola siklus koneksi transaksi ORM',
+            'D' => 'Service Locator Pattern yang menempatkan seluruh kueri agregasi SQL mentah ke dalam wadah registri statis global di Controller tanpa memakai injeksi dependensi',
+            'E' => 'Observer Event Pattern yang mendelegasikan pemanggilan kueri baca agregasi spasial ke antrean pesan asinkron agar Controller menerima hasil tanpa kontrak antarmuka',
         ],
         'correct_answer' => 'A',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi A):**
-**Repository Pattern** (Martin Fowler, *Patterns of Enterprise Application Architecture*) menengahi lapisan domain/bisnis dan lapisan *data mapping* dengan menghadirkan antarmuka mirip koleksi di memori untuk mengakses objek domain. Ini menyembunyikan detail Eloquent, *raw SQL*, atau integrasi mesin pencari dari *Service*, sekaligus memudahkan penggantian implementasi tiruan (*In-Memory Repository*) saat pengujian unit.
+**Repository Pattern** (Martin Fowler, *Patterns of Enterprise Application Architecture*) menengahi lapisan domain/bisnis dan lapisan *data mapping* dengan menghadirkan antarmuka terstruktur (mirip koleksi di memori) untuk mengakses entitas. Hal ini menyembunyikan detail Eloquent, *raw SQL*, atau kueri spasial dari *Service/Controller* sekaligus memungkinkan substitusi implementasi tiruan (*In-Memory/Fake Repository*) saat pengujian unit.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** *Builder Pattern* menyusun objek kompleks langkah demi langkah (*step-by-step construction*), bukan mengabstraksikan persistensi dan pengambilan data dari basis data.
-- **Opsi C:** *Flyweight* berfokus pada optimasi memori RAM dengan berbagi *intrinsic state* antar jutaan objek kecil yang serupa.
-- **Opsi D:** *Chain of Responsibility* melewatkan *request* melalui serangkaian penangan (*handler*) berurutan hingga salah satu menanganinya (seperti *HTTP middleware pipeline*).
-- **Opsi E:** *Prototype* adalah pola kreasi dengan menyalin (*clone*) objek contoh yang sudah ada, bukan pola abstraksi akses basis data.
+- **Opsi B:** *Active Record* justru menempelkan metode persistensi (`save()`, kueri) langsung pada kelas model tabel sehingga tidak memisahkan lapisan bisnis dari skema ORM seperti yang digambarkan pada skenario.
+- **Opsi C:** *DTO* hanyalah objek wadah pembawa data pasif antar-lapisan tanpa logika bisnis maupun eksekusi kueri basis data.
+- **Opsi D:** *Service Locator* adalah mekanisme resolusi dependensi global (sering dianggap anti-pattern karena menyembunyikan dependensi), bukan pola abstraksi akses data yang bersih bagi pengujian terisolasi.
+- **Opsi E:** *Observer* menangani notifikasi reaksi peristiwa satu-ke-banyak secara longgar, bukan abstraksi pengambilan data sinkron di balik kontrak repositori.
 
-**Poin Kunci Ujian:** **Repository Pattern** memisahkan logika bisnis dari mekanisme penyimpanan/kueri (Eloquent, SQL, API) di balik kontrak koleksi domain.',
+**Poin Kunci Ujian:** **Repository Pattern** memisahkan logika bisnis dari mekanisme penyimpanan/kueri (Eloquent, SQL, API) di balik antarmuka terstruktur yang mudah di-*mock*.',
         'source_ref' => 'Patterns of Enterprise Application Architecture (Martin Fowler)',
         'difficulty' => 'sedang',
     ],
@@ -329,21 +329,21 @@ Berdasarkan **Liskov Substitution Principle (LSP)**, setiap objek subkelas harus
         'session_pack' => 'session_4',
         'stem' => 'Pada hari pengumuman indikator kemiskinan nasional, portal statistik menerima lima puluh ribu permintaan per menit ke kunci cache Redis rekap_kemiskinan_2025. Tepat pada detik TTL kunci tersebut habis (expired), ribuan permintaan bersamaan mendapati cache miss lalu serentak menjalankan kueri agregasi berat ke PostgreSQL hingga basis data mengalami kehabisan koneksi dan lumpuh total. Apa nama fenomena kegagalan ini beserta mitigasi arsitektural paling efektif?',
         'options' => [
-            'A' => 'Cache Penetration; dimitigasi dengan menonaktifkan seluruh masa kedaluwarsa TTL pada Redis sehingga data cache tidak pernah dihapus sampai server dinyalakan ulang',
-            'B' => 'Split-Brain Cluster; dimitigasi dengan mengganti metode baca Redis menjadi Write-Behind agar seluruh pembacaan langsung dialihkan menulis ke disk lokal server aplikasi',
-            'C' => 'Memory Fragmentation; dimitigasi dengan menaikkan batas jumlah koneksi maksimal PostgreSQL menjadi seratus ribu koneksi paralel tanpa membatasi antrean akses',
-            'D' => 'Cache Stampede (Thundering Herd); dimitigasi memakai distributed mutex lock per kunci atau pembaruan asinkron sebelum TTL habis disertai mekanisme stale-while-revalidate',
-            'E' => 'Race Condition Read-After-Write; dimitigasi dengan menghapus penggunaan cache Redis sepenuhnya pada data publik lalu mengarahkan seluruh pembacaan langsung ke tabel utama',
+            'A' => 'Cache Penetration akibat kueri mencari kunci tak ada; atasi dengan memasang Bloom Filter di depan Redis tanpa menyentuh mekanisme pembaruan kunci kedaluwarsa',
+            'B' => 'Cache Eviction Thrashing akibat kapasitas RAM penuh; atasi dengan mengganti kebijakan penyisihan ke LFU agar pembacaan ulang ke basis data tetap berjalan paralel',
+            'C' => 'Write-Behind Replication Lag; atasi dengan mengubah pola cache menjadi Write-Through sinkron ke replika baca sambil menaikkan ukuran buffer pool PostgreSQL',
+            'D' => 'Cache Stampede (Thundering Herd); atasi memakai kunci mutex singleflight per kunci serta pembaruan proaktif sebelum TTL habis dengan stale-while-revalidate',
+            'E' => 'Hot-Key Sharding Skew akibat nilai hash terlalu besar; atasi dengan mempartisi kunci ke banyak shard Redis agar seluruh pembacaan serempak terdistribusi',
         ],
         'correct_answer' => 'D',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi D):**
 **Cache Stampede** (sering disebut *Thundering Herd*) terjadi ketika kunci cache populer berakhir bersamaan di bawah trafik tinggi, menyebabkan ribuan *thread* mendapati *cache miss* secara serempak dan menghantam basis data di belakangnya sekaligus. Mitigasi paling efektif mencakup: (1) **Distributed Lock / Singleflight** per kunci sehingga hanya satu pekerja yang menghitung ulang ke DB sementara pekerja lain menunggu atau membaca nilai lama (*stale-while-revalidate*), serta (2) **Probabilistic Early Expiration / Background Pre-warming** sebelum TTL benar-benar habis.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Cache Penetration* adalah serangan permintaan atas kunci/ID yang memang tidak pernah ada di DB maupun cache (mitigasinya *Bloom Filter* atau caching nilai kosong singkat), sedangkan mematikan TTL selamanya membuat data menjadi basi permanen.
-- **Opsi B:** *Split-Brain* adalah gangguan konsensus klaster terdistribusi saat partisi jaringan, dan *Write-Behind* adalah pola penulisan tertunda, bukan solusi *miss* massal saat pembacaan.
-- **Opsi C:** Menaikkan batas koneksi PostgreSQL hingga ratusan ribu justru memperparah *context-switching* dan kehabisan RAM (*OOM*) pada server basis data.
-- **Opsi E:** Menghapus Redis akan memastikan PostgreSQL langsung tumbang sejak permintaan pertama pada beban 50.000 RPM.
+- **Opsi A:** *Cache Penetration* adalah serangan permintaan atas kunci/ID yang memang tidak pernah ada di DB maupun cache (mitigasinya *Bloom Filter* atau caching nilai kosong); pada kasus ini kuncinya sah dan baru saja *expired*.
+- **Opsi B:** Membiarkan pembacaan ulang ke basis data tetap berjalan paralel saat *miss* massal justru mempertahankan akar masalah stampede, dan penyebab di skenario adalah habisnya TTL (*expiration*), bukan penuhnya RAM (*eviction*).
+- **Opsi C:** *Write-Behind/Write-Through* mengatur pola penulisan data baru ke cache/DB, sedangkan lonjakan di soal terjadi saat pembacaan serentak tepat setelah TTL kunci berakhir.
+- **Opsi E:** Mempartisi satu kunci ke banyak shard tetap akan membuat seluruh shard mengalami *cache miss* bersamaan pada detik TTL kunci berakhir bila tidak ada mekanisme *lock/pre-warming*.
 
 **Poin Kunci Ujian:** Ledakan kueri serentak akibat habisnya TTL kunci populer = **Cache Stampede**; atasi dengan **Lock/Singleflight**, **Pre-warming**, atau **Stale-While-Revalidate**.',
         'source_ref' => 'Designing Data-Intensive Applications (Martin Kleppmann) & Redis Best Practices',
@@ -353,11 +353,11 @@ Berdasarkan **Liskov Substitution Principle (LSP)**, setiap objek subkelas harus
         'session_pack' => 'session_4',
         'stem' => 'Sebuah portal data menggunakan CDN di depan server origin untuk dua sumber daya berbeda: (1) file unduhan aset publikasi ber-hash konten publikasi-8f92a.pdf yang isinya abadi dan aman disimpan publik; (2) endpoint API /api/v1/profil-enumerator yang mengembalikan JSON personal terautentikasi sehingga wajib tidak disimpan di CDN bersama, tetapi boleh divalidasi ulang oleh browser pengguna pribadi memakai ETag. Konfigurasi header HTTP Cache-Control yang paling akurat untuk (1) dan (2) berturut-turut adalah...',
         'options' => [
-            'A' => 'Untuk (1) memakai private, no-store dan untuk (2) memakai public, max-age=31536000, immutable agar browser selalu mengunduh ulang file PDF dan CDN menyebarluaskan profil enumerator',
-            'B' => 'Untuk (1) memakai no-cache, must-revalidate dan untuk (2) memakai s-maxage=86400, public agar CDN menyimpan salinan profil pribadi selama dua puluh empat jam penuh',
-            'C' => 'Untuk (1) memakai public, max-age=31536000, immutable dan untuk (2) memakai private, no-cache agar CDN menolak menyimpan JSON personal sementara browser tetap dapat validasi kondisional ETag',
-            'D' => 'Untuk (1) memakai no-store, max-age=0 dan untuk (2) memakai immutable, max-age=604800 agar CDN mengabaikan validasi ulang dan membekukan data profil pengguna selama satu pekan',
-            'E' => 'Untuk (1) memakai private, s-maxage=3600 dan untuk (2) memakai public, no-cache tanpa dukungan header ETag agar server selalu mengirimkan ulang seluruh payload JSON pada setiap kunjungan',
+            'A' => 'Untuk (1) pakai public, max-age=31536000, must-revalidate dan untuk (2) pakai public, no-cache, s-maxage=0 agar CDN memvalidasi ETag profil ke server origin',
+            'B' => 'Untuk (1) pakai private, max-age=31536000, immutable dan untuk (2) pakai public, max-age=0, must-revalidate agar CDN tidak menyimpan PDF maupun JSON pribadi',
+            'C' => 'Untuk (1) pakai public, max-age=31536000, immutable dan untuk (2) pakai private, no-cache agar CDN menolak JSON personal sementara browser memvalidasi ETag',
+            'D' => 'Untuk (1) pakai public, s-maxage=60, no-cache dan untuk (2) pakai private, no-store agar CDN menyimpan PDF satu menit dan browser dilarang menyimpan respons API',
+            'E' => 'Untuk (1) pakai no-store, max-age=31536000 dan untuk (2) pakai private, max-age=3600, immutable agar browser maupun CDN tidak menegosiasi header If-None-Match',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
@@ -365,10 +365,10 @@ Berdasarkan **Liskov Substitution Principle (LSP)**, setiap objek subkelas harus
 2. Endpoint JSON personal terautentikasi: `private` melarang keras *shared cache* (CDN/proxy) menyimpan respons lintas pengguna, sedangkan `no-cache` (berbeda dari `no-store`!) tetap mengizinkan browser pribadi menyimpan respons di cache lokal namun **wajib memvalidasi ulang** ke origin melalui `If-None-Match` (`ETag`) sebelum dipakai sehingga server dapat membalas `304 Not Modified` yang hemat bandwidth.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Terbalik total; `public` pada profil pribadi akan membocorkan data personal satu pengguna ke pengguna lain lewat cache CDN (*Web Cache Deception/Leakage*).
-- **Opsi B:** `s-maxage=86400, public` secara eksplisit memerintahkan *shared cache* (CDN) menyimpan data sensitif enumerator untuk seluruh publik.
-- **Opsi D:** `no-store` melarang penyimpanan cache sama sekali pada aset PDF abadi, sementara `immutable` pada API pribadi membuat data profil tidak pernah diperbarui di browser.
-- **Opsi E:** `private` bertentangan dengan maksud `s-maxage` (aturan khusus *shared cache*), dan meletakkan `public` pada endpoint personal menimbulkan risiko kebocoran privasi.
+- **Opsi A:** Menaruh `public` pada endpoint API personal membuka risiko cache CDN menyimpan atau membocorkan respons terautentikasi lintas pengguna apabila ada salah konfigurasi header `Vary`, padahal kewajiban soal melarang CDN menyimpannya (`private`).
+- **Opsi B:** Menandai aset publikasi abadi sebagai `private` mencegah CDN menyimpan PDF untuk publik, sementara `public` pada API profil enumerator melanggar aturan larangan penyimpanan di *shared cache*.
+- **Opsi D:** `no-cache` pada aset ber-hash tidak efisien karena memaksa validasi ulang terus-menerus, sedangkan `no-store` pada endpoint profil melarang browser menyimpan respons sehingga validasi kondisional `ETag` (`304 Not Modified`) tidak dapat dipakai.
+- **Opsi E:** `no-store` menggugurkan `max-age` pada PDF sehingga tidak pernah di-cache, sementara `immutable` pada data profil selama 1 jam membuat pembaruan profil tidak terlihat hingga kedaluwarsa.
 
 **Poin Kunci Ujian:** `no-store` = dilarang simpan sama sekali; `no-cache` = boleh simpan tetapi **wajib validasi ulang (ETag)**; `private` = hanya browser lokal (CDN dilarang menyimpan).',
         'source_ref' => 'RFC 9111 (HTTP Caching) & MDN Web Docs Cache-Control',
@@ -535,11 +535,11 @@ Sesuai spesifikasi **WHATWG Fetch / CORS**:
         'session_pack' => 'session_5',
         'stem' => 'Sebuah aplikasi SSO instansi di auth.bps-daerah.go.id mengalihkan pengguna setelah berhasil login menuju portal kerja di survei.bps-daerah.go.id melalui tautan navigasi halaman penuh. Namun pengguna selalu gagal terautentikasi ketika mengklik tautan eksternal dari email resmi menuju dasbor survei.bps-daerah.go.id karena cookie sesi tidak ikut terkirim pada klik pertama, sementara pengembang juga wajib memastikan cookie tersebut tidak bisa dicuri lewat document.cookie maupun lewat koneksi HTTP polos. Pengaturan atribut Cookie mana yang paling tepat?',
         'options' => [
-            'A' => 'Menetapkan atribut HttpOnly dan SameSite=Strict tanpa flag Secure agar cookie sesi tetap berfungsi mulus pada pengalihan internal maupun jalur uji HTTP lokal',
-            'B' => 'Menghapus atribut HttpOnly agar skrip JavaScript SPA dapat membaca token sesi dan mengirimkannya manual di header, lalu menyetel SameSite=None tanpa flag Secure',
-            'C' => 'Menetapkan atribut SameSite=Strict dan Secure tanpa HttpOnly serta memindahkan domain cookie menjadi titik tunggal agar tautan luar tetap memicu pengiriman cookie',
-            'D' => 'Mengubah SameSite=Strict menjadi SameSite=Lax disertai HttpOnly dan Secure pada HTTPS agar navigasi top-level GET tetap mengirim cookie sambil menangkal CSRF POST',
-            'E' => 'Menonaktifkan kebijakan SameSite lalu menyimpan Refresh Token di localStorage browser karena localStorage kebal terhadap pembacaan JavaScript saat terjadi XSS',
+            'A' => 'Mempertahankan SameSite=Strict bersama HttpOnly dan Secure serta menambah Domain bps-daerah.go.id agar tautan email diizinkan mengirim cookie sesi',
+            'B' => 'Mengubah atribut ke SameSite=None tanpa flag Secure disertai HttpOnly dan Domain induk agar cookie tetap terkirim lewat navigasi lintas situs',
+            'C' => 'Memakai prefiks __Host- pada nama cookie bersama SameSite=Strict dan Secure tanpa HttpOnly supaya SPA membaca status sesi pasca-pengalihan SSO',
+            'D' => 'Mengubah SameSite=Strict menjadi SameSite=Lax disertai HttpOnly dan Secure pada HTTPS agar navigasi top-level GET tetap aman tanpa CSRF POST',
+            'E' => 'Mempertahankan SameSite=Strict lalu mengizinkan cookie tautan email via header CORS Allow-Credentials true dan memindahkan sesi ke sessionStorage',
         ],
         'correct_answer' => 'D',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi D):**
@@ -548,10 +548,10 @@ Sesuai spesifikasi **WHATWG Fetch / CORS**:
 3. **`HttpOnly` + `Secure`:** `HttpOnly` menutup akses `document.cookie` dari JavaScript (mitigasi pencurian raw token oleh XSS), sedangkan `Secure` memastikan cookie hanya dikirim di atas kanal HTTPS terenkripsi.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** `SameSite=Strict` justru merupakan sumber kegagalan klik tautan dari luar, dan meniadakan `Secure` membuka risiko intersepsi cookie via HTTP tidak terenkripsi.
-- **Opsi B:** Menghapus `HttpOnly` membiarkan XSS mencuri cookie, dan `SameSite=None` **wajib** berpasangan dengan `Secure` (tanpa `Secure`, browser menolak cookie `SameSite=None`).
-- **Opsi C:** Tanpa `HttpOnly`, cookie terbuka bagi skrip XSS; dan `SameSite=Strict` tetap menahan cookie pada klik tautan eksternal.
-- **Opsi E:** `localStorage` sepenuhnya dapat dibaca oleh skrip JavaScript apa pun pada origin tersebut (`window.localStorage.getItem`), sehingga sangat rentan dicuri saat terjadi XSS.
+- **Opsi A:** Atribut `Domain=bps-daerah.go.id` memang membagikan cookie antar-subdomain, namun `SameSite=Strict` tetap mencegah browser mengirim cookie saat navigasi masuk berasal dari situs/webmail eksternal (*cross-site*).
+- **Opsi B:** Spesifikasi cookie modern mewajibkan `SameSite=None` selalu berpasangan dengan atribut `Secure`; tanpa `Secure`, browser akan menolak menyimpan atau mengirim cookie tersebut.
+- **Opsi C:** Prefiks `__Host-` justru melarang atribut `Domain` (membuat cookie hanya berlaku pada satu host persis) dan tidak menyelesaikan blokir navigasi luar dari `SameSite=Strict`, sementara menghapus `HttpOnly` membuka pencurian `document.cookie` oleh XSS.
+- **Opsi E:** Header CORS `Access-Control-Allow-Credentials` hanya mengatur permintaan XHR/`fetch` lintas origin, bukan pengiriman cookie pada navigasi tautan HTML penuh, dan `sessionStorage` terisolasi per tab/origin sehingga sesi hilang saat membuka tab baru dari email.
 
 **Poin Kunci Ujian:** `HttpOnly` melindungi dari pembacaan JS (XSS); `Secure` mewajibkan HTTPS; `SameSite=Lax` menjaga klik tautan masuk tetap berfungsi sambil memblokir CSRF `POST` lintas situs.',
         'source_ref' => 'OWASP Session Management Cheat Sheet & RFC 6265bis',
@@ -694,21 +694,21 @@ Sinyal `14 kHz` tersebut akan terekam dan terdengar secara keliru sebagai nada b
         'session_pack' => 'session_5',
         'stem' => 'Tim penyuntingan video tutorial aplikasi sensus mengatur pengodean H.264 30 fps dengan panjang GOP (Group of Pictures) sebesar 300 frame bertipe Open GOP serta dominasi B-frame berantai. Ukuran berkas video memang kecil, tetapi ketika pengguna menggeser penunjuk waktu (seek/scrubbing) pada pemutar web dan saat tim memotong segmen video tanpa re-encoding, muncul jeda lompatan hingga beberapa detik dan artefak piksel pecah di awal potongan. Apakah akar penyebab teknis dan perbaikan yang paling tepat?',
         'options' => [
-            'A' => 'Interval I-frame terlalu pendek sehingga pemutar kewalahan memuat gambar utuh; naikkan GOP menjadi 900 frame dan sisakan I-frame di awal video saja',
-            'B' => 'B-frame tidak menyimpan informasi piksel bergerak sehingga harus diganti ke trek audio AAC agar pemutar dapat melakukan seek instan tanpa decoder video',
-            'C' => 'Open GOP dan B-frame hanya didukung pada kontainer AVI lawas; cukup ubah ekstensi berkas menjadi MKV tanpa menyentuh struktur GOP maupun keyframe',
-            'D' => 'Bitrate video terlalu tinggi karena keberadaan I-frame setiap sepuluh detik; turunkan frame rate menjadi 5 fps sambil mempertahankan Open GOP 300 frame',
-            'E' => 'Interval I-frame 10 detik memaksa decoder merender ratusan frame perantara dan Open GOP mengikat segmen; perkecil GOP ke 60 frame (2 detik) dengan Closed GOP',
+            'A' => 'Interval keyframe 10 detik masih terlalu singkat bagi decoder; perbesar GOP menjadi 600 frame dengan Open GOP serta tambah jumlah B-frame berurutan',
+            'B' => 'Penyebab jeda adalah jumlah I-frame terlalu rapat di aliran video; ubah profil H.264 ke Constrained Baseline tanpa B-frame pada Open GOP 300 frame',
+            'C' => 'Open GOP memperlambat seek web; cukup bungkus ulang aliran video H.264 dari kontainer MP4 ke WebM tanpa re-encode dengan tetap menjaga GOP 300 frame',
+            'D' => 'Keterlambatan scrubbing dipicu mode Constant Bitrate (CBR); ubah menjadi Variable Bitrate (VBR) dua-pass sambil mempertahankan 300 frame Open GOP',
+            'E' => 'Interval I-frame 10 detik memaksa decoder merender ratusan frame perantara dan Open GOP mengikat segmen; perkecil ke 60 frame (2 detik) Closed GOP',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
 Pada `30 fps`, panjang GOP = `300 frame` berarti keyframe mandiri (**IDR / I-Frame**) hanya muncul setiap `10 detik`. Karena **P-Frame** dan **B-Frame** hanya menyimpan selisih/prediksi antar-frame, setiap kali pengguna melompat (*seek*) ke titik acak, decoder harus mundur ke I-Frame terdekat (hingga 10 detik sebelumnya!) dan mendekode ratusan frame berurutan sebelum menampilkan frame target. Selain itu, **Open GOP** mengizinkan B-Frame di awal GOP merujuk ke frame dari GOP sebelumnya, sehingga pemotongan segmen tanpa re-encoding menimbulkan artefak rusak. Mengatur **Closed GOP** dengan interval keyframe sekitar `2 detik` (`60 frame` pada `30 fps` — praktik standar streaming HLS/DASH) membuat *seek* responsif dan setiap segmen mandiri secara utuh.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Memperpanjang GOP menjadi 900 frame (30 detik!) justru membuat jeda *seek* semakin parah hingga puluhan detik.
-- **Opsi B:** Penghapusan trek video atau memisahkan audio AAC tidak menyelesaikan mekanisme prediksi antar-frame pada dekode gambar video.
-- **Opsi C:** Mengganti kontainer (AVI/MKV/MP4) tanpa menyentuh parameter *bitstream* codec (panjang GOP dan tipe Closed/Open) tidak mengubah perilaku prediksi frame.
-- **Opsi D:** Penurunan frame rate menjadi 5 fps merusak kelancaran gerak video tutorial sekaligus tidak memperbaiki ketergantungan lintas batas segmen Open GOP.
+- **Opsi A:** Memperbesar GOP menjadi 600 frame (20 detik) dan menambah B-frame berantai justru memperparah jarak mundur decoder saat *scrubbing* dan mempertahankan ketergantungan lintas segmen Open GOP.
+- **Opsi B:** Menghilangkan B-frame pada profil *Constrained Baseline* sedikit meringankan referensi dua arah, namun jarak 300 frame (10 detik antar keyframe) tetap memaksa decoder memproses hingga ratusan P-frame perantara dan tetap bermasalah saat dipotong tanpa Closed GOP.
+- **Opsi C:** *Remuxing* antar kontainer tanpa *re-encoding* tidak mengubah posisi I-frame maupun struktur Open GOP di dalam *bitstream* video (dan H.264 bahkan tidak lazim di dalam kontainer WebM yang memakai VP8/VP9/AV1).
+- **Opsi D:** Perubahan laju bit dari CBR ke VBR mengatur alokasi bitrate tiap adegan, bukan jarak interval keyframe IDR atau batas kemandirian segmen GOP.
 
 **Poin Kunci Ujian:** GOP terlalu panjang → *seek* lambat; **Open GOP** → segmen saling bergantung saat potong/streaming. Gunakan **Closed GOP** berinterval pendek (mis. 2 detik / 60 frame pada 30 fps).',
         'source_ref' => 'FFmpeg Encoding Guide & Standar Video Streaming HLS/DASH (H.264/HEVC)',
@@ -850,11 +850,11 @@ Standar **OGC (Open Geospatial Consortium)** memisahkan layanan berdasarkan repr
         'session_pack' => 'session_5',
         'stem' => 'Sebuah sistem layanan mikro menerbitkan JSON Web Token (JWT) bertanda tangan RSA (RS256) berumur 7 hari tanpa penyimpanan status di server. Audit menemukan dua celah kritis: (1) saat akun pegawai yang mengundurkan diri dinonaktifkan di basis data, token JWT miliknya masih lolos mengakses API selama sisa masa berlaku 7 hari; (2) pustaka verifikasi menerima nilai header alg langsung dari token masuk tanpa daftar putih server, membuka risiko serangan Algorithm Confusion (alg none atau menandatangani token sebagai HMAC memakai kunci publik RSA). Langkah perbaikan paling tepat adalah...',
         'options' => [
-            'A' => 'Perpanjang masa berlaku Access Token menjadi 30 hari lalu kodekan ulang Payload JWT dengan Base64Url dua lapis sebelum dikirimkan via header Authorization',
-            'B' => 'Tambahkan pengecualian algoritma HS256 menggunakan kunci publik RSA sebagai secret HMAC sambil memperpanjang masa token menjadi 14 hari',
-            'C' => 'Pindahkan kunci privat RS256 ke kode frontend SPA agar browser dapat melakukan validasi sekaligus pencabutan token langsung tanpa membebani API Gateway',
-            'D' => 'Ganti pesan respons 401 Unauthorized menjadi 200 OK disertai flag logged_out di JSON sambil tetap membiarkan token berumur tujuh hari lolos validasi API',
-            'E' => 'Kunci whitelist algoritma verifikasi di server (tolak alg none), perpendek Access Token jadi 5–15 menit, dan terapkan Refresh Token Rotation terlacak di Redis/DB',
+            'A' => 'Kunci algoritma token hanya pada klaim iss dan aud di Payload, pertahankan umur 7 hari tanpa penyimpanan server, lalu pakai HS256 dengan kunci publik',
+            'B' => 'Pertahankan Access Token berumur 7 hari tanpa blacklist Redis, lalu pindahkan validasi tanda tangan JWT ke middleware CORS preflight agar cepat',
+            'C' => 'Ganti algoritma RS256 menjadi penyandian Payload Base64Url dua lapis, pertahankan umur token 7 hari, dan serahkan verifikasi dinamis ke header alg klien',
+            'D' => 'Simpan kunci privat RS256 di server dengan Access Token 7 hari tanpa Refresh Token, lalu andalkan perintah JS menghapus localStorage saat pegawai nonaktif',
+            'E' => 'Kunci whitelist algoritma verifikasi di server (tolak alg none), perpendek Access Token jadi 5–15 menit, dan terapkan Refresh Token Rotation di Redis/DB',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
@@ -862,10 +862,10 @@ Standar **OGC (Open Geospatial Consortium)** memisahkan layanan berdasarkan repr
 2. **Mitigasi *Delayed Revocation*:** Karena JWT murni bersifat *stateless*, pencabutan instan tidak mungkin terjadi jika Access Token berlaku 7 hari. Solusi arsitektural standarnya adalah memperpendek masa hidup **Access Token** (5–15 menit) dan memasangkannya dengan **Refresh Token Rotation** yang status valid/dicabutnya dilacak di sisi server (Redis/DB) atau mekanisme *token_version / revocation list* sehingga akun yang dinonaktifkan segera kehilangan akses.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Memperpanjang masa berlaku menjadi 30 hari memperburuk jendela pembajakan token, dan Base64Url ganda tetap bukan mekanisme keamanan kriptografis.
-- **Opsi B:** Menerima `HS256` menggunakan kunci publik RSA justru adalah eksploitasi *Algorithm Confusion* itu sendiri, dan memperpanjang token menjadi 14 hari memperparah jendela pencabutan yang tertunda.
-- **Opsi C:** Kunci privat server yang ditaruh di kode frontend akan langsung dicuri siapa saja yang membuka DevTools browser.
-- **Opsi D:** Mengubah kode status tanpa memblokir eksekusi endpoint di server tetap membiarkan token bekas pegawai mengekstrak data API.
+- **Opsi A:** Memeriksa klaim `iss`/`aud` tidak mencegah `alg: none` maupun pemalsuan `HS256` memakai kunci publik RSA (justru menormalisasi serangan *Algorithm Confusion*), dan token 7 hari tetap tidak bisa dicabut instan.
+- **Opsi B:** Preflight `OPTIONS` pada CORS tidak menyertakan header `Authorization` bertoken maupun memvalidasi klaim sesi; memindahkan verifikasi ke preflight tidak melindungi permintaan API aktual dan tetap membiarkan token 7 hari aktif setelah pegawai resign.
+- **Opsi C:** Base64Url berlapis tetap mudah didekode siapa pun, dan menyerahkan pilihan algoritma secara dinamis pada header `alg` token klien adalah akar celah *Algorithm Confusion*.
+- **Opsi D:** Ketika akun dinonaktifkan oleh admin dari backend, sesi browser pegawai mungkin tidak sedang menjalankan *logout* di sisi klien (atau penyerang sudah menyalin tokennya), sehingga pembersihan `localStorage` di sisi browser tidak mencabut token 7 hari yang sudah beredar.
 
 **Poin Kunci Ujian:** Selalu *hardcode/whitelist* `alg` di verifikator JWT, jaga **Access Token** berumur singkat (5–15 menit), dan kendalikan pencabutan sesi lewat **Refresh Token** stateful atau *revocation store*.',
         'source_ref' => 'RFC 8725 (JWT Best Current Practices) & OWASP JWT Cheat Sheet',
@@ -909,11 +909,11 @@ Diketahui total piksel Full HD = `1920 × 1080 = 2.073.600 piksel`.
         'session_pack' => 'session_6',
         'stem' => 'Sebuah pemerintah daerah tetap ingin melanjutkan pengoperasian dan pengembangan aplikasi tata naskah dinas elektronik milik sendiri meskipun Aplikasi Umum nasional bidang kearsipan dinamis (SRIKANDI) telah ditetapkan pemerintah pusat. Berdasarkan Pasal 37 Peraturan Presiden Nomor 95 Tahun 2018 tentang SPBE serta mekanisme tata kelola clearance anggaran SPBE, syarat kumulatif apa yang wajib dipenuhi instansi tersebut agar penggunaan aplikasi sejenis diizinkan?',
         'options' => [
-            'A' => 'Menerbitkan surat keputusan kepala dinas komunikasi daerah lalu memutus koneksi API eksternal agar data kearsipan terisolasi dari aplikasi nasional lainnya',
-            'B' => 'Sudah berjalan sebelum Aplikasi Umum ditetapkan, ada kajian biaya-manfaat, selaras proses bisnis, dan mendapat pertimbangan Menteri Kominfo serta clearance SPBE',
-            'C' => 'Mengubah kode antarmuka grafis aplikasi daerah agar berwarna identik dengan SRIKANDI tanpa mengajukan kajian biaya-manfaat maupun pertimbangan menteri terkait',
-            'D' => 'Mengalihkan kepemilikan kode sumber aplikasi sejenis kepada vendor swasta komersial sehingga berstatus layanan SaaS luar yang dikecualikan dari Perpres 95/2018',
-            'E' => 'Meminta persetujuan tertulis Badan Pemeriksa Keuangan terlebih dahulu karena Menteri Kominfo hanya berwenang di perangkat keras jaringan tanpa kewenangan aplikasi',
+            'A' => 'Cukup menyusun arsitektur SPBE internal instansi dan melapor pasif ke Kemendagri tanpa syarat aplikasi sejenis sudah beroperasi sebelum Aplikasi Umum',
+            'B' => 'Sudah berjalan sebelum Aplikasi Umum ditetapkan, ada kajian biaya-manfaat, selaras proses bisnis, dan mendapat pertimbangan Menteri Kominfo plus clearance',
+            'C' => 'Wajib menghentikan seluruh aplikasi daerah dalam tiga puluh hari tanpa pengecualian karena Perpres 95/2018 melarang mutlak adanya aplikasi sejenis',
+            'D' => 'Cukup memperoleh persetujuan pagu anggaran Bappenas tanpa penyesuaian proses bisnis Aplikasi Umum maupun pertimbangan teknis Menteri Kominfo atau PANRB',
+            'E' => 'Boleh memakai aplikasi sejenis yang baru dibangun setelah Aplikasi Umum ditetapkan selama basis datanya direplikasi berkala ke Pusat Data Nasional',
         ],
         'correct_answer' => 'B',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi B):**
@@ -924,10 +924,10 @@ Pasal 37 ayat (1)–(3) **Perpres No. 95 Tahun 2018 tentang SPBE** mewajibkan se
 4. **Mendapatkan pertimbangan dari menteri yang menyelenggarakan urusan pemerintahan di bidang komunikasi dan informatika (Menteri Kominfo)** — yang dalam tata kelola belanja TIK modern dikawal pula lewat evaluasi/*clearance* SPBE bersama Kementerian PANRB, Kominfo, dan Bappenas.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Keputusan sepihak kepala dinas tidak dapat menggugurkan kewajiban peraturan presiden, dan memutus integrasi justru melanggar prinsip keterpaduan SPBE.
-- **Opsi C:** Penyamaran tampilan antarmuka tanpa penyesuaian proses bisnis, kajian biaya-manfaat, dan pertimbangan Menteri Kominfo tidak memenuhi satu pun syarat Pasal 37 ayat (3).
-- **Opsi D:** Pengadaan sistem elektronik pemerintah melalui kontrak vendor maupun SaaS tetap tunduk pada kebijakan arsitektur, keamanan, dan belanja Aplikasi SPBE.
-- **Opsi E:** Kewenangan pemberian pertimbangan teknis pengecualian aplikasi sejenis dalam Perpres 95/2018 berada di Menteri Kominfo (bukan BPK yang merupakan auditor eksternal negara).
+- **Opsi A:** Pelaporan pasif ke Kemendagri tanpa membuktikan operasional pra-penetapan, kajian biaya-manfaat, dan pertimbangan Menteri Kominfo tidak memenuhi satu pun syarat Pasal 37 ayat (3).
+- **Opsi C:** Perpres 95/2018 tidak melakukan pemutusan sepihak tanpa transisi; Pasal 37 ayat (2)–(3) secara eksplisit menyediakan jalur pengecualian bersyarat bagi aplikasi sejenis yang sudah eksis sebelumnya.
+- **Opsi D:** Persetujuan pagu di Bappenas tetap mensyaratkan keselarasan proses bisnis dan hasil *clearance* pertimbangan teknis lintas kementerian (Kominfo/PANRB), bukan menggugurkan syarat Pasal 37.
+- **Opsi E:** Aplikasi sejenis yang **baru dibangun setelah** Aplikasi Umum ditetapkan tidak memenuhi kriteria ayat (3) huruf a (*telah mengoperasikan sebelumnya*), meski ditempatkan di Pusat Data Nasional.
 
 **Poin Kunci Ujian:** Pengecualian *Aplikasi Sejenis* di Pasal 37 Perpres 95/2018 menuntut **sudah berjalan sebelum penetapan**, **kajian biaya-manfaat**, **penyelarasan proses bisnis**, dan **pertimbangan Menteri Kominfo** (+ *clearance* SPBE).',
         'source_ref' => 'Perpres No. 95 Tahun 2018 tentang SPBE (Pasal 35–38) & SEB Clearance SPBE',
@@ -937,11 +937,11 @@ Pasal 37 ayat (1)–(3) **Perpres No. 95 Tahun 2018 tentang SPBE** mewajibkan se
         'session_pack' => 'session_6',
         'stem' => 'Dalam merancang Aplikasi Khusus pengumpulan data survei sektoral pada instansi pusat sesuai kerangka integrasi Perpres 95 Tahun 2018 dan Arsitektur SPBE Nasional (Perpres 132 Tahun 2022), tim pengembang harus menghubungkan sistem baru tersebut dengan layanan autentikasi, kearsipan, serta pertukaran data antar-instansi secara terpadu. Manakah desain integrasi lintas domain SPBE yang paling tepat diterapkan?',
         'options' => [
-            'A' => 'Membangun modul kepegawaian, penganggaran, dan kearsipan sendiri di dalam Aplikasi Khusus agar instansi tidak bergantung pada Aplikasi Umum serta menghemat panggilan API',
-            'B' => 'Menghubungkan langsung port basis data PostgreSQL internal Aplikasi Khusus ke internet publik dengan alamat IP statis agar instansi mitra dapat menjalankan kueri SELECT jarak jauh',
-            'C' => 'Menyalin manual seluruh tabel basis data antar-kementerian setiap tengah malam melalui berkas CSV di email dinas guna menghindari penggunaan Penghubung Layanan Pemerintah',
-            'D' => 'Pakai Aplikasi Umum untuk fungsi generik, integrasikan data melalui API standar Penghubung Layanan pada Jaringan Intra Pemerintah, dan penuhi standar Keamanan SPBE',
-            'E' => 'Mendaftarkan aplikasi baru langsung sebagai Aplikasi Umum nasional tanpa perlu melalui tahapan registrasi Arsitektur SPBE maupun evaluasi keterpaduan proses bisnis instansi',
+            'A' => 'Membangun modul kepegawaian dan kearsipan mandiri di dalam Aplikasi Khusus agar instansi terbebas dari ketergantungan API lintas Aplikasi Umum nasional',
+            'B' => 'Menghubungkan langsung replikasi basis data PostgreSQL antar-kementerian lewat VPN terbuka tanpa melalui API Gateway maupun standar Penghubung Layanan',
+            'C' => 'Mengintegrasikan pertukaran data melalui transfer berkas terjadwal SFTP antar server kementerian tanpa registrasi katalog layanan di Jaringan Intra Pemerintah',
+            'D' => 'Pakai Aplikasi Umum untuk fungsi generik, integrasikan data via API standar Penghubung Layanan pada Jaringan Intra Pemerintah, dan penuhi Keamanan SPBE',
+            'E' => 'Mendaftarkan langsung aplikasi survei sektoral instansi sebagai Aplikasi Umum nasional tanpa kajian keterpaduan proses bisnis maupun persetujuan lintas K/L',
         ],
         'correct_answer' => 'D',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi D):**
@@ -951,9 +951,9 @@ Pasal 37 ayat (1)–(3) **Perpres No. 95 Tahun 2018 tentang SPBE** mewajibkan se
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Membangun ulang fitur yang sudah tersedia pada Aplikasi Umum menciptakan pemborosan anggaran dan aplikasi silo yang dilarang Perpres 95/2018.
-- **Opsi B:** Mengekspos port basis data produksi langsung ke internet publik melanggar keras tata kelola Keamanan SPBE dan membuka risiko kebocoran data masif.
-- **Opsi C:** Pengiriman berkas CSV lewat email bersifat manual, rawan kesalahan manusia, tidak real-time, dan tidak memenuhi prinsip interoperabilitas layanan SPBE.
-- **Opsi E:** Aplikasi Umum hanya ditetapkan untuk layanan lintas banyak instansi oleh pembina terkait, bukan ditetapkan sepihak dari aplikasi sektoral satu instansi tanpa registrasi arsitektur dan evaluasi SPBE.
+- **Opsi B:** Replikasi skema basis data internal langsung antar-instansi menciptakan ketergantungan kuat pada skema tabel (*tight coupling*) dan melangkahi Penghubung Layanan Pemerintah serta standar tata kelola pertukaran API SPBE.
+- **Opsi C:** Transfer file SFTP tanpa katalog layanan terstandar tidak menyediakan interoperabilitas API real-time terkelola di atas Jaringan Intra Pemerintah.
+- **Opsi E:** Aplikasi Umum hanya ditetapkan untuk layanan lintas banyak instansi oleh pembina terkait melalui evaluasi nasional, bukan ditetapkan sepihak dari aplikasi sektoral satu instansi.
 
 **Poin Kunci Ujian:** Prinsip arsitektur Aplikasi Khusus SPBE: **pakai ulang Aplikasi Umum**, bangun hanya fungsi spesifik, dan hubungkan pertukaran data melalui **Penghubung Layanan + Jaringan Intra Pemerintah**.',
         'source_ref' => 'Perpres No. 95 Tahun 2018 & Perpres No. 132 Tahun 2022 (Arsitektur SPBE Nasional)',
@@ -990,11 +990,11 @@ Berdasarkan kriteria sukses **WCAG 2.1 Level AA**:
         'session_pack' => 'session_6',
         'stem' => 'Pada halaman WebGIS statistik interaktif, penguji menemukan tiga hambatan aksesibilitas bagi pengguna tunanetra dan pengguna keyboard murni: (1) Tombol Terapkan Filter dibuat memakai elemen div dengan onclick dan tabindex=0 tanpa dukungan tombol Space/Enter; (2) Saat jendela dialog modal terbuka, fokus keyboard berputar terkunci tanpa bisa ditutup maupun keluar dengan tombol Escape atau Tab (keyboard trap); (3) Pembaruan jumlah desa hasil filter AJAX di layar tidak terdengar oleh screen reader. Perbaikan manakah yang paling tepat?',
         'options' => [
-            'A' => 'Ganti div menjadi button natif (Aturan Pertama ARIA), tangani Escape plus pemulihan fokus keluar modal, dan pasang aria-live polite pada status hasil pembaruan',
-            'B' => 'Pasang atribut aria-hidden true pada seluruh modal dan kotak hasil filter agar screen reader melewatinya, lalu setel tabindex bernilai seratus di elemen div filter',
-            'C' => 'Pertahankan div dengan role link saja tanpa handler tombol Spasi, alihkan fokus ke footer pasca-AJAX, dan matikan navigasi tombol Tab di seluruh halaman WebGIS',
-            'D' => 'Ubah seluruh teks jumlah hasil pembaruan AJAX menjadi gambar PNG beresolusi tinggi tanpa atribut alt agar pengguna cukup menggulir halaman dengan tombol panah',
-            'E' => 'Gunakan aria-live assertive sembari mematikan interaksi memakai pointer-events none saat dialog terbuka dan melarang penggunaan elemen button natif di dalam SPA',
+            'A' => 'Ganti div menjadi button natif (Aturan Pertama ARIA), tangani Escape plus pemulihan fokus keluar modal, dan pasang aria-live polite di status hasil',
+            'B' => 'Pertahankan div dengan role button dan tabindex=0 tanpa handler Spasi/Enter, pindahkan fokus ke body saat modal ditutup, lalu pakai aria-live assertive',
+            'C' => 'Gunakan elemen anchor tanpa atribut href untuk filter agar terbaca screen reader, kunci tabindex positif global di modal, dan pasang aria-hidden di status',
+            'D' => 'Pasang button natif untuk tombol filter, tahan fokus modal lewat focus trap tanpa handler Escape/tombol tutup, dan pakai atribut title untuk info hasil',
+            'E' => 'Tambahkan role presentation di elemen div filter agar skrip onclick terbaca keyboard, pindahkan fokus ke tag h1 di modal, dan setel aria-live bernilai off',
         ],
         'correct_answer' => 'A',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi A):**
@@ -1004,10 +1004,10 @@ Ketiga perbaikan tersebut tepat menjawab **WCAG 2.1 AA** dan praktik **WAI-ARIA*
 3. **SC 4.1.3 Status Messages:** Menambahkan `aria-live="polite"` pada area ringkasan status membuat *screen reader* mengumumkan jumlah hasil filter terbaru secara otomatis setelah selesai berbicara tanpa mencuri posisi fokus pengguna.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** `aria-hidden="true"` justru menyembunyikan konten penting dari *screen reader*, dan penggunaan `tabindex` positif (`100`) mengacaukan urutan navigasi alami DOM (*anti-pattern*).
-- **Opsi C:** Memberi `role="link"` pada tombol aksi menyalahi semantik, tetap tidak mendukung aktivasi spasi secara otomatis di `<div>`, dan menghapus navigasi `Tab` melanggar **SC 2.1.1 Keyboard**.
-- **Opsi D:** Mengubah teks dinamis menjadi gambar tanpa `alt` justru menciptakan pelanggaran baru pada prinsip *Perceivable* (**SC 1.1.1 Non-text Content**).
-- **Opsi E:** `aria-live="assertive"` memotong pembacaan *screen reader* secara agresif (hanya untuk peringatan kritis mendesak), dan melarang elemen `<button>` natif bertentangan langsung dengan Aturan Pertama ARIA.
+- **Opsi B:** Memberi `role="button"` pada `<div>` tidak otomatis mengaktifkan tombol `Enter`/`Space` (harus memakai `<button>` natif), memindah fokus ke `<body>` menghilangkan posisi konteks pengguna saat menutup modal, dan `aria-live="assertive"` memotong pembacaan aktif secara agresif.
+- **Opsi C:** Elemen `<a>` tanpa `href` tidak termasuk elemen interaktif yang bisa difokuskan via keyboard, `tabindex` positif mengacaukan urutan fokus DOM, dan `aria-hidden` justru membungkam pengumuman pembaruan hasil filter bagi *screen reader*.
+- **Opsi D:** Mengunci fokus modal tanpa mekanisme keluar `Escape` atau tombol tutup keyboard-accessible justru mempertahankan *keyboard trap*, dan atribut `title` tidak dibacakan otomatis sebagai pembaruan status dinamis AJAX.
+- **Opsi E:** `role="presentation"` justru menghapus semantik elemen dari pohon aksesibilitas, menggeser fokus ke `<h1>` di dalam modal tanpa mekanisme keluar tetap memicu jebakan keyboard, dan `aria-live="off"` menonaktifkan pengumuman dinamis.
 
 **Poin Kunci Ujian:** Terapkan **Aturan Pertama ARIA** (utamakan HTML natif seperti `<button>`), hindari **Keyboard Trap** (`Escape` + manajemen fokus), dan pakai `aria-live="polite"` untuk pesan status dinamis.',
         'source_ref' => 'W3C WAI-ARIA Authoring Practices & WCAG 2.1 (SC 2.1.2, 4.1.3)',
@@ -1017,11 +1017,11 @@ Ketiga perbaikan tersebut tepat menjawab **WCAG 2.1 AA** dan praktik **WAI-ARIA*
         'session_pack' => 'session_6',
         'stem' => 'Sebuah pemerintah provinsi bersama BPS daerah membangun katalog WebGIS indikator kemiskinan dan sebaran sekolah hingga level desa untuk dipublikasikan pada Portal Satu Data Indonesia sesuai Peraturan Presiden Nomor 39 Tahun 2019. Agar data geospasial dan data statistik dalam katalog tersebut memenuhi seluruh prinsip Satu Data Indonesia dan pembagian kewenangannya sah menurut regulasi, tata kelola kolaborasi manakah yang paling akurat?',
         'options' => [
-            'A' => 'BPS bertugas sebagai Pembina Data Geospasial nasional untuk menetapkan proyeksi peta dasar, sedangkan BIG menetapkan Standar Data Statistik indikator kemiskinan',
-            'B' => 'Produsen Data mempublikasikan peta dan tabel langsung ke Portal Satu Data tanpa pemeriksaan Walidata selama berkas diunggah dalam format dokumen PDF interaktif',
-            'C' => 'Kode wilayah desa ditulis memakai teks bebas sesuai ejaan lokal tiap kecamatan tanpa mengacu Kode Referensi nasional agar nama wilayah lebih akrab bagi masyarakat',
-            'D' => 'Walidata bertugas memproduksi survei lapangan primer sementara Forum Satu Data menggantikan peran API layanan interoperabilitas di tingkat peladen data daerah',
-            'E' => 'Standar Statistik mengacu BPS dan Geospasial mengacu BIG, dilengkapi Metadata diperiksa Walidata, memakai Kode Referensi baku, serta tayang lewat API interoperabel',
+            'A' => 'BPS bertindak sebagai Pembina Data Geospasial nasional penetap proyeksi peta batas desa, sedangkan BIG menetapkan Standar Data Statistik indikator sosial',
+            'B' => 'Produsen Data memeriksa mandiri kelengkapan Metadata lalu menayangkan langsung ke Portal Satu Data, sementara Forum Satu Data menghasilkan data survei',
+            'C' => 'Standar Data Geospasial ditetapkan Dinas Kominfo daerah selaku Walidata lokal, dan Kode Referensi desa boleh berbeda asal disertai kamus padanan tahunan',
+            'D' => 'Walidata mengumpulkan data survei lapangan primer menggantikan Produsen Data, sedangkan BPS dan BIG menyetujui pengadaan infrastruktur server portal daerah',
+            'E' => 'Standar Statistik mengacu BPS dan Geospasial mengacu BIG, dilengkapi Metadata diperiksa Walidata, memakai Kode Referensi baku, dan tayang via API terbuka',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
@@ -1032,9 +1032,9 @@ Mengacu pada **Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia**:
 
 **Mengapa Opsi Lain Salah:**
 - **Opsi A:** Menukar terbalik peran **BPS** (Pembina Data Statistik) dan **BIG** (Pembina Data Geospasial).
-- **Opsi B:** Tanpa pemeriksaan oleh Walidata, data tidak terjamin standar/metadatanya, dan PDF bukan format terbuka yang memenuhi prinsip interoperabilitas terstruktur mesin.
-- **Opsi C:** Penulisan nama wilayah teks bebas tanpa **Kode Referensi** menyebabkan kegagalan *join* data statistik dengan poligon spasial (kasus nama desa kembar antar kecamatan).
-- **Opsi D:** Pengumpulan data primer dilakukan oleh **Produsen Data**, bukan Walidata; dan Forum Satu Data adalah wadah koordinasi kebijakan/daftar data, bukan komponen API server.
+- **Opsi B:** Pemeriksaan kepatuhan standar dan metadata sebelum penayangan merupakan kewenangan **Walidata**, bukan swa-verifikasi Produsen Data tanpa kontrol; dan Forum Satu Data adalah wadah koordinasi kebijakan/daftar data, bukan pengumpul data survei.
+- **Opsi C:** Standar Data Geospasial ditetapkan secara nasional oleh **BIG** selaku Pembina Data (bukan oleh Walidata daerah), dan prinsip Kode Referensi menuntut satu kode wilayah baku bersama, bukan kode berbeda per instansi.
+- **Opsi D:** Pengumpulan data primer merupakan tugas **Produsen Data**, bukan Walidata; sementara BPS dan BIG menetapkan standar/pembinaan substansi data, bukan persetujuan teknis pengadaan server instansi daerah.
 
 **Poin Kunci Ujian:** Ingat 4 Prinsip SDI (**Standar Data, Metadata, Interoperabilitas, Kode Referensi/Data Induk**) serta peran **BPS = Pembina Statistik**, **BIG = Pembina Geospasial**, **Walidata = pemeriksa & penyebarluas**.',
         'source_ref' => 'Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia',
@@ -1044,11 +1044,11 @@ Mengacu pada **Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia**:
         'session_pack' => 'session_6',
         'stem' => 'Saat memadukan peta batas administrasi desa hasil digitasi lama dari instansi daerah dengan data hasil pendataan statistik BPS pada aplikasi WebGIS, sistem mendeteksi banyak poligon desa saling tumpang tindih (overlap), terdapat celah sempit tak bertuan (gap/sliver) di perbatasan, dan penamaan desa di dua dokumen berbeda ejaan akibat pemekaran wilayah tanpa kode induk. Langkah perbaikan terpadu berbasis topologi SIG dan prinsip Satu Data yang paling tepat adalah...',
         'options' => [
-            'A' => 'Mengabaikan celah dan tumpang tindih dengan menebalkan garis tepi poligon pada CSS peta agar anomali batas tidak tampak oleh mata pengguna portal web',
-            'B' => 'Mengubah seluruh poligon batas desa menjadi titik koordinat acak di luar wilayah kecamatan lalu menghapus tahun berlaku batas wilayah dari berkas metadata',
-            'C' => 'Validasi topologi must not overlap dan must not have gaps, seragamkan Kode Referensi wilayah baku, serta catat riwayat pemekaran di Metadata Geospasial',
-            'D' => 'Mengonversi peta batas desa vektor menjadi gambar JPEG 300x300 piksel lalu menyematkannya sebagai latar belakang statis tanpa atribut kode desa sama sekali',
-            'E' => 'Membiarkan kedua versi batas wilayah aktif bersamaan pada satu kode ID agar tiap titik fasilitas survei tercatat masuk ke dalam dua desa tetangga sekaligus',
+            'A' => 'Jalankan penyederhanaan geometri Douglas-Peucker bertoleransi besar di peta web, lalu gabungkan data memakai pencocokan string nama desa fuzzy',
+            'B' => 'Gunakan operasi geoprocessing Union untuk menumpuk kedua versi peta dalam satu layer gabungan, lalu terbitkan nomor urut lokal per kabupaten',
+            'C' => 'Tegakkan aturan planar bebas tumpang tindih dan celah pada geometri, pakai kode wilayah baku nasional, dan rekam jejak pemekaran pada silsilah',
+            'D' => 'Proyeksikan ke EPSG:3857 lalu simpan batas desa sebagai ubin raster WMTS prarender statis agar celah dan tumpang tindih tidak terbaca klien',
+            'E' => 'Terapkan aturan Must Be Covered By Feature Class saja sambil menyamakan nama desa kapital tanpa kode induk, lalu hapus peta tahun sebelumnya',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
@@ -1057,10 +1057,10 @@ Dalam pemodelan batas administratif pada SIG statistik:
 2. **Kode Referensi & Metadata (Perpres 39/2019):** Penyeragaman memakai **Kode Referensi Wilayah** resmi (kode wilayah Kemendagri/BPS) mencegah ketidaksinkronan ejaan nama desa, sedangkan riwayat pemekaran wilayah dicatat dalam **Metadata Geospasial** (elemen *lineage*/silsilah dan periode berlaku peta).
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Menyamarkan garis tebal secara visual tidak memperbaiki kesalahan perhitungan agregasi spasial maupun tumpang tindih data di basis data.
-- **Opsi B:** Menghilangkan poligon batas dan menghapus tahun berlaku peta menghancurkan kegunaan peta tematik maupun ketertelusuran historis sensus.
-- **Opsi D:** Rasterisasi JPEG resolusi rendah memusnahkan seluruh kemampuan kueri spasial, klik wilayah, dan analisis geografis.
-- **Opsi E:** Pendaftaran ganda pada satu titik fasilitas merusak akurasi statistik jumlah sarana prasarana per desa.
+- **Opsi A:** Penyederhanaan (*simplification*) Douglas-Peucker yang tidak menjaga batas bersama justru memperparah munculnya celah dan tumpang tindih antar-poligon bertetangga, dan pencocokan string *fuzzy* gagal membedakan nama desa kembar antar-kecamatan.
+- **Opsi B:** Operasi `Union` mempertahankan irisan tumpang tindih sebagai pecahan poligon baru yang berpotensi menggandakan agregasi penduduk, dan penomoran lokal melanggar prinsip Kode Referensi nasional.
+- **Opsi D:** Mengubah peta cacat ke ubin raster `WMTS` pada `EPSG:3857` hanya menutupi cacat geometri secara visual sambil merusak integritas analitik vektor dan silsilah metadata.
+- **Opsi E:** Aturan `Must Be Covered By Feature Class` hanya mengecek cakupan terhadap layer induk (bukan mencegah *overlap/gap* antar-desa sesaudara), nama kapital tidak mengatasi perbedaan ejaan, dan penghapusan arsip historis merusak ketertelusuran sensus.
 
 **Poin Kunci Ujian:** Pembersihan poligon batas wilayah wajib menegakkan aturan topologi **Must Not Overlap** & **Must Not Have Gaps**, ditambah **Kode Referensi baku** dan **Metadata lineage**.',
         'source_ref' => 'Modul Pengolahan Data Spasial BPS & Perpres 39/2019 (Satu Data Indonesia)',
@@ -1147,11 +1147,11 @@ Dalam **ISO/IEC 25010**, karakteristik **Maintainability** memiliki lima sub-kar
         'session_pack' => 'session_6',
         'stem' => 'Sebuah unit TI instansi beranggotakan hanya 5 pengembang diminta membangun sistem administrasi kepegawaian dan pelaporan kinerja baru untuk melayani sepuluh ribu pegawai dengan batas domain bisnis yang masih sering berubah. Seorang konsultan menyarankan langsung memecah sistem menjadi 14 layanan mikro (microservices) terpisah sejak hari pertama lengkap dengan broker pesan terdistribusi, service mesh, dan 14 basis data terpisah. Evaluasi arsitektural manakah yang paling kritis dan tepat untuk proyek ini?',
         'options' => [
-            'A' => 'Saran 14 layanan mikro wajib diikuti sejak hari pertama karena tim lima orang akan langsung menuai efisiensi operasional dan kemudahan debugging melebihi monolit',
-            'B' => 'Arsitektur layanan mikro meniadakan kebutuhan pengujian kontrak, log terpusat, maupun transaksi konsisten karena komunikasi antarkontainer selalu bebas latensi',
+            'A' => 'Pecah menjadi 14 layanan mikro sejak hari pertama agar tim lima orang memperoleh isolasi deploy penuh tanpa menanggung beban observabilitas lintas node',
+            'B' => 'Terapkan arsitektur 14 layanan mikro dengan satu basis data bersama (shared database) agar transaksi ACID tetap berjalan instan tanpa pola kompensasi',
             'C' => 'Memaksa 14 layanan mikro pada tim kecil berisiko menjadi distributed monolith berbeban operasional tinggi; mulai dengan Monolit Modular lalu pecah bertahap',
-            'D' => 'Monolit Modular identik dengan kode spageti tanpa pemisahan modul sehingga mustahil diekstrak menjadi layanan terpisah kelak meski batas domain sudah stabil',
-            'E' => 'Bangun satu monolit tanpa batas modul apa pun sambil memisahkan keempat belas tabelnya ke empat belas server fisik berbeda lewat kueri SQL lintas server',
+            'D' => 'Bangun Monolit Modular dengan mengizinkan setiap modul menjalankan kueri JOIN langsung lintas tabel internal modul lain agar tidak perlu kontrak antar modul',
+            'E' => 'Gunakan 14 layanan mikro berantai HTTP sinkron pada tiap transaksi bisnis agar konsistensi data lintas database terjamin layaknya satu transaksi ACID lokal',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
@@ -1160,10 +1160,10 @@ Berdasarkan prinsip *MonolithFirst* (Martin Fowler) dan *Fundamentals of Softwar
 - **Monolit Modular (*Modular Monolith*):** Membagi kode dalam satu unit deployment menjadi modul-modul terisolasi berbatas antarmuka jelas (tanpa saling menembus tabel internal modul lain) memberi kecepatan iterasi tinggi, transaksi ACID tunggal, dan memudahkan pemisahan layanan secara selektif kelak saat kebutuhan skala organisasi atau beban spesifik muncul.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Layanan mikro justru memperberat kompleksitas operasional dan *distributed tracing/debugging*, sehingga kontra-produktif bagi tim beranggotakan 5 orang.
-- **Opsi B:** Layanan mikro justru melipatgandakan tuntutan otomatisasi uji kontrak, log terpusat (*distributed tracing*), dan ketahanan jaringan karena panggilan lokal memori berubah menjadi panggilan RPC/HTTP yang rawan gagal.
-- **Opsi D:** Monolit *Modular* berbeda secara fundamental dari *Big Ball of Mud* (kode spageti); batas modul internal yang disiplin memudahkan ekstraksi ke microservice di kemudian hari.
-- **Opsi E:** Memecah 14 tabel di server terpisah untuk diakses lewat kueri lintas server menggabungkan sisi terburuk monolit dengan latensi dan kegagalan koneksi jarak jauh.
+- **Opsi A:** Layanan mikro justru memperbesar tuntutan observabilitas terdistribusi (*distributed tracing*, agregasi log, metrik antar-layanan) dan kompleksitas operasional di luar kapasitas efektif tim lima orang.
+- **Opsi B:** Pola *shared database* di antara 14 layanan mikro merupakan anti-pattern klasik yang merusak otonomi layanan, memicu konflik skema bersama, dan tetap membentuk *distributed monolith*.
+- **Opsi D:** Mengizinkan kueri JOIN langsung menembus tabel internal modul lain menghancurkan enkapsulasi batas modul (*bounded context*), sehingga menyulitkan pemisahan layanan di kemudian hari.
+- **Opsi E:** Rantai panggilan HTTP sinkron lintas banyak microservice tidak memberikan jaminan atomisitas ACID tunggal; kegagalan di tengah rantai justru memperbesar risiko ketidakkonsistenan parsial dan *cascading failure*.
 
 **Poin Kunci Ujian:** Untuk tim kecil dan domain belum matang, hindari *premature microservices* (*distributed monolith*); mulai dengan **Monolit Modular** lalu pecah hanya pada modul yang terbukti butuh skalabilitas atau otonomi terpisah.',
         'source_ref' => 'Building Microservices (Sam Newman) & MonolithFirst (Martin Fowler)',
@@ -1173,11 +1173,11 @@ Berdasarkan prinsip *MonolithFirst* (Martin Fowler) dan *Fundamentals of Softwar
         'session_pack' => 'session_6',
         'stem' => 'Pada ekosistem layanan mikro portal statistik, layanan GeospatialQueryService tiba-tiba mengalami kemacetan kueri spasial berat hingga waktu responsnya melonjak menjadi 30 detik. Dampaknya, seluruh thread pekerja pada API Gateway dan LayananDasbor habis tersumbat menunggu respons dari layanan spasial tersebut, mengakibatkan halaman autentikasi dan unduhan berita yang tidak membutuhkan peta ikut lumpuh total (cascading failure). Pola ketahanan (resilience pattern) apakah yang paling tepat diterapkan pada titik pemanggil serta perbedaannya dengan Rate Limiting?',
         'options' => [
-            'A' => 'Sticky Session di Load Balancer agar pengguna menunggu 30 detik di server yang sama, sedangkan Rate Limiting memutus otomatis panggilan ke basis data saat macet',
-            'B' => 'Two-Phase Commit (2PC) pada API Gateway agar halaman berita menunggu kueri spasial selesai, sedangkan Rate Limiting memperbesar batas timeout soket jaringan',
-            'C' => 'Write-Behind Cache di browser agar peta dirender ulang berkala di server, sedangkan Rate Limiting melacak perubahan skema API antar versi layanan mikro',
-            'D' => 'Database Sharding acak pada tabel berita agar ikut terkunci bersama tabel spasial, sedangkan Rate Limiting menggandakan retry otomatis tanpa jeda ke hilir',
-            'E' => 'Circuit Breaker (Closed, Open, Half-Open) dengan timeout dan fallback agar fail-fast, sedangkan Rate Limiting (mis. Token Bucket) membatasi laju request masuk',
+            'A' => 'Terapkan Sticky Session di Load Balancer untuk menjaga sesi peta di satu node, sedangkan Rate Limiting memutus cepat panggilan ke hilir saat macet',
+            'B' => 'Terapkan Retry otomatis tiga kali berturut-turut tanpa jeda backoff di API Gateway, sedangkan Rate Limiting memperpanjang timeout soket jadi 60 detik',
+            'C' => 'Terapkan Write-Behind Cache di API Gateway untuk menunda pembacaan kueri spasial, sedangkan Rate Limiting mengatur penemuan alamat layanan dinamis',
+            'D' => 'Terapkan Dead Letter Queue pada layanan login dan berita agar menunggu selesainya kueri peta, sedangkan Rate Limiting menyeimbangkan beban CPU replika',
+            'E' => 'Circuit Breaker (Closed, Open, Half-Open) dengan timeout dan fallback agar fail-fast, sedangkan Rate Limiting (mis. Token Bucket) membatasi laju request',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
@@ -1185,10 +1185,10 @@ Berdasarkan prinsip *MonolithFirst* (Martin Fowler) dan *Fundamentals of Softwar
 2. **Rate Limiting (mis. algoritma *Token Bucket* / *Sliding Window*):** Bekerja di gerbang API untuk membatasi laju maksimum request per klien/IP per detik (`429 Too Many Requests`) agar layanan tidak kebanjiran trafik dari hulu.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** *Sticky Session* mengarahkan pengguna ke node yang sama berdasarkan sesi (bahkan memperburuk penumpukan beban jika node tersebut macet), dan fungsi pemutusan otomatis saat layanan hilir gagal adalah milik *Circuit Breaker*, bukan *Rate Limiting*.
-- **Opsi B:** Memaksa layanan berita menunggu kueri spasial dan menghilangkan *timeout* justru mempercepat kejatuhan seluruh sistem (*thread pool exhaustion*).
-- **Opsi C:** *Rate Limiting* mengatur kuota laju permintaan, bukan *API schema versioning/evolution*.
-- **Opsi D:** Melakukan *retry* membabi buta tanpa jeda (*exponential backoff + jitter*) dan tanpa *Circuit Breaker* terhadap layanan yang sudah macet akan menimbulkan *retry storm* yang semakin melumpuhkan sistem.
+- **Opsi A:** *Sticky Session* hanya mengikat klien ke satu node (bahkan memperburuk penumpukan bila node tersebut macet), dan pemutusan cepat saat hilir gagal adalah tugas **Circuit Breaker**, bukan *Rate Limiting*.
+- **Opsi B:** Melakukan *retry* cepat tanpa *exponential backoff + jitter* terhadap layanan yang sedang macet menciptakan *retry storm* yang memperparah kelumpuhan, sementara memperpanjang *timeout* ke 60 detik justru menguras *thread pool* lebih lama.
+- **Opsi C:** *Write-Behind* adalah strategi penulisan asinkron ke basis data (bukan solusi kueri baca spasial lambat), dan penemuan alamat dinamis merupakan peran *Service Discovery*, bukan *Rate Limiting*.
+- **Opsi D:** *Dead Letter Queue* menampung pesan antrean yang gagal diproses (bukan menahan login/berita), dan penyeimbangan beban CPU antar replika adalah tugas *Load Balancer*, bukan *Rate Limiting*.
 
 **Poin Kunci Ujian:** **Circuit Breaker** (`Closed/Open/Half-Open`) mencegah *cascading failure* dengan *fail-fast* saat hilir macet; **Rate Limiting** membatasi laju request masuk untuk melindungi kapasitas layanan.',
         'source_ref' => 'Release It! (Michael Nygard) & Microservices Patterns (Chris Richardson)',
@@ -1199,20 +1199,20 @@ Berdasarkan prinsip *MonolithFirst* (Martin Fowler) dan *Fundamentals of Softwar
         'stem' => 'Pada arsitektur layanan mikro dengan pola Database-per-Service, proses persetujuan usulan publikasi melibatkan tiga layanan terpisah secara berurutan: LayananUsulan mengubah status menjadi Disetujui, LayananKuota memotong jatah slot terbitan, dan LayananArsip mencatat dokumen final. Suatu saat LayananKuota gagal memotong kuota setelah LayananUsulan telanjur melakukan commit ke basis datanya sendiri, sementara Two-Phase Commit (2PC) dilarang karena mengunci sumber daya terlalu lama. Mekanisme apakah yang menjaga konsistensi data lintas layanan?',
         'options' => [
             'A' => 'Saga Pattern dengan transaksi lokal tiap layanan plus compensating transaction untuk membatalkan LayananUsulan saat langkah berikut gagal serta Transactional Outbox',
-            'B' => 'Menonaktifkan mekanisme rollback lalu membiarkan status Disetujui tersimpan sementara kuota tak terpotong hingga dilakukan pengeditan manual ke database produksi',
-            'C' => 'Menggabungkan ketiga basis data layanan mikro ke satu kueri JOIN lintas jaringan dengan isolasi SERIALIZABLE global di antara ketiga mesin PostgreSQL berbeda lokasi',
-            'D' => 'Mengandalkan cache browser localStorage pengguna untuk menahan status transaksi kedua layanan selama tiga puluh menit sebelum dikirim ulang oleh perangkat klien',
-            'E' => 'Mengubah komunikasi seluruh layanan menjadi panggilan HTTP GET tanpa validasi respons agar alur persetujuan tidak berhenti saat layanan kuota mengalami gangguan',
+            'B' => 'Terapkan Write-Through Cache terpusat di Redis sebagai koordinator transaksi ACID agar ketiga basis data mikro otomatis rollback serentak layaknya satu tabel',
+            'C' => 'Gunakan kueri JOIN lintas jaringan dengan isolasi SERIALIZABLE di antara ketiga basis data layanan mikro agar seluruh langkah berjalan atomik tanpa kompensasi',
+            'D' => 'Terapkan Event Sourcing murni tanpa transaksi kompensasi dengan memutar ulang event persetujuan berulang pada LayananKuota meski jatah kuota habis permanen',
+            'E' => 'Andalkan protokol Best-Effort Dual-Write di mana LayananUsulan mengirim pesan ke broker sebelum commit lokal agar pesan tidak hilang bila transaksi gagal',
         ],
         'correct_answer' => 'A',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi A):**
 Dalam arsitektur *Database-per-Service*, **Saga Pattern** (baik berbasis *Choreography* lewat event maupun *Orchestration* lewat koordinator terpusat) menggantikan transaksi terdistribusi 2PC yang memblokir (*blocking*). Setiap langkah adalah **transaksi lokal** di basis data masing-masing layanan. Jika langkah ke-2 (`LayananKuota`) gagal, Saga menjalankan **compensating transaction** mundur (misalnya memicu perintah `BatalkanPersetujuanUsulan` pada `LayananUsulan`) guna memulihkan konsistensi akhir (*eventual consistency*). Agar penulisan status lokal dan pengiriman pesan ke broker tidak terputus saat sistem mati mendadak (*dual-write problem*), digunakan **Transactional Outbox Pattern**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi B:** Membiarkan data tidak konsisten (*dirty/corrupt business state*) merusak integritas bisnis aplikasi resmi.
+- **Opsi B:** Redis bukanlah koordinator transaksi ACID terdistribusi lintas tiga basis data relasional terpisah; *Write-Through* tidak mengoordinasikan *rollback* otomatis pada layanan independen lain.
 - **Opsi C:** Kueri JOIN dan kunci `SERIALIZABLE` lintas tiga basis data terpisah pada dasarnya menghidupkan kembali penguncian global ala 2PC dan menghancurkan otonomi *Database-per-Service*.
-- **Opsi D:** Keadaan transaksi bisnis kritis antar-layanan tidak boleh dititipkan pada `localStorage` sisi klien yang mudah dimanipulasi atau ditutup oleh pengguna.
-- **Opsi E:** Mengabaikan status kegagalan dan memakai `GET` untuk mengubah state memperparah ketidakkonsistenan data serta melanggar semantik HTTP.
+- **Opsi D:** Memutar ulang (*retry*) kejadian bisnis yang memang gagal secara semantik (kuota habis permanen) tanpa transaksi kompensasi tetap membiarkan `LayananUsulan` dalam status `Disetujui` yang tidak konsisten.
+- **Opsi E:** Mengirim pesan ke broker *sebelum* `commit` lokal menimbulkan risiko *phantom event* (*LayananKuota* dan *LayananArsip* memproses persetujuan padahal transaksi lokal `LayananUsulan` akhirnya *rollback*).
 
 **Poin Kunci Ujian:** Transaksi lintas microservice tanpa 2PC dikelola dengan **Saga Pattern** (**transaksi lokal + transaksi kompensasi**) dan keandalan event dijaga dengan **Transactional Outbox**.',
         'source_ref' => 'Microservices Patterns (Chris Richardson) — Saga & Transactional Outbox',
@@ -1278,25 +1278,25 @@ Lampiran **PermenPANRB No. 32 Tahun 2020** membedakan secara tegas tingkat kompl
         'session_pack' => 'session_6',
         'stem' => 'BPS akan meluncurkan portal WebGIS publik Peta Kesejahteraan Nusantara yang menampilkan 83.000 poligon desa interaktif, foto dokumentasi lapangan beresolusi tinggi, grafik ringkasan, serta fitur perhitungan luas kawasan terpilih secara real-time di sisi server. Agar portal berkinerja cepat di ponsel, presisi secara geodetik, efisien secara multimedia, serta patuh WCAG 2.1 Level AA, kombinasi keputusan teknis lintas domain manakah yang paling tepat?',
         'options' => [
-            'A' => 'Kirim satu berkas GeoJSON penuh 83.000 poligon (250 MB) saat buka halaman, pajang JPEG 12 MP tanpa srcset, hitung luas via EPSG:3857, dan pakai kontras 3:1',
-            'B' => 'Ubah peta menjadi satu gambar PNG statis tanpa interaksi klik, matikan navigasi Tab, simpan raster sebagai BMP mentah, dan susun SQL filter dengan sambung string',
+            'A' => 'Sajikan 83.000 poligon lewat satu berkas TopoJSON penuh dengan ikon JPEG progresif, hitung luas seluruh Indonesia via EPSG:3857, dan kontras teks 3,0:1',
+            'B' => 'Sajikan peta lewat WMS raster statis tanpa atribut klik desa, gunakan PNG-24 tanpa srcset untuk foto drone, hitung luas di satu UTM 48S, dan div role button',
             'C' => 'Sajikan Vector Tiles (MVT/PBF) dan ikon SVG, foto AVIF/WebP ber-srcset dengan dimensi eksplisit, hitung luas geodesik PostGIS, dan tabel WCAG kontras >= 4,5:1',
-            'D' => 'Paksa unduh Shapefile 500 MB ke IndexedDB saat layar pembuka, putar video tutorial 600-frame GOP bersuara otomatis, dan pakai div onclick tanpa dukungan keyboard',
-            'E' => 'Buka GeoServer WFS-T anonim untuk sunting batas desa publik, pasang cookie sesi tanpa HttpOnly dan SameSite, serta matikan cache CDN pada aset ubin peta statis',
+            'D' => 'Muat 83.000 poligon sekaligus via WFS GeoJSON tanpa paginasi, kirim foto drone lewat SVG tersemat, hitung luas pada EPSG:4326, dan kontras non-teks 2,0:1',
+            'E' => 'Terapkan GeoServer WCS untuk menyajikan batas poligon desa interaktif, pakai GIF berpalet untuk foto lapangan resolusi tinggi, dan pasang loading lazy di hero',
         ],
         'correct_answer' => 'C',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi C):**
 Kombinasi pada opsi C mengintegrasikan empat praktik terbaik lintas domain secara presisi:
-1. **WebGIS & Performa:** 83.000 poligon tidak layak dikirim sekaligus sebagai GeoJSON masif ke DOM browser; **Vector Tiles (`MVT/PBF`)** hanya memuat ubin sesuai area pandang (*viewport*) dan menyederhanakan geometri per *zoom level*, sedangkan **SVG** menjaga ikon peta tajam pada segala skala.
+1. **WebGIS & Performa:** 83.000 poligon tidak layak dikirim sekaligus ke DOM browser; **Vector Tiles (`MVT/PBF`)** hanya memuat ubin sesuai area pandang (*viewport*) dan menyederhanakan geometri per *zoom level*, sedangkan **SVG** menjaga ikon peta tajam pada segala skala.
 2. **SIG Geodetik:** Perhitungan luas di **PostGIS (`ST_Area(geom::geography)` geodesik pada ellipsoid WGS 84)** atau proyeksi **Equal-Area** menjaga akurasi matematis lintas 9 zona UTM Indonesia tanpa distorsi Web Mercator (`EPSG:3857`).
 3. **Multimedia & Core Web Vitals:** **AVIF/WebP** + `srcset` + dimensi eksplisit menekan payload seluler sekaligus mencegah pergeseran tata letak (**CLS**).
 4. **WCAG 2.1 AA:** Tabel data terstruktur mendampingi peta visual bagi pembaca layar dengan rasio kontras teks normal minimal **4,5:1**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** GeoJSON 250 MB dan JPEG 12 MP akan membekukan browser ponsel, `EPSG:3857` mendistorsi luas, dan teks normal `3:1` gagal WCAG 2.1 AA (`4,5:1`).
-- **Opsi B:** Menghilangkan interaktivitas, aksesibilitas keyboard, memakai BMP raksasa, serta membuka celah *SQL Injection* melalui penggabungan string.
-- **Opsi D:** Mengunduh 500 MB paksa dan autoplay bersuara melanggar UX/WCAG (*SC 1.4.2 Audio Control*), serta `<div onclick>` melanggar aksesibilitas keyboard.
-- **Opsi E:** Membuka `WFS-T` tulis bebas ke anonim dan meniadakan `HttpOnly` merupakan bencana integritas data dan keamanan web.
+- **Opsi A:** Mengirim satu berkas TopoJSON untuk 83.000 desa masih membebani pemuatan awal klien, ikon lebih tepat vektor SVG (bukan JPEG progresif), `EPSG:3857` mendistorsi luas, dan teks normal `3,0:1` gagal mencapai ambang WCAG AA (`4,5:1`).
+- **Opsi B:** WMS raster statis tanpa *GetFeatureInfo*/klaster klik tidak interaktif di level desa, PNG-24 tanpa `srcset` boros bagi foto drone seluler, satu zona UTM 48S mendistorsi Indonesia timur, dan `<div role="button">` melanggar Aturan Pertama ARIA.
+- **Opsi D:** WFS GeoJSON tanpa batas fitur akan membekukan browser, foto fotografi tidak cocok dibungkus sebagai vektor SVG, `EPSG:4326` memakai satuan derajat (bukan meter persegi), dan UI non-teks wajib minimal `3,0:1`.
+- **Opsi E:** *WCS* melayani data *coverage* raster kontinu (bukan poligon batas desa interaktif), GIF terbatas 256 warna untuk foto resolusi tinggi, dan memasang `loading="lazy"` pada gambar *hero above-the-fold* justru memperburuk metrik **LCP**.
 
 **Poin Kunci Ujian:** Portal WebGIS skala nasional butuh **Vector Tiles + PostGIS Geography/Equal-Area + AVIF/WebP responsif + WCAG AA (tabel alternatif & kontras >= 4,5:1)**.',
         'source_ref' => 'QGIS / PostGIS Geography Docs, MapLibre Vector Tiles, Web.dev & W3C WCAG 2.1',
@@ -1306,11 +1306,11 @@ Kombinasi pada opsi C mengintegrasikan empat praktik terbaik lintas domain secar
         'session_pack' => 'session_6',
         'stem' => 'Sebuah Aplikasi Khusus SPBE menghadapi kegagalan quality dan security gate di pipeline CI/CD sebelum rilis produksi: (1) pemindai menemukan pustaka pihak ketiga memiliki celah RCE kritis dan modul pengolah filter memanggil unserialize() atas payload pengguna; (2) cakupan pengujian cabang pada modul kalkulasi indikator baru mencapai 45 persen tanpa uji regresi API otomatis; (3) kebijakan layanan menuntut rilis tanpa downtime dan kemampuan kembali instan bila muncul gangguan setelah switchover. Paket tindakan lintas domain manakah yang paling komprehensif?',
         'options' => [
-            'A' => 'Menonaktifkan tahap pengujian keamanan dan coverage di berkas konfigurasi CI/CD agar pipeline berstatus hijau, lalu merilis kode langsung memakai strategi Recreate Deployment pada jam kerja',
-            'B' => 'Perbarui dependensi via SCA/patch dan ganti unserialize() ke JSON, susun tes otomatis meliputi seluruh jalur bebas V(G) beserta regresi API, serta terapkan rilis Blue-Green Deployment',
-            'C' => 'Membiarkan dependensi rentan tetap terpasang selama firewall jaringan aktif, mengganti unserialize() menjadi pengkodean Base64 dua kali, dan memakai strategi Rolling Update tanpa menguji jalur percabangan kode',
-            'D' => 'Mengandalkan pengujian manual Alpha oleh satu pengembang tanpa mengotomatiskan uji regresi API, memindahkan seluruh logika ke prosedur tersimpan database, lalu meminta pengguna mengosongkan cache saat terjadi galat',
-            'E' => 'Menghapus fitur filter pengguna seluruhnya tanpa memperbarui pustaka rentan, membatasi pengujian hanya pada Black-Box UI di hari peluncuran, dan mematikan seluruh server selama tiga jam untuk rilis manual',
+            'A' => 'Ganti unserialize() ke Base64 bertanda tangan HMAC tanpa menghentikan deserialisasi objek PHP, uji cabang 45 persen manual, dan rilis via Recreate Deployment',
+            'B' => 'Perbarui dependensi via SCA/patch dan ganti unserialize() ke JSON, susun tes otomatis mencakup jalur V(G) plus regresi API, serta rilis via Blue-Green Deployment',
+            'C' => 'Tambal dependensi lewat SCA dan bungkus unserialize() dalam try-catch sambil mempertahankan objek PHP, uji unit tanpa jalur V(G), dan rilis via Rolling Update',
+            'D' => 'Pindahkan seluruh filter pengguna ke encrypted session cookie tanpa membarui pustaka rentan RCE, jalankan uji regresi UI saja, dan rilis via Shadow Traffic',
+            'E' => 'Jalankan pemindaian SAST tanpa SCA pustaka pihak ketiga, ganti unserialize() ke parser XML eksternal, uji statement 50 persen saja, dan rilis via Canary',
         ],
         'correct_answer' => 'B',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi B):**
@@ -1320,10 +1320,10 @@ Penanganan menyeluruh pada skenario DevSecOps Aplikasi Khusus SPBE meliputi:
 3. **Rilis Operasional:** Menerapkan **Blue-Green Deployment** agar peralihan trafik berlangsung *zero-downtime* dengan kemampuan *instant rollback* dalam hitungan detik bila terjadi insiden pasca-switchover.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** Membungkam gerbang keamanan CI/CD dan memakai *Recreate* (yang memutus layanan) melanggar aspek *Security* serta *Availability*.
-- **Opsi C:** *Firewall* tidak mencegah eksploitasi kerentanan logika aplikasi/RCE pada dependensi yang tetap terpapar di payload HTTP, Base64 bukan proteksi deserialisasi, dan *Rolling Update* tidak memberi *rollback* instan terisolasi.
-- **Opsi D:** Uji manual tidak menjamin konsistensi regresi cepat dan memindah logika ke *stored procedure* tidak menambal RCE pada pustaka aplikasi.
-- **Opsi E:** Pustaka berisiko RCE tetap harus ditambal lewat pembaruan dependensi, dan mematikan server 3 jam melanggar syarat *zero-downtime*.
+- **Opsi A:** Menandatangani payload objek tetap berisiko bila kunci HMAC bocor atau ada deserialisasi internal, uji manual cabang 45% belum memadai, dan *Recreate* menimbulkan *downtime*.
+- **Opsi C:** `try-catch` tidak mencegah `unserialize()` memicu metode `__wakeup()`/`__destruct()`, tidak menguji jalur bebas `V(G)` menyisakan cabang buta, dan *Rolling Update* tidak memberi *rollback* instan terisolasi seperti *Blue-Green*.
+- **Opsi D:** Memindahkan filter ke *encrypted cookie* tidak menambal kerentanan RCE pada pustaka pihak ketiga, dan *Shadow Traffic* hanya menyalin lalu lintas bayangan tanpa menggeser produksi.
+- **Opsi E:** *SAST* tanpa *SCA* melewatkan pustaka pihak ketiga yang rentan RCE, parser XML dengan entitas eksternal membuka celah *XXE*, dan *statement coverage* 50% lebih lemah dibanding pengujian jalur keputusan `V(G)`.
 
 **Poin Kunci Ujian:** Pipeline DevSecOps matang memadukan **SCA/remediasi deserialisasi** + **White-Box V(G)/Regression Automation** + **Blue-Green Deployment**.',
         'source_ref' => 'OWASP DevSecOps Guideline, ISO/IEC 25010 & Continuous Delivery',
@@ -1333,24 +1333,24 @@ Penanganan menyeluruh pada skenario DevSecOps Aplikasi Khusus SPBE meliputi:
         'session_pack' => 'session_6',
         'stem' => 'Anda bertugas sebagai Pranata Komputer Ahli Pertama merancang sistem pengumpulan data lapangan multimedia offline-first (CAPI) yang merekam isian kuesioner, koordinat GPS titik rumah tangga, foto kondisi bangunan, dan rekaman wawancara suara dari wilayah terpencil sebelum disinkronkan ke API Gateway pusat dan diterbitkan ke Katalog Satu Data. Manakah arsitektur terpadu yang paling tepat menjamin efisiensi bandwidth, integritas data saat sinyal putus-nyambung, dan kepatuhan standar data?',
         'options' => [
-            'A' => 'Kirim foto BMP dan audio WAV 48 kHz 24-bit langsung lewat kueri string URL tanpa antrean simpan lokal maupun pemeriksaan kode wilayah referensi',
-            'B' => 'Simpan seluruh entri di memori RAM halaman web, ulangi request POST tanpa kunci unik tiap lima detik, dan isi nama desa dengan teks bebas tanpa induk',
-            'C' => 'Wajibkan perangkat petugas tersambung langsung ke basis data PostgreSQL utama via koneksi TCP terbuka agar tidak perlu merancang antrean sinkron lokal',
-            'D' => 'Simpan video 4K Open GOP untuk setiap rumah tangga dan tanam kunci rahasia penandatangan JWT di kode aplikasi klien agar klien menerbitkan token sendiri',
+            'A' => 'Simpan draf di IndexedDB lokal dan sinkronkan ke POST standar tanpa Idempotency-Key saat retry, unggah foto PNG lossless 24-bit penuh, dan nama desa teks bebas',
+            'B' => 'Gunakan HTTP Cache-Control immutable untuk sinkronisasi POST berulang, rekam wawancara dalam WAV PCM 48 kHz mentah, dan koordinat EPSG:3857 tanpa metadata',
+            'C' => 'Andalkan sessionStorage per tab browser untuk antrean offline, simpan video 4K Open GOP per kuesioner, dan validasi wilayah memakai kode internal aplikasi',
+            'D' => 'Kirim isian kuesioner lewat permintaan GET berkala agar idempoten otomatis, kompres foto ke GIF 256 warna, dan tunda validasi Standar Data hingga akhir tahun',
             'E' => 'Simpan lokal SQLite/IndexedDB ber-UUID plus Idempotency-Key, kompres foto WebP/JPEG dan audio AAC/Opus, serta validasi Kode Referensi dan Metadata SDI',
         ],
         'correct_answer' => 'E',
         'explanation_md' => '**Analisis Jawaban Benar (Opsi E):**
 Rancangan ini menyatukan secara utuh empat domain kompetensi Pranata Komputer Ahli Pertama:
 1. **Sistem Informasi & Idempotensi:** Persistensi lokal terstruktur (**SQLite/IndexedDB**) menjaga draf saat *offline*; saat jaringan labil memicu pengulangan sinkronisasi (*retry*), **UUID + `Idempotency-Key`** menjamin API pusat tidak menciptakan duplikasi responden atau lampiran media.
-2. **Multimedia Efisien:** Konversi lokal sebelum unggah ke **WebP/JPEG** resolusi wajar dan audio **AAC/Opus** memangkas ukuran hingga >85% dibanding BMP/WAV mentah agar unggahan berhasil di jaringan seluler lambat.
+2. **Multimedia Efisien:** Konversi lokal sebelum unggah ke **WebP/JPEG** resolusi wajar dan audio **AAC/Opus** memangkas ukuran hingga >85% dibanding WAV/PNG mentah agar unggahan berhasil di jaringan seluler lambat.
 3. **SIG & Satu Data Indonesia (Perpres 39/2019):** Penandaan koordinat geografis **WGS 84** disertai validasi **Kode Referensi wilayah baku** serta **Metadata** saat *ingestion* memastikan data siap masuk ke ekosistem **Satu Data Indonesia**.
 
 **Mengapa Opsi Lain Salah:**
-- **Opsi A:** BMP dan WAV studio memakan puluhan hingga ratusan MB per responden dan pasti gagal dikirim melalui *query string URL* pada jaringan terpencil.
-- **Opsi B:** Variabel RAM hilang begitu aplikasi ditutup/crash; `POST` berulang tanpa *idempotency key* memicu duplikasi data masif; nama teks bebas melanggar prinsip Kode Referensi Satu Data.
-- **Opsi C:** Koneksi TCP langsung ke basis data pusat mustahil berjalan di daerah *blank spot* dan sangat berbahaya dari sisi keamanan maupun manajemen koneksi.
-- **Opsi D:** Menyimpan *signing secret* JWT di aplikasi klien memungkinkan siapa saja memalsukan identitas petugas dan memanipulasi seluruh data survei nasional.
+- **Opsi A:** Mengulang `POST` tanpa `Idempotency-Key` menciptakan duplikasi entri saat jaringan terputus di tengah respons, foto PNG lossless penuh memakan kuota seluler besar, dan teks nama desa bebas tanpa Kode Referensi memicu gagal *join* Satu Data.
+- **Opsi B:** `Cache-Control: immutable` berlaku untuk aset GET statis (bukan proteksi duplikasi `POST`), audio WAV PCM 48 kHz mentah berukuran puluhan MB per menit, dan koordinat web harus memakai WGS 84 ber-metadata baku.
+- **Opsi C:** `sessionStorage` hilang begitu tab ditutup (tidak persisten untuk kerja lapangan *offline*), video 4K menyedot bandwidth daerah terpencil, dan kode internal non-baku melanggar prinsip **Kode Referensi Satu Data**.
+- **Opsi D:** Memakai `GET` untuk mengirim data kuesioner ber-media melanggar semantik HTTP (*Safe method*) dan batas panjang URL, GIF terbatas 256 warna, serta penundaan validasi Standar Data melanggar tata kelola Perpres 39/2019.
 
 **Poin Kunci Ujian:** Arsitektur CAPI tangguh = **SQLite/IndexedDB + UUID/Idempotency-Key** + **Kompresi WebP/Opus** + **Validasi WGS 84, Kode Referensi & Metadata Satu Data (Perpres 39/2019)**.',
         'source_ref' => 'Perpres 39/2019, Modul Area TI Khusus BPS & Arsitektur Offline-First / HTTP Idempotency',
