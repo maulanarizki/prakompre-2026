@@ -64,6 +64,11 @@ class PracticeController extends Controller
         $mode = $request->query('mode', $topicId ? 'practice' : 'cat_simulation');
         $sessionPacks = config('prakom.session_packs', []);
 
+        $packMeta = is_string($sessionPack) && array_key_exists($sessionPack, $sessionPacks)
+            ? $sessionPacks[$sessionPack]
+            : null;
+        $authenticCatMode = ($packMeta['tier'] ?? null) === 'cpns_2024';
+
         $query = Question::with('topic')->where('q_type', 'mcq');
 
         if ($retryWrong) {
@@ -74,20 +79,23 @@ class PracticeController extends Controller
                 : $query->whereIn('id', $wrongIds)->inRandomOrder()->get();
             $title = 'Latih Ulang Soal yang Pernah Salah';
             $durationSeconds = max($questions->count() * 60, 300);
-        } elseif (is_string($sessionPack) && array_key_exists($sessionPack, $sessionPacks)) {
+        } elseif ($packMeta !== null) {
             $questions = $query->where('session_pack', $sessionPack)
                 ->orderBy('topic_id')
                 ->orderBy('id')
                 ->get();
-            $packNumber = $sessionPacks[$sessionPack]['number'] ?? str_replace('session_', '', $sessionPack);
-            $title = "Simulasi SKB Full — Sesi {$packNumber} ({$questions->count()} Soal)";
+            if ($authenticCatMode) {
+                $questions = $this->interleaveQuestionsForCatSimulation($questions, $sessionPack);
+            }
+            $packNumber = $packMeta['number'] ?? str_replace('session_', '', (string) $sessionPack);
+            $title = ($authenticCatMode ? 'Simulasi CAT CPNS 2024' : 'Simulasi SKB Full')." — Sesi {$packNumber} ({$questions->count()} Soal)";
             $durationSeconds = 90 * 60; // 90 menit standar CAT
             $mode = 'cat_simulation';
         } elseif ($topicId) {
             $tier = $request->query('tier', 'hots');
             $topicQuery = (clone $query)->where('topic_id', $topicId);
             if ($tier !== 'all') {
-                $hotsQuery = (clone $topicQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6']);
+                $hotsQuery = (clone $topicQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6', 'session_7', 'session_8', 'session_9']);
                 $questions = $hotsQuery->inRandomOrder()->take(35)->get();
                 if ($questions->isEmpty()) {
                     $questions = $topicQuery->inRandomOrder()->take(35)->get();
@@ -96,18 +104,18 @@ class PracticeController extends Controller
                 $questions = $topicQuery->inRandomOrder()->take(35)->get();
             }
             $topic = Topic::find($topicId);
-            $title = 'Latihan Topik'.($tier !== 'all' ? ' (HOTS Sesi 4–6)' : '').': '.($topic?->title ?? 'SKB');
+            $title = 'Latihan Topik'.($tier !== 'all' ? ' (HOTS & CPNS 2024 Sesi 4–9)' : '').': '.($topic?->title ?? 'SKB');
             $durationSeconds = max($questions->count() * 60, 600);
         } else {
             $tier = $request->query('tier', 'hots');
             $mixQuery = clone $query;
             if ($tier !== 'all') {
-                $hotsMix = (clone $mixQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6'])->inRandomOrder()->take(24)->get();
+                $hotsMix = (clone $mixQuery)->whereIn('session_pack', ['session_4', 'session_5', 'session_6', 'session_7', 'session_8', 'session_9'])->inRandomOrder()->take(24)->get();
                 $questions = $hotsMix->isNotEmpty() ? $hotsMix : $mixQuery->inRandomOrder()->take(24)->get();
             } else {
                 $questions = $mixQuery->inRandomOrder()->take(24)->get();
             }
-            $title = 'Latihan Acak Gabungan 6 Pokok Materi'.($tier !== 'all' ? ' (HOTS)' : '');
+            $title = 'Latihan Acak Gabungan 6 Pokok Materi'.($tier !== 'all' ? ' (Sesi 4–9)' : '');
             $durationSeconds = max($questions->count() * 60, 900);
         }
 
@@ -119,9 +127,45 @@ class PracticeController extends Controller
             'sessionPack' => $sessionPack,
             'retryWrong' => $retryWrong,
             'mode' => $mode,
+            'authenticCatMode' => $authenticCatMode,
             'quizTitle' => $title,
             'durationSeconds' => $durationSeconds,
         ]);
+    }
+
+    /**
+     * Menyusun urutan soal lintas 6 Pokok Materi secara deterministik untuk simulasi CAT BKN realistis.
+     *
+     * @param  Collection<int, Question>  $questions
+     * @return Collection<int, Question>
+     */
+    private function interleaveQuestionsForCatSimulation(Collection $questions, string $sessionPack): Collection
+    {
+        $buckets = $questions
+            ->groupBy('topic_id')
+            ->map(function (Collection $group) use ($sessionPack): array {
+                return $group
+                    ->sortBy(fn (Question $q) => sprintf('%010u_%06d', crc32($sessionPack.':'.$q->id), $q->id))
+                    ->values()
+                    ->all();
+            })
+            ->sortBy(fn (array $group, int|string $topicId) => crc32($sessionPack.':topic:'.$topicId))
+            ->all();
+
+        $ordered = collect();
+        while (! empty($buckets)) {
+            foreach (array_keys($buckets) as $topicKey) {
+                $item = array_shift($buckets[$topicKey]);
+                if ($item !== null) {
+                    $ordered->push($item);
+                }
+                if (empty($buckets[$topicKey])) {
+                    unset($buckets[$topicKey]);
+                }
+            }
+        }
+
+        return $ordered->values();
     }
 
     public function submitQuiz(Request $request): View|RedirectResponse

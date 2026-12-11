@@ -31,7 +31,7 @@
             <div class="flex flex-wrap gap-2 shrink-0">
                 <a href="{{ route('practice.index') }}"
                    class="flex-1 sm:flex-none text-center rounded-xl bg-blue-500 hover:bg-blue-400 text-white px-4 py-2.5 text-xs font-bold transition">
-                    Simulasi 6 Sesi SKB →
+                    Simulasi 9 Sesi SKB →
                 </a>
                 <a href="{{ route('sscasn.index') }}"
                    class="flex-1 sm:flex-none text-center rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 text-xs font-bold transition">

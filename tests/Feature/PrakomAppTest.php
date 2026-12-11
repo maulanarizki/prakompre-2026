@@ -14,6 +14,8 @@ use App\Models\Topic;
 use App\Models\User;
 use App\Services\DiagnosticService;
 use Database\Seeders\BankSoalAdvancedSeeder;
+use Database\Seeders\BankSoalCpns2024Seeder;
+use Database\Seeders\CurriculumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -400,15 +402,18 @@ class PrakomAppTest extends TestCase
         $allStems = collect();
         $sessionPacks = array_keys(config('prakom.session_packs', []));
 
-        $this->assertSame(['session_1', 'session_2', 'session_3', 'session_4', 'session_5', 'session_6'], $sessionPacks);
+        $this->assertSame(['session_1', 'session_2', 'session_3', 'session_4', 'session_5', 'session_6', 'session_7', 'session_8', 'session_9'], $sessionPacks);
 
         $this->actingAs($user)
             ->get('/practice')
             ->assertOk()
-            ->assertSee('Simulasi SKB Pranata Komputer (600+ Soal)')
+            ->assertSee('Simulasi SKB Pranata Komputer (900+ Soal)')
             ->assertSee('Sesi 4: Simulasi Full #4')
             ->assertSee('Sesi 5: Simulasi Full #5')
             ->assertSee('Sesi 6: Simulasi Full #6')
+            ->assertSee('Sesi 7: Simulasi CPNS 2024 #1')
+            ->assertSee('Sesi 8: Simulasi CPNS 2024 #2')
+            ->assertSee('Sesi 9: Simulasi CPNS 2024 #3')
             ->assertSee('bg-blue-600', false)
             ->assertDontSee('bg-indigo-600', false);
 
@@ -423,7 +428,7 @@ class PrakomAppTest extends TestCase
             $allStems = $allStems->merge($questions->pluck('stem'));
         }
 
-        $this->assertSame(600, $allStems->unique()->count(), 'Total 600 soal di 6 sesi harus semuanya unik.');
+        $this->assertSame(900, $allStems->unique()->count(), 'Total 900 soal di 9 sesi harus semuanya unik.');
 
         $topicRisk = Topic::where('code', 'PRAKOM-04')->firstOrFail();
         $session1Questions = Question::where('q_type', 'mcq')
@@ -527,7 +532,7 @@ class PrakomAppTest extends TestCase
             }
         }
 
-        // Verifikasi drill per topik default memprioritaskan soal HOTS (Sesi 4-6)
+        // Verifikasi drill per topik default memprioritaskan soal HOTS & CPNS 2024 (Sesi 4-9)
         $topic1 = Topic::where('code', 'PRAKOM-01')->firstOrFail();
         $topicDrillResponse = $this->actingAs($user)->get("/practice/quiz?topic_id={$topic1->id}");
         $topicDrillResponse->assertOk();
@@ -535,7 +540,7 @@ class PrakomAppTest extends TestCase
         $this->assertCount(35, $drillQuestions);
         $this->assertSame(
             0,
-            $drillQuestions->reject(fn (Question $q) => in_array($q->session_pack, ['session_4', 'session_5', 'session_6'], true))->count()
+            $drillQuestions->reject(fn (Question $q) => in_array($q->session_pack, ['session_4', 'session_5', 'session_6', 'session_7', 'session_8', 'session_9'], true))->count()
         );
 
         // Verifikasi pengerjaan & Log Tes pada Sesi 5 menampilkan pembahasan lengkap & terdeteksi DiagnosticService
@@ -651,5 +656,206 @@ class PrakomAppTest extends TestCase
             ->assertRedirect();
 
         $this->assertSame(41, SelectionBenchmark::count());
+    }
+
+    public function test_enriched_curriculum_renders_complete_topics_and_navigation(): void
+    {
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+
+        $this->assertSame(7, Topic::count());
+        $this->assertSame(20, Subtopic::count());
+
+        $enterprise = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        $this->assertCount(3, $enterprise->subtopics);
+
+        $firstSubtopic = $enterprise->subtopics()->orderBy('sort_order')->firstOrFail();
+        $firstSubtopic->update([
+            'mastery_status' => 'dikuasai',
+            'confidence_score' => 95,
+        ]);
+
+        // Re-running CurriculumSeeder must refresh content cleanly without resetting user progress
+        $this->seed(CurriculumSeeder::class);
+
+        $firstSubtopic->refresh();
+        $this->assertSame('dikuasai', $firstSubtopic->mastery_status);
+        $this->assertSame(95, $firstSubtopic->confidence_score);
+        $this->assertSame(7, Topic::count());
+        $this->assertSame(20, Subtopic::count());
+
+        // Zero raw LaTeX dollar-sign markers anywhere in topic/subtopic Markdown
+        foreach (Topic::all() as $topic) {
+            $this->assertSame(0, substr_count($topic->summary_md, '$'), "Unexpected '$' in {$topic->code} summary_md");
+        }
+        foreach (Subtopic::all() as $subtopic) {
+            $this->assertGreaterThanOrEqual(8, count($subtopic->key_points ?? []), "Expected >= 8 key points on {$subtopic->slug}");
+            $this->assertSame(0, substr_count($subtopic->summary_md.$subtopic->detail_md, '$'), "Unexpected '$' in {$subtopic->slug}");
+        }
+
+        // Verify enriched Rangkuman Inti, rendered tables, Quick Jump bar, and Latihan HOTS Topik button
+        $this->actingAs($user)
+            ->get('/topics/it-enterprise')
+            ->assertOk()
+            ->assertSee('Latihan HOTS Topik')
+            ->assertSee('Loncat ke Bagian')
+            ->assertSee('id="subtopic-1"', false)
+            ->assertSee('id="subtopic-3"', false)
+            ->assertSee('<table>', false)
+            ->assertSee('Studi Kasus, Kalkulasi Investasi');
+
+        $this->actingAs($user)
+            ->get('/topics/infrastruktur-ti')
+            ->assertOk()
+            ->assertSee('Peta Konsep Infrastruktur TI')
+            ->assertSee('Studi Kasus VLSM, Route Summarization, LPM, RAID IOPS');
+
+        $this->actingAs($user)
+            ->get('/topics/bekal-jf-pranata-komputer-bps-2027')
+            ->assertOk()
+            ->assertSee('id="subtopic-2"', false)
+            ->assertSee('Matriks Kewenangan Ahli Pertama');
+
+        // Verify Split-View renders sibling subtopic switcher pills cleanly
+        $infraTopic = Topic::where('code', 'PRAKOM-05')->firstOrFail();
+        $infraSub1 = $infraTopic->subtopics()->orderBy('sort_order')->firstOrFail();
+        $infraSub3 = $infraTopic->subtopics()->orderByDesc('sort_order')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get("/study/{$infraSub1->id}")
+            ->assertOk()
+            ->assertSee(route('subtopics.study', $infraSub3), false)
+            ->assertSee($infraSub3->title);
+    }
+
+    public function test_cpns_2024_sessions_7_to_9_enforce_proportional_blueprint_and_authentic_cat_mode(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        $user = User::where('email', 'prakom@bps.local')->firstOrFail();
+        $expectedTopicDistribution = [
+            'PRAKOM-01' => 16,
+            'PRAKOM-02' => 16,
+            'PRAKOM-03' => 18,
+            'PRAKOM-04' => 16,
+            'PRAKOM-05' => 17,
+            'PRAKOM-06' => 17,
+        ];
+
+        $topicCodesById = Topic::pluck('code', 'id')->all();
+
+        foreach (['session_7', 'session_8', 'session_9'] as $pack) {
+            $questions = Question::where('q_type', 'mcq')
+                ->where('session_pack', $pack)
+                ->get();
+
+            $this->assertCount(100, $questions, "{$pack} wajib berisi tepat 100 soal.");
+
+            // Proporsi 6 Pokok Materi tepat (16, 16, 18, 16, 17, 17)
+            $topicCounts = [];
+            foreach ($questions as $q) {
+                $code = $topicCodesById[$q->topic_id] ?? 'UNKNOWN';
+                $topicCounts[$code] = ($topicCounts[$code] ?? 0) + 1;
+            }
+            foreach ($expectedTopicDistribution as $code => $expectedCount) {
+                $this->assertSame($expectedCount, $topicCounts[$code] ?? 0, "{$pack} topik {$code} harus tepat {$expectedCount} soal.");
+            }
+
+            // Proporsi kesulitan seimbang standar CAT BKN: 25 mudah, 50 sedang, 25 sulit
+            $this->assertSame(25, $questions->where('difficulty', 'mudah')->count(), "{$pack} wajib 25 soal mudah.");
+            $this->assertSame(50, $questions->where('difficulty', 'sedang')->count(), "{$pack} wajib 50 soal sedang.");
+            $this->assertSame(25, $questions->where('difficulty', 'sulit')->count(), "{$pack} wajib 25 soal sulit.");
+
+            // Distribusi kunci jawaban tepat 20 per opsi A-E
+            $keyCounts = $questions->countBy('correct_answer')->all();
+            foreach (['A', 'B', 'C', 'D', 'E'] as $letter) {
+                $this->assertSame(20, $keyCounts[$letter] ?? 0, "{$pack} kunci {$letter} wajib tepat 20 soal.");
+            }
+
+            foreach ($questions as $question) {
+                $options = $question->options ?? [];
+                $this->assertSame(['A', 'B', 'C', 'D', 'E'], array_keys($options));
+
+                $lengths = array_map(fn (string $text): int => mb_strlen(trim($text)), $options);
+                $correctLen = $lengths[$question->correct_answer];
+                $wrongLens = array_values(array_diff_key($lengths, [$question->correct_answer => true]));
+                $avgWrongLen = array_sum($wrongLens) / count($wrongLens);
+
+                $this->assertLessThanOrEqual(
+                    1.28,
+                    $correctLen / max(1, $avgWrongLen),
+                    "{$pack} soal ID {$question->id} memiliki bias panjang opsi benar."
+                );
+
+                $this->assertSame(0, substr_count($question->stem.$question->explanation_md.implode(' ', $options), '$'));
+
+                $explanation = (string) $question->explanation_md;
+                $this->assertStringContainsString('Analisis Jawaban Benar', $explanation);
+                $this->assertStringContainsString('Mengapa Opsi Lain Salah', $explanation);
+                $this->assertStringContainsString('Poin Kunci', $explanation);
+
+                foreach (['A', 'B', 'C', 'D', 'E'] as $letter) {
+                    if ($letter !== $question->correct_answer) {
+                        $this->assertStringContainsString("Opsi {$letter}", $explanation);
+                    }
+                }
+            }
+
+            // Verifikasi Simulasi CAT BKN: urutan diacak lintas 6 Pokok Materi & mode tanpa bocoran topik
+            $quizResponse = $this->actingAs($user)
+                ->get("/practice/quiz?session_pack={$pack}")
+                ->assertOk()
+                ->assertSee('Simulasi Standar CAT BKN')
+                ->assertSee('Hint Materi');
+
+            $orderedQuestions = $quizResponse->viewData('questions');
+            $this->assertCount(100, $orderedQuestions);
+            $this->assertTrue((bool) $quizResponse->viewData('authenticCatMode'));
+            $firstSixTopicCount = $orderedQuestions->take(6)->pluck('topic_id')->unique()->count();
+            $this->assertGreaterThanOrEqual(5, $firstSixTopicCount, "{$pack} harus menyilang lintas topik sejak 6 soal pertama.");
+        }
+
+        // Uji submit dan Log Tes Sesi 7 serta prune seeder
+        $session7Sample = Question::where('q_type', 'mcq')
+            ->where('session_pack', 'session_7')
+            ->take(5)
+            ->get();
+
+        $answers = [];
+        foreach ($session7Sample as $idx => $q) {
+            $answers[$q->id] = $idx === 0 ? ($q->correct_answer === 'A' ? 'B' : 'A') : $q->correct_answer;
+        }
+
+        $this->actingAs($user)
+            ->post('/practice/quiz', [
+                'question_ids' => $session7Sample->pluck('id')->all(),
+                'answers' => $answers,
+                'session_pack' => 'session_7',
+                'mode' => 'cat_simulation',
+                'elapsed_seconds' => 300,
+            ])
+            ->assertOk()
+            ->assertSee('Simulasi Full #7')
+            ->assertSee('Pembahasan Mendetail');
+
+        $diagnostics = app(DiagnosticService::class)->analyzeForUser($user);
+        $this->assertSame(1, $diagnostics['session_stats']['session_7']['attempts']);
+
+        $topic1 = Topic::where('code', 'PRAKOM-01')->firstOrFail();
+        Question::create([
+            'topic_id' => $topic1->id,
+            'q_type' => 'mcq',
+            'session_pack' => 'session_9',
+            'stem' => 'Stem usang simulasi prune Sesi 9 yang tidak terpakai.',
+            'options' => ['A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E'],
+            'correct_answer' => 'A',
+            'difficulty' => 'sedang',
+        ]);
+        $this->assertSame(101, Question::where('q_type', 'mcq')->where('session_pack', 'session_9')->count());
+
+        $this->seed(BankSoalCpns2024Seeder::class);
+        $this->assertSame(100, Question::where('q_type', 'mcq')->where('session_pack', 'session_9')->count());
     }
 }

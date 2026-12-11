@@ -94,6 +94,33 @@ return [
             'tier_label' => 'HOTS • Regulasi & Multi-Domain',
             'description' => 'Uji ketahanan akhir berstandar CAT BKN pada batas kewenangan Ahli Pertama, SPBE/SDI/UU PDP/BSSN, dan trade-off arsitektur enterprise.',
         ],
+        'session_7' => [
+            'key' => 'session_7',
+            'number' => 7,
+            'short_label' => 'Sesi 7 SKB (CPNS 2024 #1)',
+            'title' => 'Sesi 7: Simulasi CPNS 2024 #1 (Proporsional BKN)',
+            'tier' => 'cpns_2024',
+            'tier_label' => 'CPNS 2024 • Proporsional 25/50/25',
+            'description' => 'Komposisi realistis CAT BKN CPNS 2024 (25% Konsep Anti-Tebak, 50% Kasus Instansi, 25% HOTS) lintas 6 Pokok Materi + kewenangan Prakom & SPBE/SDI secara teracak.',
+        ],
+        'session_8' => [
+            'key' => 'session_8',
+            'number' => 8,
+            'short_label' => 'Sesi 8 SKB (CPNS 2024 #2)',
+            'title' => 'Sesi 8: Simulasi CPNS 2024 #2 (Operasional & FR)',
+            'tier' => 'cpns_2024',
+            'tier_label' => 'CPNS 2024 • Kasus Operasional & FR',
+            'description' => 'Menyerupai pola FR SKB 2024: kueri SQL/normalisasi, subnetting/routing/firewall, layanan ITIL/SLA, PermenPANRB 5/2020 & UU PDP, serta SDLC/OWASP/GIS teracak.',
+        ],
+        'session_9' => [
+            'key' => 'session_9',
+            'number' => 9,
+            'short_label' => 'Sesi 9 SKB (CPNS 2024 #3)',
+            'title' => 'Sesi 9: Simulasi CPNS 2024 #3 (Gladi Bersih Nasional)',
+            'tier' => 'cpns_2024',
+            'tier_label' => 'CPNS 2024 • Gladi Bersih Akhir',
+            'description' => 'Gladi bersih berstandar CAT BKN (100 soal acak tanpa bocoran label topik & batas waktu ~54 detik/soal) memadukan teori cepat, skenario analitis, dan kalkulasi presisi.',
+        ],
     ],
 
     'official_links' => [

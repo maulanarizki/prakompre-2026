@@ -18,6 +18,8 @@
         flagged: {},
         showMap: false,
         showConfirm: false,
+        authenticCatMode: @js($authenticCatMode ?? false),
+        showTopicHint: @js(! ($authenticCatMode ?? false)),
         remaining: {{ $durationSeconds }},
         elapsed: 0,
         draftKey: @js($draftKey),
@@ -84,8 +86,27 @@
             const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
             const s = (sec % 60).toString().padStart(2, '0');
             return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+        },
+
+        handleKeydown(event) {
+            if (this.showMap || this.showConfirm || !this.current) return;
+            if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                this.jumpTo(Math.max(this.currentIndex - 1, 0));
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                this.jumpTo(Math.min(this.currentIndex + 1, this.questions.length - 1));
+            } else {
+                const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E', 'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D', 'e': 'E' };
+                const letter = map[event.key.toLowerCase()];
+                if (letter && this.current.options && this.current.options[letter]) {
+                    this.selectOption(this.current.id, letter);
+                }
+            }
         }
-    }" class="max-w-4xl mx-auto space-y-4">
+    }" @keydown.window="handleKeydown($event)" class="max-w-4xl mx-auto space-y-4">
         {{-- Sticky CAT Header --}}
         <div class="sticky top-12 sm:top-14 z-20 rounded-2xl bg-[#0F2A4A] text-white px-4 py-3 flex items-center justify-between gap-2 shadow-md">
             <div class="min-w-0">
@@ -135,9 +156,16 @@
                     <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 shadow-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span class="font-bold text-blue-600 dark:text-blue-400">
-                                Soal #<span x-text="current.number"></span> dari <span x-text="questions.length"></span> • <span x-text="current.topic"></span>
+                                Soal #<span x-text="current.number"></span> dari <span x-text="questions.length"></span>
+                                <span x-show="showTopicHint"> • <span x-text="current.topic"></span></span>
+                                <span x-show="!showTopicHint" class="text-emerald-600 dark:text-emerald-400"> • Simulasi Standar CAT BKN</span>
                             </span>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                @if ($authenticCatMode ?? false)
+                                    <button @click="showTopicHint = !showTopicHint" type="button"
+                                            class="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                                            x-text="showTopicHint ? '🔒 Mode CAT Murni' : '👁️ Hint Materi'"></button>
+                                @endif
                                 @if ($mode === 'cat_simulation')
                                     <span class="uppercase font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">CAT BKN</span>
                                 @else
@@ -185,6 +213,10 @@
                         Lanjut ›
                     </button>
                 </div>
+
+                <p class="mt-2 text-center text-[11px] text-slate-400 hidden sm:block">
+                    Pintasan CAT: tekan <span class="font-mono font-semibold">A–E</span> atau <span class="font-mono font-semibold">1–5</span> untuk memilih opsi • <span class="font-mono font-semibold">← / →</span> untuk berpindah soal.
+                </p>
             </form>
 
             {{-- Question Number Map Modal --}}

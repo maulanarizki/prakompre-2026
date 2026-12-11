@@ -2,9 +2,9 @@
     <div x-data="{ showAdd: false, qType: 'mcq' }" class="space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Simulasi SKB Pranata Komputer (600+ Soal) &amp; Analisa Kelemahan</h1>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Simulasi SKB Pranata Komputer (900+ Soal) &amp; Analisa Kelemahan</h1>
                 <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    6 Sesi SKB Full gabungan 6 Pokok Materi (100 soal × 90 menit/sesi) — Sesi 1–3 Dasar/Menengah &amp; Sesi 4–6 Lanjutan HOTS Anti-Tebak + diagnosa otomatis materi yang masih lemah.
+                    9 Sesi SKB Full gabungan 6 Pokok Materi (100 soal × 90 menit/sesi) — Sesi 7–9 Standar CAT BKN CPNS 2024 (Proporsional 25/50/25 &amp; Soal Acak Lintas Materi), Sesi 4–6 HOTS Anti-Tebak, serta Sesi 1–3 Dasar/Menengah.
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -19,16 +19,92 @@
             </div>
         </div>
 
-        {{-- 6 SESI SIMULASI SKB FULL --}}
+        {{-- 9 SESI SIMULASI SKB FULL --}}
         @php
+            $cpns2024Packs = $sessionPacks->where('tier', 'cpns_2024');
             $basicPacks = $sessionPacks->where('tier', 'dasar');
             $hotsPacks = $sessionPacks->where('tier', 'hots');
         @endphp
         <section class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-slate-900 dark:text-white">6 Paket Sesi Simulasi SKB CAT Full (Standar BKN)</h2>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">9 Paket Sesi Simulasi SKB CAT Full (Standar BKN)</h2>
                 <span class="text-xs font-mono text-slate-500">Total Bank MCQ: {{ $totalMcq }} soal</span>
             </div>
+
+            {{-- Paket Standar CPNS 2024 (Sesi 7-9) --}}
+            @if ($cpns2024Packs->isNotEmpty())
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">BARU • STANDAR CAT BKN CPNS 2024</span>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">
+                                Sesi 7–9: Paket Proporsional Mendekati Tes Prakom Ahli Pertama CPNS 2024
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 p-4 text-xs text-slate-700 dark:text-slate-300 space-y-2">
+                        <div class="font-bold text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center gap-2">
+                            <span>Komposisi Standar CPNS 2024 (MenPANRB B/5457/2024 &amp; FR BKN):</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 font-mono text-[11px]">25% Mudah · 50% Sedang · 25% Sulit</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 font-mono text-[11px]">Urutan Acak Lintas Materi</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 font-mono text-[11px]">Tanpa Bocoran Label Topik</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-01 IT Enterprise: 16</span>
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-02 MLTI: 16</span>
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-03 Pengelolaan Data: 18</span>
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-04 Manrisk TI: 16</span>
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-05 Infrastruktur TI: 17</span>
+                            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PRAKOM-06 SI &amp; Multimedia: 17</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        @foreach ($cpns2024Packs as $packKey => $packMeta)
+                            @php
+                                $stat = $diagnostics['session_stats'][$packKey] ?? ['attempts' => 0, 'latest_score' => null, 'best_score' => null];
+                                $count = $sessionCounts[$packKey] ?? 0;
+                            @endphp
+                            <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-300 dark:border-emerald-700 p-5 flex flex-col justify-between gap-4 shadow-xs">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                                            {{ $count }} Soal • 90 Menit
+                                        </span>
+                                        @if ($stat['attempts'] > 0)
+                                            <span class="px-2 py-0.5 rounded-full font-mono font-bold {{ $stat['best_score'] >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' }}">
+                                                Terbaik: {{ number_format($stat['best_score'], 0) }}
+                                            </span>
+                                        @else
+                                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                {{ $packMeta['tier_label'] }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <h4 class="font-bold text-base text-slate-900 dark:text-white">{{ $packMeta['title'] }}</h4>
+                                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        {{ $packMeta['description'] }}
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2">
+                                    @if ($stat['latest_score'] !== null)
+                                        <div class="text-xs text-slate-500 flex justify-between">
+                                            <span>Terakhir: <strong>{{ number_format($stat['latest_score'], 0) }}/100</strong></span>
+                                            <span>{{ $stat['attempts'] }}x percobaan</span>
+                                        </div>
+                                    @endif
+                                    <a href="{{ route('practice.quiz', ['session_pack' => $packKey]) }}"
+                                       class="block w-full text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-semibold transition shadow-xs">
+                                        {{ $stat['attempts'] > 0 ? 'Kerjakan Ulang ' . $packMeta['title'] : 'Mulai ' . $packMeta['title'] . ' →' }}
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
 
             {{-- Paket Lanjutan HOTS (Sesi 4-6) --}}
             @if ($hotsPacks->isNotEmpty())
@@ -159,7 +235,7 @@
 
             @if (!$diagnostics['has_attempts'])
                 <div class="rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50 p-4 text-xs sm:text-sm text-blue-900 dark:text-blue-200">
-                    Anda belum menyelesaikan simulasi SKB. Kerjakan <strong>Sesi 4: Simulasi Full #4 (HOTS Kasus)</strong> di atas (atau Sesi 1–3 untuk pemanasan) agar sistem memetakan materi yang masih lemah dan memberi rekomendasi modul PDF belajar.
+                    Anda belum menyelesaikan simulasi SKB. Kerjakan <strong>Sesi 7: Simulasi CPNS 2024 #1 (Proporsional BKN)</strong> atau <strong>Sesi 4</strong> di atas agar sistem memetakan materi yang masih lemah dan memberi rekomendasi modul belajar.
                 </div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -263,8 +339,8 @@
         {{-- Per-Topic Drill Launcher --}}
         <section class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-slate-900 dark:text-white">Latihan Fokus per Pokok Materi (Prioritas Soal HOTS Sesi 4–6)</h2>
-                <span class="text-xs text-slate-500">Default mengambil soal level HOTS/Sulit (35 soal/sesi)</span>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Latihan Fokus per Pokok Materi (HOTS &amp; CPNS 2024 Sesi 4–9)</h2>
+                <span class="text-xs text-slate-500">Default mengambil soal level lanjutan &amp; standar CPNS 2024 (35 soal/sesi)</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                 @foreach ($topics->where('mcq_count', '>', 0) as $t)
